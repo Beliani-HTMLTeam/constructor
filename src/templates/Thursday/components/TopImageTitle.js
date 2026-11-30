@@ -1,66 +1,81 @@
 import { Space } from './Space.js';
 
-const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type, renderType, container }) => {
-  const keywords = ['retrò', 'retró', 'rétro', '%', 'halloween', 'retro'];
+const UP_TO_LINE = {
+  ifIncludes: ['%', 'retro', 'retrò', 'retró', 'rétro', 'halloween'],
+  then: 'newsletterTitleH1',
+  else: 'newsletterTitleH2',
+};
 
-  function includesKeywords(title) {
-    for (let keyword of keywords) {
-      if (String(title).toLowerCase().includes(keyword)) {
-        return true;
-      }
-    }
+const PRESETS = {
+  twoSameLines: { lines: ['newsletterTitleH1', 'newsletterTitleH1'] },
+  singleLine: { lines: ['newsletterTitleH1'] },
+  standard: { lines: ['newsletterTitleH1', 'newsletterTitleH2'] },
+  standard_inverted: { lines: ['newsletterTitleH2', 'newsletterTitleH1'] },
+  up_to: { lines: [UP_TO_LINE, UP_TO_LINE] },
+  eyebrowLeft: { eyebrow: true, align: 'left', lines: ['newsletterTitleEyebrow', 'newsletterTitleH1'] },
+};
 
-    return false;
-  }
+const DEFAULT_PRESET = 'twoSameLines';
 
-  const templates = {
-    up_to: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</h4>
-      <h5 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2 ?? ''}</h5>
-    `,
-    up_to_bigger: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title1}</h4>
-      <h5 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title2 ?? ''}</h5>
-    `,
-    line2bigger: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title1}</h4>
-      <h4 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title2}</h4>
-    `,
-    standard: `
-      <h5 style="color:${color};" class="newsletterTitleH1">${title1}</h5>
-      <h4 style="color:${color};" class="newsletterTitleH2">${title2}</h4>
-    `,
-    standard_inverted: `
-      <h5 style="color:${color};" class="newsletterTitleH2">${title1}</h5>
-      <h4 style="color:${color};" class="newsletterTitleH1">${title2}</h4>
-    `,
-    twoSameLines: `
-      <h4 style="color:${color};" class="newsletterTitleH1">${title1}</h4>
-      <h4 style="color:${color};" class="newsletterTitleH1">${title2}</h4>
-    `,
-    singleLine: `
-      <h4 style="color:${color};" class="newsletterTitleH1">${title1}</h4>
-    `,
-    // small line (eyebrow) over a big title, left aligned - the eyebrow class comes from the campaign's additionalCss
-    eyebrowLeft: `
-      <h5 style="color:${color}; text-align:left;" class="newsletterTitleEyebrow">${title1}</h5>
-      <h4 style="color:${color}; text-align:left;" class="newsletterTitleH1">${title2}</h4>
-    `,
-    halloween: `
-      <h4 style="color:${color};" class="${String(title1).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</h4>
-      <h4 style="color:${color};" class="${String(title2).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2}</h4>
-    `,
+const resolveClass = (rule, text) => {
+  if (typeof rule === 'string') return rule;
+
+  const lower = String(text ?? '').toLowerCase();
+  return rule.ifIncludes.some((word) => lower.includes(word)) ? rule.then : rule.else;
+};
+
+const resolveLayout = ({ type, lines, eyebrow, align }) => {
+  const preset = PRESETS[type ?? DEFAULT_PRESET];
+  if (!lines && !preset) return null;
+
+  return {
+    lines: lines ?? preset.lines,
+    eyebrow: eyebrow ?? preset?.eyebrow ?? false,
+    align: align ?? preset?.align ?? 'center',
   };
+};
 
+const TopImageTitle = ({
+  href,
+  src,
+  titles = [],
+  type,
+  lines,
+  eyebrow,
+  align,
+  backgroundColor,
+  color,
+  renderType,
+  container,
+}) => {
   if (renderType === 'landing') {
+    const layout = resolveLayout({ type, lines, eyebrow, align });
+
+    const renderTitle = () => {
+      const rows = layout.lines.map((rule, i) => {
+        const text = titles[i] ?? 'Translation not found';
+        return { text, className: resolveClass(rule, text) };
+      });
+      const label = layout.eyebrow ? rows.shift() : null;
+
+      const spans = rows
+        .map(({ text, className }) => `<span style="display:block;" class="${className}">${text}</span>`)
+        .join('');
+
+      return `
+        ${label ? `<p style="color:${color}; text-align:${layout.align};" class="${label.className}">${label.text}</p>` : ''}
+        <h1 style="color:${color}; margin:0; padding:0; text-align:${layout.align};">${spans}</h1>
+      `;
+    };
+
     return `
     <tr><td><table cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: ${backgroundColor}; color: ${color};">
       ${Space({ insideTr: true })}
-      
+
       <tr>
         <td style="color: ${color}" class="${container || 'newsletterContainer'}">
           <a style="color: ${color}" class="newsletterHrefTit" href="${href}">
-            ${templates[type] || 'Invalid type'}
+            ${layout ? renderTitle() : 'Invalid type'}
           </a>
         </td>
       </tr>
