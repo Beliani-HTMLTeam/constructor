@@ -66,7 +66,8 @@ const AdventCalendar2026 = async ({
     getCategoryLink,
   });
 
-  const IntroElement = IntroHandler({ intro, queries, introCta_href, shopNow });
+  // type: the LP gets the landing button (no font-family -> page font Poppins), the newsletter 'Open Sans'
+  const IntroElement = IntroHandler({ intro, queries, introCta_href, shopNow, type });
   const TimerElement = TimerHandler({ Inside, queries, links, timer, shopNow, country, type, shop });
   const introPosition = intro?.position ?? 'afterTopImage';
   const timerPosition = Inside?.position ?? 'beforeCategories';
@@ -139,8 +140,8 @@ const AdventCalendar2026 = async ({
       <td style="color: ${TopImageTitle_data.color}; text-align: center;" class="newsletterContainer40px">
         <!-- link inside the heading (a link around a heading becomes an extra empty line in Outlook);
              margins inline + mso-margin-*-alt: Outlook ignores the class margin on headings -->
-        <h4 style="color:${TopImageTitle_data.color}; margin:0; mso-margin-top-alt:0; mso-margin-bottom-alt:0;" class="newsletterTitleH1">
-          <a style="color: ${TopImageTitle_data.color}; text-decoration: none;" class="newsletterHrefTit" href="${links.TopImageTitle_href}">${queries.introTitle}</a>
+        <h4 style="color:${TopImageTitle_data.color}; margin:0; mso-margin-top-alt:0; mso-margin-bottom-alt:0;font-family:'Open Sans', sans-serif;" class="newsletterTitleH1">
+          <a style="color: ${TopImageTitle_data.color}; text-decoration: none; font-family:'Open Sans', sans-serif;" class="newsletterHrefTit" href="${links.TopImageTitle_href}">${queries.introTitle}</a>
         </h4>
       </td>
     </tr>
