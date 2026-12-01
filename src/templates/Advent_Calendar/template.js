@@ -140,9 +140,13 @@ const AdventCalendar2026 = async ({
       <td style="color: ${TopImageTitle_data.color}; text-align: center;" class="newsletterContainer40px">
         <!-- link inside the heading (a link around a heading becomes an extra empty line in Outlook);
              margins inline + mso-margin-*-alt: Outlook ignores the class margin on headings -->
-        <h4 style="color:${TopImageTitle_data.color}; margin:0; mso-margin-top-alt:0; mso-margin-bottom-alt:0;font-family:'Open Sans', sans-serif;" class="newsletterTitleH1">
+        ${type === 'newsletter'
+          ? `<h4 style="color:${TopImageTitle_data.color}; margin:0; mso-margin-top-alt:0; mso-margin-bottom-alt:0;font-family:'Open Sans', sans-serif;" class="newsletterTitleH1">
           <a style="color: ${TopImageTitle_data.color}; text-decoration: none; font-family:'Open Sans', sans-serif;" class="newsletterHrefTit" href="${links.TopImageTitle_href}">${queries.introTitle}</a>
-        </h4>
+        </h4>`
+          : `<h4 class="newsletterTitleH1">
+          <a style="color: ${TopImageTitle_data.color}; text-decoration: none;" class="newsletterHrefTit" href="${links.TopImageTitle_href}">${queries.introTitle}</a>
+        </h4>`}
       </td>
     </tr>
   ${IntroAfterTopImageElement}
