@@ -5,8 +5,10 @@ export const TopImageTitleHandler = ({ links, queries, TopImageTitle_data, type 
     ? TopImageTitle({
         href: links.TopImageTitle_href,
         src: links.TopImageTitle_src,
-        title1: queries?.TopImageTitle?.[0] ?? 'Translation not found',
-        title2: queries?.TopImageTitle?.[1] ?? 'Translation not found',
+        titles: queries?.TopImageTitle ?? [],
+        lines: TopImageTitle_data?.lines,
+        eyebrow: TopImageTitle_data?.eyebrow,
+        align: TopImageTitle_data?.align,
         color: TopImageTitle_data?.color,
         backgroundColor: TopImageTitle_data?.backgroundColor,
         type: TopImageTitle_data?.type,
