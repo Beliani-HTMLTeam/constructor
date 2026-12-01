@@ -190,7 +190,6 @@ const outroMobile = {
 		mobilePaddingY: 12,
 		borderRadius: '0',
 		textTransform: 'none',
-		textDecoration: 'underline',
 		spaceBefore: 'newsletterBottom15px',
 		spaceAfter: 'newsletterBottom60px',
 	},
