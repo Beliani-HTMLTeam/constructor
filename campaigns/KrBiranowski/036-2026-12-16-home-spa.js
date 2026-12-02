@@ -30,7 +30,7 @@ const tableQueries = [
 const links = generateLinks({
   date: campaignInfo.dateString,
   custom: {
-    Intro_cta_href: 'https://www.beliani.ch/living-room-furniture/',
+    Intro_cta_href: 'https://www.beliani.ch/bathroom-furniture/',
     Timer_href: 'content/lp26-12-01',
   },
 });
@@ -39,6 +39,7 @@ const TopImageTitle_data = {
   color: theme.black,
   backgroundColor: theme.subtlePeach[100],
   type: 'twoSameLines',
+  align: 'center',
 };
 
 const topImage_data = image('{date}_topImage.jpg');
@@ -136,7 +137,7 @@ let categories = catData.map((cat, index) => ({
     background: index % 2 === 0 ? theme.subtlePeach[100] : theme.cozyBrown[100],
     color: theme.black,
     insideColor: theme.white,
-    spaceBefore: index === 0 ? null : 'newsletterBottom15px',
+    spaceBefore: null,
     outsideSpace: 'newsletterBottom20px',
     spaceAfter: false,
     tdClass: 'newsletterContainer',
@@ -163,9 +164,12 @@ categories = [
     tileTextColor: theme.black,
     paddingTop: 5,
     showTileNames: true,
-    tdClass: false,
+    tdClass: 'newsletterContainer30px',
     title: {
       show: true,
+      align: 'center',
+      spaceBefore: 'newsletterBottom50px',
+      spaceAfter: 'newsletterBottom40px',
     },
     paragraph: { show: false },
     tile: {
@@ -183,7 +187,7 @@ categories = [
 ];
 
 const timer = {
-  deadline: '2026-12-07',
+  deadline: '2026-12-16',
   utmContent: 'advent_inside_banner',
   joinTexts: true,
 };
@@ -193,7 +197,7 @@ const Inside = {
   position: 'afterTopImage',
   spaceBefore: 'newsletterBottom35px',
   spaceBeforeBackground: theme.subtlePeach[100],
-  spaceAfter: 'newsletterBottom60px',
+  spaceAfter: 'newsletterBottom35px',
   spaceAfterBackground: theme.subtlePeach[100],
   color: theme.timerCozyBrown.color,
   backgroundColor: theme.timerCozyBrown.bg,
@@ -215,9 +219,9 @@ const templateSettings = {
     color: theme.black,
     backgroundColor: theme.subtlePeach[100],
     alignment: 'center',
-    spaceTop: 'newsletterBottom35px',
+    spaceTop: false,
     spaceBottom: 'newsletterBottom35px',
-    paragraphSpace: 'newsletterBottom35px',
+    paragraphSpace: 'newsletterBottom20px',
     position: 'beforeTopImage',
     secondaryLink: false,
     cta: {

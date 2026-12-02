@@ -129,7 +129,7 @@ const categories = catData.map((cat, index) => ({
 }));
 
 const timer = {
-  deadline: '2026-12-07',
+  deadline: '2026-12-14',
   utmContent: 'advent_inside_banner',
   joinTexts: true,
 };
