@@ -1,6 +1,6 @@
 import { Space } from './Space.js';
 
-const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type, renderType, className = '', }) => {
+const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type, align, renderType, className = '', }) => {
   const keywords = ['retrò', 'retró', 'rétro', '%', 'halloween', 'retro'];
 
   function includesKeywords(title) {
@@ -15,40 +15,54 @@ const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type
 
   console.log(className);
 
+  const headingMap = {
+    up_to: ['h1', 'h2'],
+    up_to_bigger: ['h1', 'h2'],
+    line2bigger: ['h1', 'h2'],
+    standard: ['h1', 'h2'],
+    standard_inverted: ['h1', 'h2'],
+    twoSameLines: ['h1', 'h1'],
+    singleLine: ['h1'],
+    singleLineBold: ['h1'],
+    halloween: ['h1', 'h2'],
+  };
+
+  const [H1, H2] = headingMap[type] || ['h1', 'h2'];
+
   const templates = {
     up_to: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</h4>
-      <h5 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2 ?? ''}</h5>
+      <${H1} style="color:${color};text-align:${align};" class="${includesKeywords(title1) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="${includesKeywords(title2) ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2 ?? ''}</${H2}>
     `,
     up_to_bigger: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title1}</h4>
-      <h5 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title2 ?? ''}</h5>
+      <${H1} style="color:${color};text-align:${align};" class="${includesKeywords(title1) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="${includesKeywords(title2) ? 'newsletterTitleH1Bigger' : 'newsletterTitleH1Bold'}">${title2 ?? ''}</${H2}>
     `,
     line2bigger: `
-      <h4 style="color:${color};" class="${includesKeywords(title1) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title1}</h4>
-      <h4 style="color:${color};" class="${includesKeywords(title2) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title2}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="${includesKeywords(title1) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="${includesKeywords(title2) ? 'newsletterTitleH2BoldBigger' : 'newsletterTitleH1Bold'}">${title2}</${H2}>
     `,
     standard: `
-      <h5 style="color:${color};" class="newsletterTitleH1">${title1}</h5>
-      <h4 style="color:${color};" class="newsletterTitleH2">${title2}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="newsletterTitleH1">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="newsletterTitleH2">${title2}</${H2}>
     `,
     standard_inverted: `
-      <h5 style="color:${color};" class="newsletterTitleH2">${title1}</h5>
-      <h4 style="color:${color};" class="newsletterTitleH1">${title2}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="newsletterTitleH2">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="newsletterTitleH1">${title2}</${H2}>
     `,
     twoSameLines: `
-      <h4 style="color:${color};" class="newsletterTitleH1">${title1}</h4>
-      <h4 style="color:${color};" class="newsletterTitleH1">${title2}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="newsletterTitleH1">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="newsletterTitleH1">${title2}</${H2}>
     `,
     singleLine: `
-      <h4 style="color:${color};" class="newsletterTitleH1">${title1}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="newsletterTitleH1">${title1}</${H1}>
     `,
     singleLineBold: `
-    <h4 style="color:${color};" class="${includesKeywords(title1) ? className ?? 'newsletterTitleH2BoldBigger' : className ?? 'newsletterTitleH1Bold'}">${title1}</h4>
+    <${H1} style="color:${color};text-align:${align};" class="${includesKeywords(title1) ? className ?? 'newsletterTitleH2BoldBigger' : className ?? 'newsletterTitleH1Bold'}">${title1}</${H1}>
     `,
     halloween: `
-      <h4 style="color:${color};" class="${String(title1).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</h4>
-      <h4 style="color:${color};" class="${String(title2).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2}</h4>
+      <${H1} style="color:${color};text-align:${align};" class="${String(title1).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title1}</${H1}>
+      <${H2} style="color:${color};text-align:${align};" class="${String(title2).toLowerCase().includes('halloween') ? 'newsletterTitleH1' : 'newsletterTitleH2'}">${title2}</${H2}>
     `,
   };
 

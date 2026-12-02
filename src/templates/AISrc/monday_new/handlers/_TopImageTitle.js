@@ -11,6 +11,7 @@ export const TopImageTitleHandler = ({ links, queries, TopImageTitle_data, type,
         color: TopImageTitle_data?.color,
         backgroundColor: TopImageTitle_data?.backgroundColor,
         type: TopImageTitle_data?.type,
+        align: TopImageTitle_data?.align ?? 'center',
         renderType: type,
         className: TopImageTitle_data?.className ?? '',
       })
