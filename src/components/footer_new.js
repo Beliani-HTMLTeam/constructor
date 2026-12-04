@@ -44,6 +44,13 @@ const SEE_YOU_SOON_V2_FROM = new Date(2026, 10, 16); // 10 = November
 export function shouldUseSeeYouSoonV2(cDate) {
   return isFromDate(cDate, SEE_YOU_SOON_V2_FROM);
 }
+
+// "See you soon" banner is hidden from the newsletter of 10.12.2026 on (older campaigns keep it)
+const HIDE_SEE_YOU_SOON_FROM = new Date(2026, 11, 10); // 11 = December
+
+export function shouldShowSeeYouSoon(cDate) {
+  return !isFromDate(cDate, HIDE_SEE_YOU_SOON_FROM);
+}
  
 // Bigger titles ("Download our app", "Stay up to date") from the newsletter of 16.11.2026 on:
 // 22px desktop / 20px mobile (classes ...TitleV2 in footer.css / footer-landing.css).
@@ -274,6 +281,7 @@ export function Footer(sections, options, name) {
   const stackSocials = useTitleV2;
 
   const showXSocial = shouldShowXSocial(options?.campaignDate);
+  const showSeeYouSoon = shouldShowSeeYouSoon(options?.campaignDate);
  
   const frame = (c, rows) => rows;
  
@@ -572,8 +580,8 @@ export function Footer(sections, options, name) {
  
   const json_footer = {
     seeYouSoon: {
-      [types.NEWSLETTER]: { value: (data) => seeYouSoon(data, false) },
-      [types.LANDINGPAGE]: { value: (data) => seeYouSoon(data, true) },
+      [types.NEWSLETTER]: { value: (data) => (showSeeYouSoon ? seeYouSoon(data, false) : '') },
+      [types.LANDINGPAGE]: { value: (data) => (showSeeYouSoon ? seeYouSoon(data, true) : '') },
     },
     workBanner: {
       [types.NEWSLETTER]: { value: () => `` },
