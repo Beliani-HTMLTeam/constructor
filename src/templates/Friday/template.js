@@ -45,7 +45,9 @@ const Friday = async ({
   getProductById,
   add_utm,
 
-  footer_theme
+  footer_theme,
+  // false = no footer (e.g. landing pages). Set per template entry; default shows it.
+  showFooter = true,
 }) => {
   // console.log(categories);
 
@@ -159,7 +161,9 @@ const TimerElement = await TimerHandler({
 		hasSmallTilesCategory = true;
 	}
 
-	const FooterElement = Footer({ getFooter, getCategoryLink, getCategoryTitle, queries, country, type, id, hasSmallTilesCategory, selectedCampaign, date, theme: footer_theme });
+	const FooterElement = showFooter
+		? Footer({ getFooter, getCategoryLink, getCategoryTitle, queries, country, type, id, hasSmallTilesCategory, selectedCampaign, date, theme: footer_theme })
+		: '';
 
   return `
     ${HeaderElement}
@@ -201,11 +205,11 @@ const TimerElement = await TimerHandler({
 
       ${IntroAfterTimerAfterCategoriesElement}
 
-     <tr>
+     ${FooterElement ? `<tr>
         <td valign="top" style="padding:0;border:0;">
                ${FooterElement}
         </td>
-      </tr>
+      </tr>` : ''}
     </table>
       
   `;

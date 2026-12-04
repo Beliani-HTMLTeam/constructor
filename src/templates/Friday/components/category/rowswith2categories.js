@@ -62,7 +62,12 @@ const getSrc = (item) => {
 	return typeof item.src === 'object' ? item.src.src : item.src;
 };
  
-const getHref = ({ item, getCategoryLink, add_utm, fallbackHref }) => {
+const getHref = ({ item, getCategoryLink, add_utm, fallbackHref, country }) => {
+	// Per-shop final URL, used as-is (no category translation) + utm for newsletters:
+	// item.hrefOverrides = { PT: 'https://www.beliani.pt/acessorios/acessorios-para-casa/' }
+	const hrefOverride = getOverride(item?.hrefOverrides, country);
+	if (hrefOverride) return typeof add_utm === 'function' ? add_utm(String(hrefOverride)) : String(hrefOverride);
+
 	const href = item?.href;
  
 	if (!href) return fallbackHref ?? '#';
@@ -223,8 +228,21 @@ export const render = ({
 	//   'button'            – name centered, filled CTA button underneath (style: category.tileButton)
 	const textInRow = category?.tileTextLayout === 'inRow';
 	const textAsButton = category?.tileTextLayout === 'button';
-	const tileButton = { ...TILE_BUTTON_DEFAULTS, ...(category?.tileButton ?? {}) };
+	// Per-shop tweaks: category.tileButton.overrides = { 'fr,chfr,befr': { mobileFontSize: '14px' } }
+	// (keys as in item.overrides: shop slugs or groups, comma-separated).
+	const { overrides: tileButtonOverrides, ...tileButtonBase } = category?.tileButton ?? {};
+	const tileButtonOverride = getOverride(tileButtonOverrides, country);
+	const tileButton = {
+		...TILE_BUTTON_DEFAULTS,
+		...tileButtonBase,
+		...(tileButtonOverride && typeof tileButtonOverride === 'object' ? tileButtonOverride : {}),
+	};
 	const nameColor = category?.tileNameColor;
+	// 'button' layout: optional class on the tile name link, per shop, for campaign CSS
+	// (e.g. a smaller mobile size): category.tileNameClass = { FI: 'categoryTileNameFi' }
+	const tileNameClass = getOverride(category?.tileNameClass, country);
+	// Inline font-family on every tile label: Outlook ignores the <style> font and falls back to Times New Roman.
+	const fontCss = `font-family: ${renderType === 'landing' ? "'Poppins'" : "'Open Sans'"}, sans-serif;`;
 	const ctaColor = category?.tileCtaColor;
 	// text-decoration of the tile CTA link ('none' = no underline), default underline
 	const ctaDecoration = category?.tileCtaDecoration ?? 'underline';
@@ -304,7 +322,7 @@ export const render = ({
 				continue;
 			}
  
-			const href = getHref({ item, getCategoryLink, add_utm, fallbackHref: categoryHref });
+			const href = getHref({ item, getCategoryLink, add_utm, fallbackHref: categoryHref, country });
 			const name = getName({ item, getCategoryTitle, country });
 			const src = getSrc(item);
 			const imgHeight = getImageHeight({ category, width });
@@ -317,10 +335,10 @@ export const render = ({
 			`;
  
 			if (showText && textInRow) {
-				const nameLink = `<a href="${href}" style="color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>`;
-				const ctaLink = `<a href="${href}" class="frenchDaysCategoryCta" style="color: ${ctaColor ?? '#000000'}; text-decoration: ${ctaDecoration};">${ctaText}</a>`;
-				const nameStyle = `text-align: left; font-size: 20px; font-weight: 600; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} word-break: normal; overflow-wrap: break-word; hyphens: manual; color: ${nameColor ?? '#750000'};`;
-				const ctaStyle = `font-weight: 600; ${msoLine(MSO_NAME_LINE)} word-break: normal; overflow-wrap: break-word; hyphens: manual;`;
+				const nameLink = `<a href="${href}" style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>`;
+				const ctaLink = `<a href="${href}" class="frenchDaysCategoryCta" style="${fontCss} color: ${ctaColor ?? '#000000'}; text-decoration: ${ctaDecoration};">${ctaText}</a>`;
+				const nameStyle = `${fontCss} text-align: left; font-size: 20px; font-weight: 600; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} word-break: normal; overflow-wrap: break-word; hyphens: manual; color: ${nameColor ?? '#750000'};`;
+				const ctaStyle = `${fontCss} font-weight: 600; ${msoLine(MSO_NAME_LINE)} word-break: normal; overflow-wrap: break-word; hyphens: manual;`;
 
 				if (stackText) {
 					// Name and CTA in SEPARATE rows of the outer table: the name row is as tall as the
@@ -364,8 +382,8 @@ export const render = ({
 				// Name and button in separate rows of the outer table, so all buttons of a row
 				// start at the same height even when a neighbour's name wraps to two lines.
 				nameCells += `
-					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct};${bgCss} padding-top: ${category?.tileNameSpaceBefore ?? 10}px; font-size: 20px; font-weight: 600; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
-						<a href="${href}" style="color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
+					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct};${bgCss} padding-top: ${category?.tileNameSpaceBefore ?? 10}px; ${fontCss} font-size: 20px; font-weight: 600; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
+						<a href="${href}"${tileNameClass ? ` class="${tileNameClass}"` : ''} style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
 					</td>
 				`;
 
@@ -398,14 +416,14 @@ export const render = ({
 				`;
 			} else if (showText) {
 				nameCells += `
-					<td class="newsletterCategoryTile frenchDaysCategoryName categoryTileStackedName" width="${width}" valign="top" align="center" style="width: ${widthPct}; padding-top: 16px; font-size: 20px; font-weight: 700; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; word-break: break-word; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
-						<a href="${href}" style="color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
+					<td class="newsletterCategoryTile frenchDaysCategoryName categoryTileStackedName" width="${width}" valign="top" align="center" style="width: ${widthPct}; padding-top: 16px; ${fontCss} font-size: 20px; font-weight: 700; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; word-break: break-word; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
+						<a href="${href}" style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
 					</td>
 				`;
  
 				ctaCells += `
-					<td class="newsletterCategoryTile categoryTileStackedCta" width="${width}" valign="top" align="center" style="width: ${widthPct}; padding-top: 6px; font-size: 16px; line-height: 1.25; ${msoLine(MSO_STACKED_CTA_LINE)} vertical-align: top; word-break: break-word; overflow-wrap: break-word;">
-						<a href="${href}" class="frenchDaysCategoryCta" style="color: ${ctaColor ?? '#000000'}; text-decoration: ${ctaDecoration};">${ctaText}</a>
+					<td class="newsletterCategoryTile categoryTileStackedCta" width="${width}" valign="top" align="center" style="width: ${widthPct}; padding-top: 6px; ${fontCss} font-size: 16px; line-height: 1.25; ${msoLine(MSO_STACKED_CTA_LINE)} vertical-align: top; word-break: break-word; overflow-wrap: break-word;">
+						<a href="${href}" class="frenchDaysCategoryCta" style="${fontCss} color: ${ctaColor ?? '#000000'}; text-decoration: ${ctaDecoration};">${ctaText}</a>
 					</td>
 				`;
 			}
