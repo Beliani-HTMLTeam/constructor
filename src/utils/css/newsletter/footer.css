@@ -186,6 +186,13 @@ img {
   .newsletterNewSocialIcon {
     padding-left: 13px !important;
   }
+
+  /* advantages: the inline 550px cap stays for Outlook (no media queries there); here the row
+     stretches with the narrower mobile paddings (601–768px), the same as Klarna */
+  .newsletterAdvantagesTable,
+  .newsletterAdvantagesImg {
+    max-width: 100% !important;
+  }
 }
  
 @media screen and (max-width: 650px) {

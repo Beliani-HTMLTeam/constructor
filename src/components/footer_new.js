@@ -214,7 +214,7 @@ const advantageCell = (item, href, i) => {
   return `
   <td width="${width}" valign="top"${fill ? ` bgcolor="${ADVANTAGE_BG}"` : ''} style="width: ${percent}%; font-size: 0; line-height: 0;${fill ? ` background-color: ${ADVANTAGE_BG};` : ''}">
     <a href="${href}">
-      <img loading="lazy" src="${item.src}" alt="Advantages" width="${width}" height="${ADVANTAGE_HEIGHT}" border="0" style="display: block; border: 0; width: 100%; max-width: ${width}px; height: auto;" />
+      <img loading="lazy" class="newsletterAdvantagesImg" src="${item.src}" alt="Advantages" width="${width}" height="${ADVANTAGE_HEIGHT}" border="0" style="display: block; border: 0; width: 100%; max-width: ${width}px; height: auto;" />
     </a>
   </td>`;
 };
@@ -604,7 +604,7 @@ export function Footer(sections, options, name) {
           return frame(NL, `
                   <tr>
                       <td class="${NL.container30}" bgcolor="#ffffff" style="background-color: #ffffff; mso-padding-alt: 0px 20px 0px 20px;">
-                          <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 auto; width: 100%; max-width: ${ADVANTAGES_WIDTH}px; table-layout: fixed; background-color: #ffffff;">
+                          <table role="presentation" align="center" cellspacing="0" cellpadding="0" border="0" width="100%" class="newsletterAdvantagesTable" style="margin: 0 auto; width: 100%; max-width: ${ADVANTAGES_WIDTH}px; table-layout: fixed; background-color: #ffffff;">
                               <tbody>
                                   <tr>
                                       ${cell(0)}
