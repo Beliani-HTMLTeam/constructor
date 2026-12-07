@@ -211,7 +211,7 @@ const Timer = ({
 								text: title,
 								tableContainer: true,
 								className: 'newsletterSubtitleTimer',
-								spanStyle: `color: ${color};${type == 'newsletter' ? ' font-family: "Open Sans", sans-serif;' : ''}`,
+								spanStyle: `color: ${color};${type == 'newsletter' ? " font-family: 'Open Sans', sans-serif;" : ''}`,
 								align: 'center',
 							})}
             </td>
@@ -223,7 +223,7 @@ const Timer = ({
 								text: subtitle,
 								tableContainer: true,
 								className: 'newsletterSubtitleTimer',
-								spanStyle: `color: ${color};${type == 'newsletter' ? ' font-family: "Open Sans", sans-serif;' : ''}`,
+								spanStyle: `color: ${color};${type == 'newsletter' ? " font-family: 'Open Sans', sans-serif;" : ''}`,
 								align: 'center',
 							})}
             </td>
