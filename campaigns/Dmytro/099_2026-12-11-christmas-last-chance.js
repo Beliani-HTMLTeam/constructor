@@ -69,6 +69,11 @@ const button = {
 const timer = {
 	deadline: '2026-12-13',
 	utmContent: 'advent_inside_banner',
+	cta: {
+		overrides: {
+			FI: 'Avaa luukku',
+		},
+	},
 };
 
 const timerInside = {
