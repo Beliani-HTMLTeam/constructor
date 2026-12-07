@@ -208,6 +208,7 @@ export const render = ({ queries, links, getPhrase, renderType, categoryHref, ca
 			textColor: cfg.cta.color,
 			align: 'center',
 			insideTr: true,
+			tdClass: 'newsletterContainer',
 			variant: 'button',
 			textTransform: 'none'
 		});
