@@ -127,6 +127,9 @@ const intro = {
 	spaceTop: 'newsletterBottom35px',
 	cta: {
 		...button,
+		overrides: {
+			FI: 'Tutustu valikoimaan',
+		},
 		spaceBefore: 'newsletterBottom35px',
 		spaceAfter: 'newsletterBottom35px',
 	},
