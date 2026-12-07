@@ -24,12 +24,14 @@ const xlsxAccount = new JWT({
 const STATIC_SHEET_ID = process.env.GOOGLE_STATIC_SHEET_ID;
 const DYNAMIC_2025_ID = process.env.GOOGLE_DYNAMIC_2025_ID;
 const DYNAMIC_2026_ID = process.env.GOOGLE_DYNAMIC_2026_ID;
+const DYNAMIC_2027_ID = process.env.GOOGLE_DYNAMIC_2027_ID;
 
 const STATIC_TRANSLATIONS = new GoogleSpreadsheet(STATIC_SHEET_ID, xlsxAccount);
 
 const DYNAMIC_SHEETS: Record<number, GoogleSpreadsheet> = {
   2025: new GoogleSpreadsheet(DYNAMIC_2025_ID, xlsxAccount),
   2026: new GoogleSpreadsheet(DYNAMIC_2026_ID, xlsxAccount),
+  2027: new GoogleSpreadsheet(DYNAMIC_2027_ID, xlsxAccount),
 };
 
 export async function getStaticTranslations() {
