@@ -47,8 +47,12 @@ const Categories = async ({ getPhrase, getCategoryLink, getCategoryTitle, catego
   return html;
 };
 
+const PLAIN_COLOR = /^(#[0-9a-f]{3,8}|[a-z]+)$/i;
+
 const renderCategory = async (category, id, queries, getPhrase, getCategoryLink, getCategoryTitle, add_utm, links, type, country) => {
   const background = category.background ?? 'white';
+  const isPlainColor = PLAIN_COLOR.test(String(background).trim()) && background !== 'transparent';
+  const wrapperBgAttrs = isPlainColor ? ` bgcolor="${background}" style="background-color: ${background};"` : '';
   const color = category.color ?? '#000000';
   const container = category.container;
   const containerClass = container ?? 'newsletterContainer';
@@ -120,7 +124,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
             text: category.paragraph.text ?? queries.paragraphs?.[id] ?? 'Translation not found',
             align: category.paragraph.align,
             insideTable: true,
-            spanStyle: `${category.paragraph.styles ?? ''} color: ${category.paragraph.color ?? color};`,
+            spanStyle: `display: block; ${category.paragraph.styles ?? ''} color: ${category.paragraph.color ?? color};`,
             className: category.paragraph.className ?? 'newsletterParagraph',
             tableContainer: category.paragraph.container ?? containerClass,
           })}
@@ -233,7 +237,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
   return `
 
   <tr>
-    <td>
+    <td${wrapperBgAttrs}>
       <table style="${styles}" cellspacing="0" cellpadding="0" border="0" width="100%">
         ${renderSpace(category.paddingTop, id === 0 ? 60 : 35)}
 
