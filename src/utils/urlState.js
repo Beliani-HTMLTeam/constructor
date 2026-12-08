@@ -1,9 +1,17 @@
 import { getState, subscribeState } from '@/main/state/appState.js';
-import { PREVIEW_MODE } from '@/main/rendering/preview.js';
+import { PREVIEW_MODE, PREVIEW_ORIENT } from '@/main/rendering/preview.js';
 import { templateToParam, languageToParam } from '@/utils/selectionParams.js';
 
-const URL_PARAMS = ['scope', 'campaign', 'template', 'shop', 'lang', 'view'];
-const SYNCED_STATE_KEYS = new Set(['scope', 'selectedCampaign', 'template', 'shop', 'selectedLanguage', 'previewMode']);
+const URL_PARAMS = ['scope', 'campaign', 'template', 'shop', 'lang', 'view', 'orient'];
+const SYNCED_STATE_KEYS = new Set([
+  'scope',
+  'selectedCampaign',
+  'template',
+  'shop',
+  'selectedLanguage',
+  'previewMode',
+  'previewOrient',
+]);
 
 // read at import time, before the first state change rewrites the URL
 export const initialUrlParams = (() => {
@@ -29,7 +37,11 @@ function buildSearchParams() {
   const languageParam = campaignId && shop && language ? languageToParam(language, shop) : null;
   if (languageParam) params.set('lang', languageParam);
 
-  if (getState('previewMode') === PREVIEW_MODE.MOBILE) params.set('view', PREVIEW_MODE.MOBILE);
+  const previewMode = getState('previewMode');
+  if (previewMode && previewMode !== PREVIEW_MODE.DESKTOP) {
+    params.set('view', previewMode);
+    if (getState('previewOrient') === PREVIEW_ORIENT.LANDSCAPE) params.set('orient', PREVIEW_ORIENT.LANDSCAPE);
+  }
 
   return params;
 }

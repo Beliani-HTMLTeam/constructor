@@ -152,15 +152,29 @@
         <img src="/icons/waypoints.svg" class="svg-icon" />
       </button>
 
-      <button id="preview_width" class="fab" type="button" aria-label="Toggle mobile preview" aria-pressed="false">
-        <span class="fab-label">Mobile preview (390px)</span>
-        <img src="/icons/smartphone.svg" class="svg-icon" />
-      </button>
-
       <button id="new_products" class="fab" type="button" aria-label="Manage Products">
         <span class="fab-label">Manage Products</span>
         <img src="/icons/shopping-cart.svg" class="svg-icon" />
         <span id="products-badge-root"></span>
+      </button>
+    </div>
+
+    <div id="device-bar" role="toolbar" aria-label="Preview device">
+      <button class="device-bar__view" type="button" data-view="desktop" aria-pressed="false" title="Desktop">
+        <img src="/icons/monitor.svg" class="svg-icon" alt="Desktop" />
+      </button>
+      <button class="device-bar__view" type="button" data-view="tablet" aria-pressed="false" title="Tablet 820px">
+        <img src="/icons/tablet.svg" class="svg-icon" alt="Tablet" />
+      </button>
+      <button class="device-bar__view" type="button" data-view="mobile" aria-pressed="false" title="Mobile 390px">
+        <img src="/icons/smartphone.svg" class="svg-icon" alt="Mobile" />
+      </button>
+      <span class="device-bar__separator"></span>
+      <button id="device_rotate" class="device-bar__button" type="button" title="Rotate" hidden>
+        <img src="/icons/rotate-cw.svg" class="svg-icon" alt="Rotate" />
+      </button>
+      <button id="device_fullscreen" class="device-bar__button" type="button" aria-pressed="false" title="Fullscreen">
+        <img src="/icons/maximize.svg" class="svg-icon" alt="Fullscreen" />
       </button>
     </div>
 

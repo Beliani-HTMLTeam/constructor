@@ -23,7 +23,7 @@ export function getDOMElements() {
     selectTemplatesWrapper: selectTemplates?.parentElement,
 
     newProducts: document.querySelector('#new_products'),
-    previewWidth: document.querySelector('#preview_width'),
+    deviceBar: document.querySelector('#device-bar'),
     newCampaign: document.querySelector('#new_campaign'),
     copyTemplate: document.querySelector('.copyTemplate'),
     downloadEml: document.querySelector('.downloadEml'),

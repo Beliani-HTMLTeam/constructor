@@ -446,11 +446,74 @@ body {
   text-align: center;
 }
 
-/* mobile preview iframe */
 .container #app-content .preview-frame {
   display: block;
-  margin: 0 auto;
+  margin: 64px auto 24px;
   border: 0;
   background: #ffffff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+#device-bar {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  translate: -50% 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(168, 168, 168, 0.25);
+  border-radius: 999px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 36px rgba(191, 191, 191, 0.35);
+}
+
+#device-bar .device-bar__view,
+#device-bar .device-bar__button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#device-bar .device-bar__view[hidden],
+#device-bar .device-bar__button[hidden] {
+  display: none;
+}
+
+#device-bar .device-bar__view:hover,
+#device-bar .device-bar__button:hover {
+  background: #ececec;
+}
+
+#device-bar .device-bar__view[aria-pressed="true"],
+#device-bar .device-bar__button[aria-pressed="true"] {
+  background: #6366f1;
+}
+
+#device-bar .svg-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 0.75;
+}
+
+#device-bar [aria-pressed="true"] .svg-icon {
+  opacity: 1;
+  filter: brightness(0) invert(1);
+}
+
+#device-bar .device-bar__separator {
+  width: 1px;
+  height: 20px;
+  margin: 0 4px;
+  background: rgba(168, 168, 168, 0.4);
 }

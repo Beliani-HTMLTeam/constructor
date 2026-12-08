@@ -11,8 +11,6 @@ import { openCreateCampaignModal } from '@/main/ui/createCampaign.js';
 import { openManageProductsModal } from '@/main/ui/manageProducts/index.js';
 import { openOutlookPreview } from '@/main/ui/outlookPreview/index.js';
 import { renderTemplateHtmlForCountry } from '@/main/rendering/templateRenderer.js';
-import { initialUrlParams } from '@/utils/urlState.js';
-import { PREVIEW_MODE, MOBILE_PREVIEW_WIDTH, setPreviewMode } from '@/main/rendering/preview.js';
 
 import { toast } from 'sonner';
 import { optimizeHtmlImages } from '@/helpers/optimizeHtmlImages.js';
@@ -60,7 +58,6 @@ function addLangToLP(html, country) {
 
 const TEMPLATE_TYPE_LABELS = { newsletter: 'NSLT', landing: 'LP', banner: 'BANNER' };
 const COPIED_FEEDBACK_MS = 2200;
-const PREVIEW_MODE_STORAGE_KEY = 'constructor_preview_mode';
 
 export function setupCopyTemplateHandler(elements, getState, jsConfetti) {
   const { copyTemplate } = elements;
@@ -187,51 +184,6 @@ export function setupOutlookPreviewHandler(elements) {
   const { outlookPreview } = elements;
 
   outlookPreview?.addEventListener('click', () => openOutlookPreview());
-}
-
-function readStoredPreviewMode() {
-  try {
-    return localStorage.getItem(PREVIEW_MODE_STORAGE_KEY);
-  } catch {
-    return null;
-  }
-}
-
-function storePreviewMode(mode) {
-  try {
-    localStorage.setItem(PREVIEW_MODE_STORAGE_KEY, mode);
-  } catch {
-    // storage unavailable, the choice just isn't remembered
-  }
-}
-
-export function setupPreviewWidthHandler(elements, setState) {
-  const { previewWidth } = elements;
-  if (!previewWidth) return;
-
-  const label = previewWidth.querySelector('.fab-label');
-  const validModes = Object.values(PREVIEW_MODE);
-
-  const showMode = (mode) => {
-    const isMobile = mode === PREVIEW_MODE.MOBILE;
-    previewWidth.classList.toggle('is-active', isMobile);
-    previewWidth.setAttribute('aria-pressed', String(isMobile));
-    label.textContent = isMobile ? 'Back to desktop preview' : `Mobile preview (${MOBILE_PREVIEW_WIDTH}px)`;
-  };
-
-  const urlMode = initialUrlParams.view;
-  let mode = validModes.includes(urlMode) ? urlMode : readStoredPreviewMode();
-  if (!validModes.includes(mode)) mode = PREVIEW_MODE.DESKTOP;
-
-  setState('previewMode', mode);
-  showMode(mode);
-
-  previewWidth.addEventListener('click', () => {
-    mode = mode === PREVIEW_MODE.MOBILE ? PREVIEW_MODE.DESKTOP : PREVIEW_MODE.MOBILE;
-    storePreviewMode(mode);
-    showMode(mode);
-    setPreviewMode(mode);
-  });
 }
 
 export function setupOpenCampaignHandler(elements, getState) {

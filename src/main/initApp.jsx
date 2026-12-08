@@ -6,10 +6,10 @@ import { setState, getState } from '@/main/state/appState.js';
 import { UpperSelects } from '@/main/ui/UpperSelects';
 import { PurgeSelect } from '@/main/ui/PurgeSelect';
 import { ProductsBadge } from '@/main/ui/ProductsBadge';
+import { setupDeviceBar } from '@/main/ui/deviceBar.js';
 
 import {
   setupProductsHandler,
-  setupPreviewWidthHandler,
   setupCopyTemplateHandler,
   setupDownloadEmlHandler,
   setupOutlookPreviewHandler,
@@ -52,7 +52,7 @@ export function initApp({ scopes, initialScope, campaigns, shops, config, onScop
 
 function setupButtonListeners(elements, { campaigns, jsConfetti }) {
   setupProductsHandler(elements, setState, getState);
-  setupPreviewWidthHandler(elements, setState);
+  setupDeviceBar(elements, setState);
   // setupNewCampaignHandler(elements, campaigns);
   setupCopyTemplateHandler(elements, getState, jsConfetti);
   setupDownloadEmlHandler(elements, getState);
