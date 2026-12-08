@@ -24,6 +24,7 @@ import lp_blackweek2 from '@css/landing/blackweek2.css?inline';
 
 import nslt_advent_calendar_2026 from '@css/newsletter/advent2026.css?inline';
 import lp_advent_calendar_2026 from '@css/landing/advent2026.css?inline';
+import lp_wide from '@css/landing/wide.css?inline';
 
 import cgb_desktop from '@css/cgb/desktop.css?inline';
 import cgb_mobile from '@css/cgb/mobile.css?inline';
@@ -64,6 +65,7 @@ export const types = {
     LP_BLACK_WEEK2: lp_blackweek2,
 
     LP_ADVENT_CALENDAR_2026: lp_advent_calendar_2026,
+    LP_WIDE: lp_wide,
 
     CGB: {
       DESKTOP: cgb_desktop,
