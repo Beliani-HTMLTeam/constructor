@@ -11,6 +11,7 @@
   --wide-radius: 4px;
   --wide-pad-x: 64px;
 
+  container: wide / inline-size;
   font-family: 'Poppins', sans-serif;
   color: var(--wide-text);
   line-height: 1.2;
@@ -191,7 +192,7 @@
 }
 
 #newsletter .wideFeatureName {
-  padding: 15px 18px 16px;
+  padding: 12px;
   font-size: 20px;
   font-weight: 600;
   text-transform: uppercase;
@@ -363,8 +364,8 @@
   }
 }
 
-@media screen and (max-width: 1024px) {
-  #newsletter .wideLp {
+@container wide (max-width: 1024px) {
+  #newsletter .wideLp > * {
     --wide-pad-x: 32px;
   }
 
@@ -424,8 +425,8 @@
   }
 }
 
-@media screen and (max-width: 768px) {
-  #newsletter .wideLp {
+@container wide (max-width: 768px) {
+  #newsletter .wideLp > * {
     --wide-pad-x: 16px;
   }
 
