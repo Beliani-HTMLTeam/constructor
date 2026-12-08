@@ -160,6 +160,7 @@
     </div>
 
     <div id="device-bar" role="toolbar" aria-label="Preview device">
+      <span class="device-bar__handle" title="Drag to move, double-click to reset" aria-hidden="true"></span>
       <button class="device-bar__view" type="button" data-view="desktop" aria-pressed="false" title="Desktop">
         <img src="/icons/monitor.svg" class="svg-icon" alt="Desktop" />
       </button>
@@ -170,7 +171,7 @@
         <img src="/icons/smartphone.svg" class="svg-icon" alt="Mobile" />
       </button>
       <span class="device-bar__separator"></span>
-      <button id="device_rotate" class="device-bar__button" type="button" title="Rotate" hidden>
+      <button id="device_rotate" class="device-bar__button" type="button" aria-pressed="false" title="Rotate" hidden>
         <img src="/icons/rotate-cw.svg" class="svg-icon" alt="Rotate" />
       </button>
       <button id="device_fullscreen" class="device-bar__button" type="button" aria-pressed="false" title="Fullscreen">

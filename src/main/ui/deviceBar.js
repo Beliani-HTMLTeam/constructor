@@ -5,7 +5,12 @@ const STORAGE_KEYS = {
   mode: 'constructor_preview_mode',
   orient: 'constructor_preview_orient',
   fullscreen: 'constructor_preview_fullscreen',
+  barPosition: 'constructor_device_bar_position',
 };
+
+const POSITIONED_CLASS = 'is-positioned';
+const DRAGGING_CLASS = 'is-dragging';
+const VIEWPORT_MARGIN = 8;
 
 const FULLSCREEN_CLASS = 'preview-fullscreen';
 const FULLSCREEN_ICONS = { on: '/icons/minimize.svg', off: '/icons/maximize.svg' };
@@ -58,6 +63,81 @@ const setupFullscreen = (button) => {
   document.addEventListener('keydown', leaveOnEscape, true);
 };
 
+const readStoredPosition = () => {
+  try {
+    const position = JSON.parse(localStorage.getItem(STORAGE_KEYS.barPosition));
+    return Number.isFinite(position?.left) && Number.isFinite(position?.top) ? position : null;
+  } catch {
+    return null;
+  }
+};
+
+const setupDragging = (bar, handle) => {
+  const clamp = (value, max) => Math.min(Math.max(value, VIEWPORT_MARGIN), Math.max(VIEWPORT_MARGIN, max));
+
+  const placeAt = (left, top) => {
+    const { width, height } = bar.getBoundingClientRect();
+    const position = {
+      left: clamp(left, window.innerWidth - width - VIEWPORT_MARGIN),
+      top: clamp(top, window.innerHeight - height - VIEWPORT_MARGIN),
+    };
+
+    bar.classList.add(POSITIONED_CLASS);
+    bar.style.left = `${position.left}px`;
+    bar.style.top = `${position.top}px`;
+    return position;
+  };
+
+  const resetPosition = () => {
+    bar.classList.remove(POSITIONED_CLASS);
+    bar.style.left = '';
+    bar.style.top = '';
+    localStorage.removeItem(STORAGE_KEYS.barPosition);
+  };
+
+  const keepInViewport = () => {
+    if (!bar.classList.contains(POSITIONED_CLASS)) return;
+    const stored = readStoredPosition();
+    if (stored) placeAt(stored.left, stored.top);
+  };
+
+  const startDrag = (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+
+    const rect = bar.getBoundingClientRect();
+    const offsetX = event.clientX - rect.left;
+    const offsetY = event.clientY - rect.top;
+    let position = placeAt(rect.left, rect.top);
+
+    const move = (moveEvent) => {
+      position = placeAt(moveEvent.clientX - offsetX, moveEvent.clientY - offsetY);
+    };
+
+    const stop = () => {
+      bar.classList.remove(DRAGGING_CLASS);
+      handle.releasePointerCapture(event.pointerId);
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', stop);
+      handle.removeEventListener('pointercancel', stop);
+      localStorage.setItem(STORAGE_KEYS.barPosition, JSON.stringify(position));
+    };
+
+    bar.classList.add(DRAGGING_CLASS);
+    handle.setPointerCapture(event.pointerId);
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', stop);
+    handle.addEventListener('pointercancel', stop);
+  };
+
+  const stored = readStoredPosition();
+  if (stored) placeAt(stored.left, stored.top);
+
+  handle.addEventListener('pointerdown', startDrag);
+  handle.addEventListener('dblclick', resetPosition);
+  window.addEventListener('resize', keepInViewport);
+};
+
 export const setupDeviceBar = ({ deviceBar }, setState) => {
   const viewButtons = [...deviceBar.querySelectorAll('[data-view]')];
   const rotateButton = deviceBar.querySelector('#device_rotate');
@@ -66,6 +146,7 @@ export const setupDeviceBar = ({ deviceBar }, setState) => {
   const showState = () => {
     viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === mode)));
     rotateButton.hidden = mode === PREVIEW_MODE.DESKTOP;
+    rotateButton.setAttribute('aria-pressed', String(orient === PREVIEW_ORIENT.LANDSCAPE));
     rotateButton.title = orient === PREVIEW_ORIENT.LANDSCAPE ? 'Rotate to portrait' : 'Rotate to landscape';
   };
 
@@ -96,4 +177,5 @@ export const setupDeviceBar = ({ deviceBar }, setState) => {
   viewButtons.forEach((button) => button.addEventListener('click', () => selectView(button.dataset.view)));
   rotateButton.addEventListener('click', rotate);
   setupFullscreen(deviceBar.querySelector('#device_fullscreen'));
+  setupDragging(deviceBar, deviceBar.querySelector('.device-bar__handle'));
 };

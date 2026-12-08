@@ -57,12 +57,29 @@ function toFrameDocument(html) {
   ].join('');
 }
 
+// the iframe never scrolls itself (#app does), so its height follows the content; the device height is the minimum
+function fitFrameToContent(frame, minHeight) {
+  const frameDocument = frame.contentDocument;
+  const frameWindow = frame.contentWindow;
+  if (!frameDocument || !frameWindow) return;
+
+  const setHeight = () => {
+    const contentHeight = Math.ceil(frameDocument.documentElement.getBoundingClientRect().height);
+    frame.style.height = `${Math.max(contentHeight, minHeight)}px`;
+  };
+
+  setHeight();
+  new frameWindow.ResizeObserver(setHeight).observe(frameDocument.documentElement);
+}
+
 function renderInFrame(root, html, mode, size) {
   const frame = document.createElement('iframe');
   frame.className = 'preview-frame';
   frame.title = MODE_TITLES[mode];
+  frame.scrolling = 'no';
   frame.style.width = `${size.width}px`;
   frame.style.height = `${size.height}px`;
+  frame.addEventListener('load', () => fitFrameToContent(frame, size.height));
   frame.srcdoc = toFrameDocument(html);
 
   root.replaceChildren(frame);
