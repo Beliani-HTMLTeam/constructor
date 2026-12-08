@@ -44,8 +44,15 @@ const getFooterCss = (html, campaignDate) =>
         .map(({ css }) => css)
         .join('\n');
 
+const CSS_COMMENT = /\/\*[\s\S]*?\*\//g;
+const EXTRA_BLANK_LINES = /\n\s*\n\s*\n/g;
+
 const buildEffectiveCss = ({ templateToRender, footerCss, generatedCtaCss }) =>
-  [templateToRender.css ?? '', footerCss, templateToRender.additionalCss, generatedCtaCss].filter(Boolean).join('\n');
+  [templateToRender.css ?? '', footerCss, templateToRender.additionalCss, generatedCtaCss]
+    .filter(Boolean)
+    .join('\n')
+    .replace(CSS_COMMENT, '')
+    .replace(EXTRA_BLANK_LINES, '\n\n');
 
 const purgeCss = (html, css) => {
   const used = extractUsedSelectors(html);
