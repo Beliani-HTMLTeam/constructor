@@ -481,19 +481,20 @@ body {
 }
 
 #device-bar .device-bar__handle {
-  width: 14px;
+  width: 28px;
   height: 36px;
-  margin: 0 2px 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 2px;
+  border-radius: 999px;
   cursor: grab;
-  background-image: radial-gradient(circle, rgba(0, 0, 0, 0.35) 1.25px, transparent 1.5px);
-  background-size: 6px 6px;
-  background-position: center;
-  background-repeat: repeat;
-  background-clip: content-box;
-  padding: 9px 1px;
-  box-sizing: border-box;
   opacity: 0.7;
   transition: opacity 0.2s ease;
+}
+
+#device-bar .device-bar__handle .svg-icon {
+  pointer-events: none;
 }
 
 #device-bar .device-bar__handle:hover {

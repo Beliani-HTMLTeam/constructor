@@ -5,7 +5,6 @@ const STORAGE_KEYS = {
   mode: 'constructor_preview_mode',
   orient: 'constructor_preview_orient',
   fullscreen: 'constructor_preview_fullscreen',
-  barPosition: 'constructor_device_bar_position',
 };
 
 const POSITIONED_CLASS = 'is-positioned';
@@ -63,21 +62,14 @@ const setupFullscreen = (button) => {
   document.addEventListener('keydown', leaveOnEscape, true);
 };
 
-const readStoredPosition = () => {
-  try {
-    const position = JSON.parse(localStorage.getItem(STORAGE_KEYS.barPosition));
-    return Number.isFinite(position?.left) && Number.isFinite(position?.top) ? position : null;
-  } catch {
-    return null;
-  }
-};
-
 const setupDragging = (bar, handle) => {
+  let position = null;
+
   const clamp = (value, max) => Math.min(Math.max(value, VIEWPORT_MARGIN), Math.max(VIEWPORT_MARGIN, max));
 
   const placeAt = (left, top) => {
     const { width, height } = bar.getBoundingClientRect();
-    const position = {
+    position = {
       left: clamp(left, window.innerWidth - width - VIEWPORT_MARGIN),
       top: clamp(top, window.innerHeight - height - VIEWPORT_MARGIN),
     };
@@ -85,20 +77,17 @@ const setupDragging = (bar, handle) => {
     bar.classList.add(POSITIONED_CLASS);
     bar.style.left = `${position.left}px`;
     bar.style.top = `${position.top}px`;
-    return position;
   };
 
   const resetPosition = () => {
+    position = null;
     bar.classList.remove(POSITIONED_CLASS);
     bar.style.left = '';
     bar.style.top = '';
-    localStorage.removeItem(STORAGE_KEYS.barPosition);
   };
 
   const keepInViewport = () => {
-    if (!bar.classList.contains(POSITIONED_CLASS)) return;
-    const stored = readStoredPosition();
-    if (stored) placeAt(stored.left, stored.top);
+    if (position) placeAt(position.left, position.top);
   };
 
   const startDrag = (event) => {
@@ -108,11 +97,9 @@ const setupDragging = (bar, handle) => {
     const rect = bar.getBoundingClientRect();
     const offsetX = event.clientX - rect.left;
     const offsetY = event.clientY - rect.top;
-    let position = placeAt(rect.left, rect.top);
+    placeAt(rect.left, rect.top);
 
-    const move = (moveEvent) => {
-      position = placeAt(moveEvent.clientX - offsetX, moveEvent.clientY - offsetY);
-    };
+    const move = (moveEvent) => placeAt(moveEvent.clientX - offsetX, moveEvent.clientY - offsetY);
 
     const stop = () => {
       bar.classList.remove(DRAGGING_CLASS);
@@ -120,7 +107,6 @@ const setupDragging = (bar, handle) => {
       handle.removeEventListener('pointermove', move);
       handle.removeEventListener('pointerup', stop);
       handle.removeEventListener('pointercancel', stop);
-      localStorage.setItem(STORAGE_KEYS.barPosition, JSON.stringify(position));
     };
 
     bar.classList.add(DRAGGING_CLASS);
@@ -129,9 +115,6 @@ const setupDragging = (bar, handle) => {
     handle.addEventListener('pointerup', stop);
     handle.addEventListener('pointercancel', stop);
   };
-
-  const stored = readStoredPosition();
-  if (stored) placeAt(stored.left, stored.top);
 
   handle.addEventListener('pointerdown', startDrag);
   handle.addEventListener('dblclick', resetPosition);
