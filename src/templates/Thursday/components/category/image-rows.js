@@ -64,9 +64,11 @@ export const render = ({ tiles, queries, getCategoryLink, add_utm, category = {}
 		})
 		.join('');
 
+	const containerAttr = category.container ? ` class="${category.container}"` : ' style="padding: 0;"';
+
 	return `
   <tr>
-    <td style="padding: 0;">
+    <td${containerAttr}>
       <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="width: 100%; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt; ${bgAttr}">
         ${html}
       </table>
