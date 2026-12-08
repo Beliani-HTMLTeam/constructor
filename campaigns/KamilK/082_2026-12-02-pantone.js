@@ -1,18 +1,19 @@
-const campaignTranslationsSheet = '2026::👨‍🦯 pantone test';
+const campaignTranslationsSheet = '2026::02.12.26 - Pantone';
 
 const tableQueries = [
-	{ name: 'intro', tableRange: '21' },
-	{ name: 'categories', tableRange: '22:23' },
+	{ name: 'intro', tableRange: '20' },
+	{ name: 'categories', tableRange: '21:22' },
+	{ name: 'categoryLinks', tableRange: '29:32' },
 ];
 
-const DATE = '20261210';
+const DATE = '20261202';
 
-const lpHref = translateLink({ value: 'content/lp26-12-10' });
+const lpHref = translateLink({ value: 'content/lp26-12-02' });
 
 const links = {
-	TopImage_src: translateImage({ value: `${DATE}_01.png` }),
-	TopImage_src_1: translateImage({ value: `${DATE}_01_mobile.png` }),
-	TopImage_src_2: getImageUrl(`${DATE}_topImage.jpg`, true),
+	TopImage_src: translateImage({ value: `_${DATE}_tit_desktop.png` }),
+	TopImage_src_1: translateImage({ value: `_${DATE}_tit_mobile.png` }),
+	TopImage_src_2: getImageUrl(`${DATE}_top.png`, true),
 	TopImage_href: lpHref,
 
 	Intro_cta_href: lpHref,
@@ -36,10 +37,10 @@ const additionalCssLp = `
 `;
 
 const palette = {
-	page: '#F2E6E6',
+	page: '#E9F2F3',
 	text: '#000000',
-	accent: '#572731',
-	accentText: '#FFFFFF',
+	accent: '#86CED2',
+	accentText: '#000000',
 	outroButton: '#FFFFFF',
 	outroButtonText: '#000000',
 };
@@ -84,7 +85,7 @@ const introLp = {
 	},
 };
 
-const lineSrc = getImageUrl(`${DATE}_line.png`, true);
+const lineSrc = getImageUrl('20261210_line.png', true);
 
 const productCategory = (number, name, href, phrase, ids, { last = false } = {}) => ({
 	paddingTop: 0,
@@ -146,11 +147,11 @@ const productCategory = (number, name, href, phrase, ids, { last = false } = {})
 	products: ids.map((id, i) => ({
 		id,
 		...(id ? {} : { href }),
-		src: getImageUrl(`${DATE}_Pic${number}${i + 1}.png`, true),
+		src: getImageUrl(`${DATE}_Cat${number - 1}${i + 1}.png`, true),
 	})),
 });
 
-const outroHref = 'https://www.beliani.ch/living-room-furniture/';
+const outroHref = 'https://www.beliani.ch/living-room-furniture/all+products/';
 
 const outroDome = (src, tdClass) => ({
 	paddingTop: 0,
@@ -168,10 +169,10 @@ const outroDome = (src, tdClass) => ({
 	},
 });
 
-const outroDesktop = outroDome(translateImage({ value: `${DATE}_02.png` }), 'pantoneDesktop');
+const outroDesktop = outroDome(translateImage({ value: `_${DATE}_bringhome_desktop.png` }), 'pantoneDesktop');
 
 const outroMobile = {
-	...outroDome(translateImage({ value: `${DATE}_02_mobile.png` }), 'pantoneMobile'),
+	...outroDome(translateImage({ value: `_${DATE}_bringhome_mobile.png` }), 'pantoneMobile'),
 
 	cta: {
 		variant: 'button',
@@ -196,12 +197,12 @@ const outroMobile = {
 };
 
 const categories = [
-	productCategory(1, 'Furniture', 'https://www.beliani.ch/living-room-furniture/', 'Shop furniture', [
-		716727, 622259, 643547, 854995, 843632, 569865,
+	productCategory(1, 'Furniture', 'https://www.beliani.ch/living-room-furniture/all+products/', 'Shop furniture', [
+		697276, 680210, 605145, 724772, 658893, 667273,
 	]),
 
-	productCategory(2, 'Decor', 'https://www.beliani.ch/home-accessories/', 'Shop decor', [
-		194776, 845116, 694824, 666514, 849700, 850997,
+	productCategory(2, 'Decor', 'https://www.beliani.ch/home-accessories/all+products/', 'Shop decor', [
+		194772, 498094, 397052, 345674, 695492, 734012,
 	], { last: true }),
 
 	outroDesktop,
@@ -214,7 +215,7 @@ export default new entities.Campaign({
 	issueCardId: 550760,
 	version: 'new',
 	name: 'Pantone',
-	date: '10.12.2026',
+	date: '02.12.2026',
 	figmaUrl: '',
 	templates: [
 		{
