@@ -202,6 +202,9 @@ const categories = [
 					{
 						name: "Desks",
 						href: 'https://www.beliani.ch/office-furniture/desks-eng/',
+						overrides: {
+							HR: "Radni stolovi"
+						},
 						src: getImageUrl('20261227_Cat10.png', true),
 					}
 				],
