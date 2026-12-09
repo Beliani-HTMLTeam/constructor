@@ -10,26 +10,26 @@
     "frontend": "vite --port 5000"
   },
   "dependencies": {
-    "@vitejs/plugin-react": "^6.1.1",
-    "axios": "^1.20.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "axios": "^1.22.0",
     "compress-json": "^3.4.0",
     "cors": "^2.8.6",
-    "dotenv": "^17.4.2",
-    "express": "^5.2.1",
-    "google-auth-library": "^11.0.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "google-auth-library": "^11.3.4",
     "google-spreadsheet": "^5.3.0",
     "js-confetti": "^0.13.1",
-    "p-limit": "^7.3.2",
-    "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "sass": "^1.104.0",
+    "p-limit": "^7.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sass": "^1.108.2",
     "sonner": "^2.0.8",
-    "sweetalert2": "^11.26.25",
-    "vite": "^8.2.2"
+    "sweetalert2": "^11.26.26",
+    "vite": "^8.4.1"
   },
   "devDependencies": {
-    "baseline-browser-mapping": "^2.11.21",
-    "concurrently": "^10.0.5",
+    "baseline-browser-mapping": "^2.11.42",
+    "concurrently": "^10.1.0",
     "unplugin-auto-import": "^21.1.0",
     "vite-plugin-vanilla": "^2.1.1"
   }

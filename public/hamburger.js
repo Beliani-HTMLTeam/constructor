@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Close menu when window is resized above 1000px
   window.addEventListener('resize', function () {
-    if (window.innerWidth >= 1000) {
+    if (window.innerWidth >= 1000 && !document.body.classList.contains('preview-fullscreen')) {
       panel.classList.remove('open');
       overlay.classList.remove('active');
       // Pokaż hamburger, ukryj ikonę X

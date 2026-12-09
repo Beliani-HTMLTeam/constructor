@@ -170,9 +170,8 @@ const categories = [
 		href: 'https://www.beliani.ch/christmas-shop/',
 		// tree: PALOMAR 210 cm
 		imageProductId: 296157,
-		// ALTAELVA, AMBRE, IVRESSE (not in products.json), VALKAMA (inactive on SE), VUOTSO, PITEA, LAITON,
-		// MOTTI green velvet 45 cm (not on the SA list - the stars image shows the green ones)
-		products: lpProducts(0, [671432, 446905, 664722, 848081, 657273, 843143, 446887, 340869]),
+		// ALTAELVA, AMBRE, DOKKA, VALKAMA, VUOTSO, PITEA, LAITON, MOTTI
+		products: lpProducts(0, [671432, 446905, 336343, 848081, 657273, 843143, 446887, 340869]),
 	},
 	{
 		name: 'Timeless Red & Gold',
@@ -187,8 +186,8 @@ const categories = [
 		href: 'https://www.beliani.ch/christmas-shop/',
 		// tree: BASSIE
 		imageProductId: 202634,
-		// LISALMI, FIRVANA, PIELINEN, MOTTI white, TINNSJA, HALLANGEN, ICEDROP, HEINOLA
-		products: lpProducts(2, [846396, 676509, 674719, 340697, 674871, 651886, 677542, 846522]),
+		// LISALMI, FIRVANA, PIELINEN, MOTTI white, TINNSJA, HALLANGEN, ICEDROP, ROVANIEMI
+		products: lpProducts(2, [846396, 676509, 674719, 340697, 674871, 651886, 677542, 657122]),
 	},
 	{
 		name: 'Champagne Glow',

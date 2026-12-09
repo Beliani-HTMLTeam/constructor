@@ -1,0 +1,542 @@
+#newsletter {
+  margin: 0 auto;
+  width: 100%;
+}
+
+#newsletter .wideLp {
+  --wide-accent: #750000;
+  --wide-soft: #f6e7e6;
+  --wide-card: #ffffff;
+  --wide-text: #000000;
+  --wide-radius: 4px;
+  --wide-pad-x: 64px;
+
+  container: wide / inline-size;
+  font-family: 'Poppins', sans-serif;
+  color: var(--wide-text);
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+}
+
+#newsletter .wideLp a {
+  text-decoration: none;
+  color: inherit;
+}
+
+#newsletter .wideLp img {
+  display: block;
+  border: 0;
+}
+
+#newsletter .wideMissing {
+  padding: 20px;
+  color: #ff0000;
+  font-weight: 700;
+  text-align: center;
+}
+
+#newsletter .wideHero,
+#newsletter .wideHeroReverse {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+  background-color: var(--wide-hero-bg, var(--wide-soft));
+}
+
+#newsletter .wideHeroReverse .wideHeroText {
+  order: 2;
+}
+
+#newsletter .wideHeroText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 52px;
+}
+
+#newsletter .wideHeroBadge {
+  margin-bottom: 28px;
+  padding: 2px 24px;
+  border-radius: var(--wide-radius);
+  background-color: var(--wide-hero-accent, var(--wide-accent));
+  color: var(--wide-hero-badge-text, var(--wide-soft));
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1.3;
+  animation: wideFadeUp 0.7s ease-out both;
+}
+
+#newsletter .wideHeroBadge:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+#newsletter .wideHeroTitle {
+  color: var(--wide-hero-accent, var(--wide-accent));
+  font-size: 80px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.6);
+  animation: wideFadeUp 0.8s ease-out 0.24s both;
+}
+
+#newsletter .wideHeroMedia {
+  overflow: hidden;
+}
+
+#newsletter .wideHeroLink {
+  display: block;
+  height: 100%;
+}
+
+#newsletter .wideHeroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#newsletter .wideIntro {
+  padding: 40px var(--wide-pad-x) 60px;
+  background-color: var(--wide-intro-bg, #ffffff);
+  text-align: center;
+}
+
+#newsletter .wideIntroText {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 22px;
+  line-height: 1.4;
+}
+
+#newsletter .wideIntroCta {
+  margin-top: 35px;
+}
+
+#newsletter .wideButton {
+  display: inline-block;
+  padding: 10px 45px;
+  border-radius: 3px;
+  background-color: var(--wide-button-bg, var(--wide-accent));
+  color: var(--wide-button-text, #ffffff);
+  font-size: 20px;
+  line-height: 28px;
+}
+
+#newsletter .wideLp .wideButton {
+  color: var(--wide-button-text, #ffffff);
+  text-decoration: none;
+}
+
+#newsletter .wideSectionDark,
+#newsletter .wideSectionLight {
+  padding: 50px var(--wide-pad-x) 80px;
+  scroll-margin-top: 80px;
+}
+
+#newsletter .wideSectionDark {
+  background-color: var(--wide-accent);
+}
+
+#newsletter .wideSectionLight {
+  background-color: var(--wide-soft);
+}
+
+#newsletter .wideSectionInner {
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+#newsletter .wideSectionTitle {
+  margin-bottom: 32px;
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#newsletter .wideSectionDark .wideSectionTitle {
+  color: #ffffff;
+}
+
+#newsletter .wideSectionLight .wideSectionTitle {
+  color: var(--wide-accent);
+}
+
+#newsletter .wideGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 372fr) repeat(4, minmax(0, 177fr));
+  grid-auto-rows: minmax(204px, auto);
+  gap: 18px;
+}
+
+#newsletter .wideFeature {
+  display: flex;
+  flex-direction: column;
+  grid-row: span 2;
+  overflow: hidden;
+  border-radius: var(--wide-radius);
+  background-color: var(--wide-card);
+}
+
+#newsletter .wideFeatureMedia {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+#newsletter .wideFeatureImg {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: scale 0.6s ease;
+}
+
+#newsletter .wideFeatureName {
+  padding: 12px;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+#newsletter .wideTile,
+#newsletter .wideTileMore {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: var(--wide-radius);
+  background-color: var(--wide-card);
+}
+
+#newsletter .wideTileMedia {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+}
+
+#newsletter .wideTileImg {
+  max-width: 100%;
+  max-height: 135px;
+  object-fit: contain;
+  transition: scale 0.4s ease;
+}
+
+#newsletter .wideTileName {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  #newsletter .wideFeature:hover .wideFeatureImg {
+    scale: 1.03;
+  }
+
+  #newsletter .wideTile:hover .wideTileImg,
+  #newsletter .wideTileMore:hover .wideTileImg {
+    scale: 1.04;
+  }
+}
+
+#newsletter .wideCta {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: var(--wide-radius);
+}
+
+#newsletter .wideSectionDark .wideCta {
+  background-color: var(--wide-card);
+  color: var(--wide-accent);
+}
+
+#newsletter .wideSectionLight .wideCta {
+  background-color: var(--wide-accent);
+  color: var(--wide-soft);
+}
+
+#newsletter .wideCtaText {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#newsletter .wideCtaArrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 46px;
+  height: 46px;
+  padding-right: 14px;
+  transition: width 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+#newsletter .wideCtaArrow::before,
+#newsletter .wideCtaArrow::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--wide-arrow-bg);
+}
+
+#newsletter .wideCtaArrow::before {
+  left: 0;
+  opacity: 0.6;
+}
+
+#newsletter .wideCtaArrow::after {
+  aspect-ratio: 1 / 1;
+}
+
+#newsletter .wideCtaIcon {
+  position: relative;
+  z-index: 1;
+}
+
+#newsletter .wideSectionDark .wideCtaArrow {
+  --wide-arrow-bg: var(--wide-accent);
+  color: #ffffff;
+}
+
+#newsletter .wideSectionLight .wideCtaArrow {
+  --wide-arrow-bg: var(--wide-soft);
+  color: var(--wide-accent);
+}
+
+@media (hover: hover) {
+  #newsletter .wideCta:hover .wideCtaArrow {
+    width: 100%;
+  }
+}
+
+#newsletter .wideConditions {
+  padding: 32px var(--wide-pad-x) 40px;
+  text-align: center;
+}
+
+#newsletter .wideConditionsText {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@keyframes wideFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+#newsletter .wideLp[data-reveal-ready] [data-reveal] {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.6s ease-out, translate 0.6s ease-out;
+  transition-delay: calc(var(--reveal-order, 0) * 0.04s);
+}
+
+#newsletter .wideLp[data-reveal-ready] [data-revealed] [data-reveal] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #newsletter .wideLp *,
+  #newsletter .wideLp *:hover {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+}
+
+@container wide (max-width: 1024px) {
+  #newsletter .wideLp > * {
+    --wide-pad-x: 32px;
+  }
+
+  #newsletter .wideHero,
+  #newsletter .wideHeroReverse {
+    min-height: 420px;
+  }
+
+  #newsletter .wideHeroText {
+    padding: 40px 32px;
+  }
+
+  #newsletter .wideHeroBadge {
+    margin-bottom: 20px;
+    padding: 2px 18px;
+    font-size: 44px;
+  }
+
+  #newsletter .wideHeroTitle {
+    font-size: 56px;
+  }
+
+  #newsletter .wideSectionDark,
+  #newsletter .wideSectionLight {
+    padding: 40px var(--wide-pad-x) 60px;
+  }
+
+  #newsletter .wideSectionTitle {
+    margin-bottom: 24px;
+    font-size: 48px;
+  }
+
+  #newsletter .wideGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: 16px;
+  }
+
+  #newsletter .wideFeature {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  #newsletter .wideFeatureImg {
+    aspect-ratio: 16 / 9;
+  }
+
+  #newsletter .wideTile,
+  #newsletter .wideTileMore,
+  #newsletter .wideCta {
+    min-height: 204px;
+  }
+
+  #newsletter .wideTileName,
+  #newsletter .wideFeatureName {
+    font-size: 18px;
+  }
+}
+
+@container wide (max-width: 768px) {
+  #newsletter .wideLp > * {
+    --wide-pad-x: 16px;
+  }
+
+  #newsletter .wideHero,
+  #newsletter .wideHeroReverse {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  #newsletter .wideHeroMedia {
+    order: -1;
+  }
+
+  #newsletter .wideHeroReverse .wideHeroText {
+    order: 0;
+  }
+
+  #newsletter .wideHeroText {
+    padding: 28px 20px 32px;
+  }
+
+  #newsletter .wideHeroBadge {
+    margin-bottom: 14px;
+    padding: 2px 14px;
+    font-size: 30px;
+  }
+
+  #newsletter .wideHeroTitle {
+    font-size: 38px;
+  }
+
+  #newsletter .wideIntro {
+    padding: 28px 20px 40px;
+  }
+
+  #newsletter .wideIntroText {
+    font-size: 18px;
+  }
+
+  #newsletter .wideIntroCta {
+    margin-top: 24px;
+  }
+
+  #newsletter .wideButton {
+    padding: 10px 30px;
+    font-size: 18px;
+  }
+
+  #newsletter .wideSectionDark,
+  #newsletter .wideSectionLight {
+    padding: 32px var(--wide-pad-x) 44px;
+  }
+
+  #newsletter .wideSectionTitle {
+    margin-bottom: 18px;
+    font-size: 36px;
+  }
+
+  #newsletter .wideGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #newsletter .wideFeatureImg {
+    aspect-ratio: 4 / 3;
+  }
+
+  #newsletter .wideTileMore {
+    display: none;
+  }
+
+  #newsletter .wideTile {
+    min-height: 0;
+    padding: 10px;
+  }
+
+  #newsletter .wideTileImg {
+    max-height: 110px;
+  }
+
+  #newsletter .wideTileName,
+  #newsletter .wideFeatureName {
+    font-size: 16px;
+  }
+
+  #newsletter .wideCta {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  #newsletter .wideCtaText {
+    font-size: 18px;
+  }
+
+  #newsletter .wideConditions {
+    padding: 24px 20px 32px;
+  }
+
+  #newsletter .wideConditionsText {
+    font-size: 11px;
+  }
+
+  #newsletter .wideCtaArrow,
+  #newsletter .wideCta:hover .wideCtaArrow {
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    padding-right: 11px;
+  }
+}

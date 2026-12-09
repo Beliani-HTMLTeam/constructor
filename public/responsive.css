@@ -115,9 +115,120 @@
 
 /* Display hamburger menu only below 1000px */
 @media screen and (min-width: 1001px) {
-  .hamburger-menu,
-  .menu-close,
-  .overlay {
+  body:not(.preview-fullscreen) .hamburger-menu,
+  body:not(.preview-fullscreen) .menu-close,
+  body:not(.preview-fullscreen) .overlay {
     display: none !important;
   }
+}
+
+body.preview-fullscreen {
+  overflow-x: hidden;
+}
+
+body.preview-fullscreen .container {
+  flex-direction: column;
+  max-width: 100%;
+}
+
+body.preview-fullscreen .container #panel {
+  position: fixed;
+  left: -100%;
+  top: 0;
+  bottom: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  max-height: 100vh;
+  background: #ffffff;
+  z-index: 1001;
+  box-shadow: 2px 0 20px rgba(0, 0, 0, 0.15);
+  transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  padding: 24px 16px;
+}
+
+body.preview-fullscreen .container #panel.open {
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+body.preview-fullscreen .hamburger-menu {
+  display: flex;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 999;
+  background: #ffffff;
+  border: 1px solid rgba(168, 168, 168, 0.25);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+body.preview-fullscreen .hamburger-menu svg,
+body.preview-fullscreen .hamburger-menu img {
+  color: rgba(40, 40, 40, 0.75);
+  width: 22px;
+  height: 22px;
+}
+
+body.preview-fullscreen .overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+}
+
+body.preview-fullscreen .overlay.active {
+  display: block;
+}
+
+body.preview-fullscreen .menu-close {
+  cursor: pointer;
+  position: absolute;
+  z-index: 10;
+  color: rgba(40, 40, 40, 0.75);
+  font-family: "Poppins", sans-serif;
+  border: 1px solid rgba(168, 168, 168, 0.25);
+  background: #f8fafc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+body.preview-fullscreen .menu-close:hover {
+  background: #f1f5f9;
+  transform: scale(1.06);
+}
+
+body.preview-fullscreen .menu-close svg,
+body.preview-fullscreen .menu-close img {
+  color: rgba(40, 40, 40, 0.75);
+  width: 14px;
+  height: 14px;
 }
