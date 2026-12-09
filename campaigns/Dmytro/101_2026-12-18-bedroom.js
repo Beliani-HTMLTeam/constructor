@@ -72,7 +72,7 @@ const button = {
 	mobilePaddingX: 30,
 	mobilePaddingY: 12,
 	textTransform: 'none',
-	textDecoration: 'underline'
+	textDecoration: 'none'
 };
 
 const intro_cta_overrides = {
