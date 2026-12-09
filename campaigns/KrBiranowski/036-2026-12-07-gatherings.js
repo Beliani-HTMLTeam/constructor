@@ -71,7 +71,7 @@ const catData = [
 ];
 
 const prodData = [
-  ['806107', '567830', '153563', '609953'],
+  ['806107', '567830', '153585', '609953'],
   ['729868', '842599', '631562', '835266'],
   ['678038', '452784', '467639', '677960'],
   ['833872', '311036', '849552', '576378'],
@@ -142,6 +142,11 @@ const categories = catData.map((cat, index) => ({
 const timer = {
   deadline: '2026-12-07',
   utmContent: 'advent_inside_banner',
+  cta: {
+    textOverrides: {
+      fi: 'Avaa luukku',
+    },
+  },
 };
 
 const Inside = {
@@ -155,7 +160,7 @@ const Inside = {
 };
 
 const templateSettings = {
-  background: theme.white,
+  background: theme.secondary,
   color: theme.black,
   template: templates.MondayNew,
   TopImageTitle_data,
