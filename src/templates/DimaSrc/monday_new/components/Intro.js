@@ -55,7 +55,7 @@ const Intro = ({
   const IntroTitleElement = introTitle
     ? `
     <tr>
-      <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
+      <td align="${paragraphAlign}"${containerClass ? ` class="${containerClass}"` : ''}>
         <span class="${titleClass}" style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
           ${introTitle}
         </span>
@@ -68,7 +68,7 @@ const Intro = ({
   const IntroParagraphElement = introParagraph
     ? `
     <tr>
-      <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
+      <td align="${paragraphAlign}"${containerClass ? ` class="${containerClass}"` : ''}>
         <span class="${paragraphClass}" style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} color: ${textColor}; text-align: ${paragraphAlign};">
           ${introParagraph}
         </span>

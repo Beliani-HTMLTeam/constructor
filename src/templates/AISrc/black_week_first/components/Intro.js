@@ -94,7 +94,7 @@ const Intro = ({
   const IntroTitleElement = introTitle
     ? `
     <tr>
-      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class=${containerClass}` : ''}>
+      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class="${containerClass}"` : ''}>
       ${getAnchorUse('header', (`
         <span class="${optionsObj?.headerClass}" style="${type === 'newsletter' ? "font-family:'Open Sans',Arial,sans-serif;" : ''}line-height:1.2;${joinTexts('headerColor', 'headerWeight')}text-align:${paragraphAlign};">
           ${introHeader}
@@ -104,7 +104,7 @@ const Intro = ({
     </tr>
     ${Space({ insideTr: true, className: 'newsletterBottom15px' })}
     <tr>
-      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class=${containerClass}` : ''}>
+      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class="${containerClass}"` : ''}>
       ${getAnchorUse('title', 
         (`<span class="${optionsObj?.titleClass}" style="${type === 'newsletter' ? "font-family:'Open Sans',Arial,sans-serif;" : ''}line-height:1.2;${joinTexts('titleColor', 'titleWeight')}text-align:${paragraphAlign};">
           ${introTitle}
@@ -119,7 +119,7 @@ const Intro = ({
   const IntroParagraphElement = introParagraph
     ? `
     <tr>
-      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class=${containerClass}` : ''}>
+      <td align="${optionsObj?.align.split(':')[1].replace(';','')}"${containerClass ? ` class="${containerClass}"` : ''}>
       ${getAnchorUse('paragraph',
         (`<span class="${paragraphClass}" style="${type === 'newsletter' ? "font-family:'Open Sans',Arial,sans-serif;" : ''}line-height:1.2;color:${textColor};text-align:${paragraphAlign};">
           ${introParagraph}

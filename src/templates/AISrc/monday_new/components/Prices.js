@@ -26,7 +26,7 @@ const Prices = ({ high, low = '', color, align = 'left', theme = {}, settings = 
   if (high) {
     html += `<span style="color:${highPriceColor};font-size:${highFontSize}px;line-height:${highLineHeight}px;" class="${settings?.prodHighClass ?? 'newsletterProductHighPrice'}">${high}</span>`;
   } else if (reserveHigh) {
-    html += `<span style="display:none;mso-hide:all;font-size:${highFontSize}px;line-height:${highLineHeight}px;" class="${settings?.prodHighEmptyClass ?? 'newsletterProductHighPriceEmpty'}">&nbsp;</span>`;
+    html += `<span style="display:inline;font-size:${highFontSize}px;line-height:${highLineHeight}px;" class="${settings?.prodHighEmptyClass ?? 'newsletterProductHighPriceEmpty'}">&nbsp;</span>`;
   }
 
   html += `</td></tr>`;

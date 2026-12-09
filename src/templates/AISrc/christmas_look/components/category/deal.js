@@ -94,7 +94,7 @@ export const render = ({
     html += `
       ${Space({ insideTr: true, className: 'newsletterBottom35px', bg: dealColorBg })}
       <tr>
-        <td style="background-color: ${dealColorBg}; color: ${dealColorText};" class=${tdClass} align="center">
+        <td style="background-color: ${dealColorBg}; color: ${dealColorText};" class="${tdClass}" align="center">
           <span style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: 16px; color: ${dealColorText}; display: block; text-align: center;">
             ${chooseFromHeader}
           </span>

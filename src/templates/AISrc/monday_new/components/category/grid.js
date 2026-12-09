@@ -67,10 +67,19 @@ export const render = ({
           product.reserveHighPrice = rowHasHighPrice;
         }
 
-        let horizontalGapValue = gapBetweenHorizontal ? ((c + 1) % 2 !== 0 ? 'class="newsletterRight10px"' : 'class="newsletterLeft10px"') : '';
-        
+        // The gap between the two tiles is drawn by two empty cells in the outer background,
+        // so each tile cell can carry the tile background itself. Cells in one row are always
+        // drawn at the same height, so both tiles end at the same line even when one has
+        // an extra line (e.g. the old price).
+        if (c > 0 && gapBetweenHorizontal) {
+          // prettier-ignore
+          productsInnerHtml += `<td${productBackground ? ` bgcolor="${productBackground}"` : ''} class="newsletterRight10px" style="font-size:0;line-height:0;border:0;mso-border-alt:none;${productBackground ? `background-color:${productBackground};` : ''}">&nbsp;</td><td${productBackground ? ` bgcolor="${productBackground}"` : ''} class="newsletterLeft10px" style="font-size:0;line-height:0;border:0;mso-border-alt:none;${productBackground ? `background-color:${productBackground};` : ''}">&nbsp;</td>`;
+        }
+
+        const cellBackground = product ? (prodSettings.insideColor ?? productBackground) : productBackground;
+
         // prettier-ignore
-        productsInnerHtml += `<td${productBackground ? ` bgcolor="${productBackground}"` : ''} style="color:${color};width:50%;vertical-align:top;border:0;mso-border-alt:none;${productBackground ? `background-color:${productBackground};` : ''}" width="50%" ${horizontalGapValue}>`;
+        productsInnerHtml += `<td${cellBackground ? ` bgcolor="${cellBackground}"` : ''} style="color:${color};width:50%;vertical-align:top;border:0;mso-border-alt:none;${cellBackground ? `background-color:${cellBackground};` : ''}" width="50%">`;
 
         if (product) {
           productsInnerHtml += Product(product, showPrices, showNames, color, theme, align, gapBetweenVertical)
