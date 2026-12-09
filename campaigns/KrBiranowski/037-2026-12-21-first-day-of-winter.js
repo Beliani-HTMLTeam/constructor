@@ -3,13 +3,10 @@ import { generateLinks } from './shared/generateLinks.js';
 import { createImages } from './shared/createImages.js';
 import { getCampaignInfo } from './shared/getCampaignInfo.js';
 import { mapProducts } from './shared/mapProducts.js';
-import { theme } from './shared/theme';
+import { underlineCta } from './shared/cta.js';
+import { createTableQueries } from './shared/createTableQueries.js';
+import { theme } from './shared/theme.js';
 
-// Product tiles:
-// - gap above the name + under the price: 20px on desktop AND mobile
-//   (newsletterBottom20px drops to 10px on mobile, so tiles use their own class)
-// - mobile: keep the old price on the same line as the price (like desktop) and drop the
-//   empty reserved line, so every tile is name + one price line + 20px
 const additionalCss = `
 .productGap20px { padding-bottom: 20px; }
 
@@ -34,21 +31,19 @@ const campaignTranslationsSheet = '2026::21.12.26 - First day of winter';
 const campaignInfo = getCampaignInfo('20261221');
 const image = createImages(getImageUrl, campaignInfo.dateString, translateImage);
 
-const tableQueries = [
-  { name: 'TopImageTitle', tableRange: '16:17' },
-  { name: 'intro', tableRange: '19' },
-  { name: 'condition', tableRange: '20:21' },
-  {
-    name: 'timer_title',
-    tableRange: '11',
-    tableName: '01.12.26 - Advent Calendar',
-  },
-  {
-    name: 'timer',
-    tableRange: '12:13',
-    tableName: '01.12.26 - Advent Calendar',
-  },
+const adventQueries = [
+  { name: 'timer_title', tableRange: '11', tableName: '01.12.26 - Advent Calendar' },
+  { name: 'timer', tableRange: '12:13', tableName: '01.12.26 - Advent Calendar' },
 ];
+
+const tableQueries = createTableQueries(
+  {
+    TopImageTitle: '16:17',
+    intro: '19',
+    condition: '20:21',
+  },
+  adventQueries
+);
 
 const links = generateLinks({
   date: campaignInfo.dateString,
@@ -105,16 +100,11 @@ let categories = catData.map((cat, index) => ({
   spaceAfter: 0,
   tdClass: 'newsletterContainer35px',
   ctaPosition: 'afterProducts',
-  cta: {
-    variant: 'underline',
+  cta: underlineCta({
     color: index % 2 === 0 ? theme.cozyBrown[100] : theme.white,
-    transform: 'none',
-    phrase: 'Shop now',
     spaceAfter: 'newsletterBottom35px',
     spaceBefore: 'newsletterBottom80px',
-    tdClass: 'newsletterContainer35px',
-    transform: 'none',
-  },
+  }),
   paddingTop: index === 0 ? 60 : 80,
   title: {
     show: true,
@@ -160,15 +150,15 @@ let categories = catData.map((cat, index) => ({
 }));
 
 const timer = {
-  deadline: '2026-12-21',
+  deadline: campaignInfo.isoDate,
   utmContent: 'advent_inside_banner',
   joinTexts: true,
-  cta: {
+  cta: underlineCta({
     phrase: 'See more',
     textOverrides: {
       fi: 'Avaa luukku',
     },
-  },
+  }),
 };
 
 const Inside = {
@@ -202,21 +192,14 @@ const templateSettings = {
     paragraphSpace: 'newsletterBottom20px',
     position: 'afterTopImage',
     secondaryLink: false,
-    cta: {
-      variant: 'underline',
+    cta: underlineCta({
       color: theme.cozyBrown[100],
-      phrase: 'Shop now',
       spaceBefore: 'newsletterBottom80px',
-      tdClass: 'newsletterContainer',
-      bg: theme.cozyBrown[100],
-      borderColor: theme.cozyBrown[100],
-      borderWidth: '15px 45px',
-      transform: 'none',
       align: 'center',
       textOverrides: {
         fi: 'Tutustu valikoimaan',
       },
-    },
+    }),
     disableLine: true,
     containerClass: 'newsletterContainer',
     options: {
@@ -259,3 +242,4 @@ export default new entities.Campaign({
     },
   }),
 });
+
