@@ -1,4 +1,4 @@
-const Prices = ({ high, low = '', color, align = 'left', theme = {}, settings = {} }) => {
+const Prices = ({ high, low = '', color, align = 'left', theme = {}, settings = {}, reserveHigh = true }) => {
   const themeDefined = Object.keys(theme).length > 0;
   const lowPriceColor = settings?.lowPriceColor
     ? settings?.lowPriceColor
@@ -25,8 +25,8 @@ const Prices = ({ high, low = '', color, align = 'left', theme = {}, settings = 
   html += `<span style="color:${lowPriceColor};${settings?.priceLowSize ? `font-size:${settings?.priceLowSize}px;` : ''}${exactLineHeight}" class="${settings?.prodLowClass ?? 'newsletterProductLowPrice'}">${low} </span>`;
   if (high) {
     html += `<span style="color:${highPriceColor};font-size:${highFontSize}px;line-height:${highLineHeight}px;" class="${settings?.prodHighClass ?? 'newsletterProductHighPrice'}">${high}</span>`;
-  } else {
-    html += `<span style="display:none;font-size:${highFontSize}px;line-height:${highLineHeight}px;height:${highLineHeight}px;color:transparent;user-select:none;text-decoration:none;" class="${settings?.prodHighClass ?? 'newsletterProductHighPrice'}">&nbsp;</span>`;
+  } else if (reserveHigh) {
+    html += `<span style="display:none;mso-hide:all;font-size:${highFontSize}px;line-height:${highLineHeight}px;" class="${settings?.prodHighEmptyClass ?? 'newsletterProductHighPriceEmpty'}">&nbsp;</span>`;
   }
 
   html += `</td></tr>`;

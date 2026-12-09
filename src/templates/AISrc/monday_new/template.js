@@ -10,6 +10,7 @@ import { getIntroCtaHref } from './helpers/getIntroCtaHref.js';
 import { TimerHandler } from './handlers/_Timer.js';
 import { getTimerLinks } from '@/templates/Friday/helpers/getTimerLinks.js';
 import { renderContent } from './helpers/renderContent.js';
+import { computeValue } from '@/helpers/computeValue.js';
 
 const MondayNew = async ({
   links,
@@ -74,7 +75,13 @@ const MondayNew = async ({
   const shopNow = intro?.cta?.textOverrides?.[countrySlug] ?? getPhrase('Shop now');
   const shopLimitedTimeDeals = getPhrase('Shop limited-time deals');
 
-  let topImage = topImage_data?.[country] || topImage_data?.default || '';
+  const resolvedTopImage = computeValue(topImage_data);
+  let topImage =
+    typeof resolvedTopImage === 'string'
+      ? resolvedTopImage
+      : typeof resolvedTopImage?.src === 'string'
+        ? resolvedTopImage.src
+        : resolvedTopImage?.[country] || resolvedTopImage?.default || '';
 
   const TopImageTitleElement = !disableTopImageTitle
     ? TopImageTitleHandler({ links, queries, TopImageTitle_data, type, countrySlug })

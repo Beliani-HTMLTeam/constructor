@@ -400,6 +400,13 @@ img {
   display: none;
 }
 
+.newsletterProductHighPriceEmpty {
+  display: none;
+  font-size: 14px;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.2;
+}
+
 .newsletterProductTitleWithPaddingLeft {
   font-size: 15px;
   font-family: "Open Sans", sans-serif;
@@ -524,6 +531,7 @@ img {
 }
 
 .newsletterSubtitleTimer {
+  font-family: "Open Sans", sans-serif;
   font-size: 30px;
   line-height: 1.25;
 }
@@ -711,6 +719,11 @@ img {
 
   .priceHighSpacer {
     display: inline-block !important;
+  }
+
+  .newsletterProductHighPriceEmpty {
+    font-size: 12px !important;
+    display: block !important;
   }
 
   .newsletterCtaTable {

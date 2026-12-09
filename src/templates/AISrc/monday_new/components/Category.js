@@ -6,6 +6,7 @@ import { CTA } from './CTA.js';
 import { Line } from './Line.js';
 import { translateImage } from '@/helpers/translateImage.js';
 import { translateLink } from '@/helpers/translateLink.js';
+import { TitleBox } from './TileBox.js';
 
 export const renderCategory = async ({ category, index: id, context }) => {
   const {
@@ -31,34 +32,44 @@ export const renderCategory = async ({ category, index: id, context }) => {
   const ctaHref = category.href ?? (catLinkQuery ? add_utm(catLinkQuery) : '');
   const ctaButtonHref =
     typeof category.cta === 'object' && category.cta?.href ? getCategoryLink(category.cta.href) : ctaHref;
+  
+  const showTitle = category?.title?.show !== false && category.name;
 
-  const TitleElement =
-    category?.title?.show !== false && category.name
-      ? `
-    ${category.title?.spaceBefore ? Space({ insideTr: true, className: category.title.spaceBefore }) : ''}
-   
-    <tr>
-      <td class="${category?.title?.tdClass ?? 'newsletterContainer'}">
-        ${Paragraph({
-          text: category.name,
-          color: color,
-          background: background,
-          align: category.title?.align ?? 'left',
-          insideTable: true,
-          spanStyle: `color: ${color};${category?.title?.style ?? ''}`,
-          tableContainer: false,
-          className: category.title?.className ?? 'categoryTitle',
-        })}
-      </td>
-    </tr>
+  const TitleElement = !showTitle
+      ? ''
+      : category.title?.variant === 'box'
+        ? TitleBox({
+            category,
+            title: category.title,
+            href: ctaHref,
+            ctaText: getPhrase(category.title.box?.link?.phrase ?? 'Shop now'),
+            type,
+            theme,
+          })
+        : `
+        ${category.title?.spaceBefore ? Space({ insideTr: true, className: category.title.spaceBefore }) : ''}
+      
+        <tr>
+          <td class="${category?.title?.tdClass ?? 'newsletterContainer'}">
+            ${Paragraph({
+              text: category.name,
+              color: color,
+              background: background,
+              align: category.title?.align ?? 'left',
+              insideTable: true,
+              spanStyle: `color: ${color};${category?.title?.style ?? ''}`,
+              tableContainer: false,
+              className: category.title?.className ?? 'categoryTitle',
+            })}
+          </td>
+        </tr>
 
-    ${category.title?.spaceAfter ? Space({ insideTr: true, className: category.title.spaceAfter }) : Space({ insideTr: true, className: 'newsletterBottom15px' })}
-    `
-      : '';
+        ${category.title?.spaceAfter ? Space({ insideTr: true, className: category.title.spaceAfter }) : Space({ insideTr: true, className: 'newsletterBottom15px' })}
+        `;
 
   const ImageElement = category.src
     ? ImageWithLink({
-        href: ctaHref,
+        href: category.imageHref ?? ctaHref,
         src: category.src,
         insideTr: true,
         tdClass: categoryImageTdClass ?? category.tdClass ?? 'newsletterContainer',
@@ -228,10 +239,10 @@ export const renderCategory = async ({ category, index: id, context }) => {
 
   return `
   <tr>
-    <td>
-      <table style="${styles}" cellspacing="0" cellpadding="0" border="0" width="100%">
+    <td style="${styles}" bgcolor="${background}">
+      <table style="${styles}" bgcolor="${background}" cellspacing="0" cellpadding="0" border="0" width="100%">
         ${
-          !isDeal && (!category.paddingTop || category.paddingTop > 0)
+          !isDeal && (category.paddingTop == null || category.paddingTop > 0)
             ? Space({
                 insideTr: true,
                 className: `newsletterBottom${category.paddingTop ?? (id === 0 ? 45 : 35)}px`,

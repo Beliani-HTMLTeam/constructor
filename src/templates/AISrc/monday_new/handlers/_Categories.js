@@ -44,8 +44,14 @@ const enrichCategoryProducts = async ({ category, getProductById, getCategoryLin
     })
   );
 
+  // category.imageProductId: the category image links to this product instead of the category href
+  const imageProduct = category?.imageProductId
+    ? await enrichProductEntry({ product: { id: category.imageProductId }, getProductById, getCategoryLink })
+    : null;
+
   return {
     ...category,
+    ...(imageProduct?.href && { imageHref: imageProduct.href }),
     products: products.filter(Boolean),
     freebies: category?.freebies ? enrichedFreebiesRows : category?.freebies,
   };

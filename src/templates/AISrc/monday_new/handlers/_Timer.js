@@ -2,6 +2,7 @@ import { Timer } from '../components/Timer';
 import { Space } from '../components/Space';
 import { resolveTimerTheme } from '../helpers/timerColors.js';
 import languages from "@config/languages"
+import { appendUtmContent } from '@/templates/Friday/helpers/getTimerLinks.js';
 
 const buildProloTimerScript = ({ deadline, timezone, timerLabels }) => {
 	const wallClock = `${deadline}T23:59:00`;
@@ -178,6 +179,19 @@ export const TimerHandler = async ({
 		}
 	};
 
+	const countrySlug = String(country ?? '').toLowerCase();
+
+	const hrefOverride = timer?.cta?.hrefOverrides?.[countrySlug];
+	const timerHref = hrefOverride
+		? (() => {
+				const absolute = /^https?:\/\//i.test(hrefOverride)
+					? hrefOverride
+					: `${String(shop?.origin ?? '').replace(/\/+$/, '')}/${hrefOverride.replace(/^\/+/, '')}`;
+				const withUtm = typeof add_utm === 'function' ? add_utm(absolute) : absolute;
+				return type === 'newsletter' ? appendUtmContent(withUtm, timer?.utmContent) : withUtm;
+			})()
+		: links?.Timer_href;
+
 	let freebies = null;
 
 	if (timer?.freebies) {
@@ -188,7 +202,7 @@ export const TimerHandler = async ({
 			// freebies link to the timer LP, not to product pages
 			freebies = enriched.filter(Boolean).map((product) => ({
 				...product,
-				href: links?.Timer_href ?? product.href,
+				href: timerHref ?? product.href,
 			}));
 		} else if (typeof timer.freebies === 'string') {
 			freebies = timer.freebies;
@@ -205,7 +219,15 @@ export const TimerHandler = async ({
 
 	// new layout = freebies given as products (array); old one = single image
 	const hasProductList = Array.isArray(freebies) && freebies.length > 0;
-	const ctaText = hasProductList ? getPhrase(timer?.cta?.phrase ?? 'See more') : shopNow;
+	const ctaTextOverride = timer?.cta?.textOverrides?.[countrySlug] ?? timer?.cta?.text;
+	const ctaText =
+		ctaTextOverride ??
+		(hasProductList
+			? getPhrase(timer?.cta?.phrase ?? 'See more')
+			: timer?.cta?.phrase
+				? getPhrase(timer.cta.phrase)
+				: shopNow);
+
 	const colors = {
 		background: theme?.freebiesBackground,
 		title: theme?.freebiesTextColor,
@@ -236,7 +258,7 @@ export const TimerHandler = async ({
 			joinTexts: timer?.joinTexts === true,
 			title: queries?.timer?.[0] ?? 'Translation not found',
 			subtitle: queries?.timer?.[1] ?? 'Translation not found',
-			href: links?.Timer_href,
+			href: timerHref,
 			src: link,
 			color,
 			background: backgroundColor,

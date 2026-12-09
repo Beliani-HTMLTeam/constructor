@@ -57,11 +57,15 @@ export const render = ({
     for (let i = 0; i < filteredProducts.length; i += cols) {
       productsInnerHtml += '<tr>';
 
+      const rowHasHighPrice = filteredProducts.slice(i, i + cols).some((p) => Boolean(p?.highPrice));
+
       for (let c = 0; c < cols; c++) {
         let product = filteredProducts[i + c];
 
-        if (product !== undefined)
+        if (product !== undefined) {
           product.settings = prodSettings ?? {};
+          product.reserveHighPrice = rowHasHighPrice;
+        }
 
         let horizontalGapValue = gapBetweenHorizontal ? ((c + 1) % 2 !== 0 ? 'class="newsletterRight10px"' : 'class="newsletterLeft10px"') : '';
         

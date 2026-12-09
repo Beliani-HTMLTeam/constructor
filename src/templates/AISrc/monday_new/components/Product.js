@@ -78,6 +78,7 @@ const Product = (
             lowSize: product?.settings?.priceLowSize,
             highSize: product?.settings?.priceHighSize,
             settings: product?.settings,
+            reserveHigh: product?.reserveHighPrice ?? true,
             align: product?.settings?.priceAlign ?? align,
             theme,
           })}

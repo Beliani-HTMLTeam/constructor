@@ -191,7 +191,6 @@ table {
 }
 
 #newsletter .newsletterCtaBtn {
-  font-family: "Open Sans", sans-serif;
   font-weight: 600px;
   display: inline-block;
   font-size: 20px;
@@ -314,6 +313,12 @@ table {
 
 #newsletter .priceHighSpacer {
   display: none;
+}
+
+#newsletter .newsletterProductHighPriceEmpty {
+  display: none;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
 #newsletter .newsletterRight10px {
@@ -634,6 +639,11 @@ table {
   }
 
   #newsletter .priceHighSpacer {
+    display: block !important;
+  }
+
+  #newsletter .newsletterProductHighPriceEmpty {
+    font-size: 12px !important;
     display: block !important;
   }
 
