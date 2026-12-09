@@ -149,7 +149,8 @@ const getLayout = ({ totalWidth, containerPadding, gap, columns }) => {
 // The data may still be prepared in rows of 3 (or any size). All items are taken in order
 // and regrouped into rows of `columns`, so nothing gets dropped when the column count changes.
 const toRows = (rows, columns) => {
-	const items = rows.flatMap((row) => (Array.isArray(row) ? row : [])).filter(Boolean);
+	// accepts rows ([[{...}, {...}], ...]) or a flat list ([{...}, {...}])
+	const items = rows.flatMap((row) => (Array.isArray(row) ? row : [row])).filter(Boolean);
 	const result = [];
  
 	for (let i = 0; i < items.length; i += columns) {
@@ -228,6 +229,19 @@ export const render = ({
 	//   'button'            – name centered, filled CTA button underneath (style: category.tileButton)
 	const textInRow = category?.tileTextLayout === 'inRow';
 	const textAsButton = category?.tileTextLayout === 'button';
+	// Name above the image instead of under it: category.tileNamePosition = 'top'
+	// ('stacked' and 'button' layouts only; 'inRow' keeps name + CTA together under the image).
+	// The CTA / button stays under the image. Space between name and image: category.tileNameSpaceAfter -
+	// a spacer class ('newsletterBottom30px' or a campaign class) or a number (30 -> 'newsletterBottom30px').
+	const nameOnTop = category?.tileNamePosition === 'top' && !textInRow;
+	const nameSpaceAfterRaw = category?.tileNameSpaceAfter ?? 'newsletterBottom20px';
+	const nameSpaceAfterClass = typeof nameSpaceAfterRaw === 'number' ? `newsletterBottom${nameSpaceAfterRaw}px` : nameSpaceAfterRaw;
+	// Tile name size ('stacked' and 'button' layouts) - inline, so a class can't override it:
+	// category.tileNameFontSize (px, default 20) + category.tileNameLineHeight (unitless, default 1.25).
+	// Outlook gets the same line height in whole pixels (20 * 1.25 = 25 = the old fixed value).
+	const nameFontSize = parseFloat(category?.tileNameFontSize) || 20;
+	const nameLineHeight = parseFloat(category?.tileNameLineHeight) || 1.25;
+	const nameMsoLine = msoLine(Math.round(nameFontSize * nameLineHeight));
 	// Per-shop tweaks: category.tileButton.overrides = { 'fr,chfr,befr': { mobileFontSize: '14px' } }
 	// (keys as in item.overrides: shop slugs or groups, comma-separated).
 	const { overrides: tileButtonOverrides, ...tileButtonBase } = category?.tileButton ?? {};
@@ -261,6 +275,14 @@ export const render = ({
 	// expected row height in whole pixels (space above + padding + line height), so Word snaps
 	// the whole row to that. Other clients only see the usual 1px &nbsp;.
 	// Tweak with category.tileButton.msoRowHeight if Outlook still shows a line.
+	// tileButton.spaceBefore: number -> padding-top (px) on the button cell;
+	// string -> spacer row with that class above the button row (e.g. 'newsletterBottom35px').
+	const ctaSpaceClass = typeof tileButton.spaceBefore === 'string' ? tileButton.spaceBefore : null;
+	const spacerRow = (className) => `
+            <tr${bgAttr}>
+              <td class="${className}" colspan="${columns * 2 - 1}"${bgAttr} style="border: 0; mso-border-alt: none; font-size: 0; line-height: 0; mso-line-height-rule: exactly;${bgCss}"></td>
+            </tr>`;
+	// a spacer class isn't part of the button row height (Number('newsletter...') -> 0)
 	const ctaRowHeight = Math.ceil(
 		tileButton.msoRowHeight ??
 			(Number(tileButton.spaceBefore) || 0) +
@@ -382,13 +404,13 @@ export const render = ({
 				// Name and button in separate rows of the outer table, so all buttons of a row
 				// start at the same height even when a neighbour's name wraps to two lines.
 				nameCells += `
-					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct};${bgCss} padding-top: ${category?.tileNameSpaceBefore ?? 10}px; ${fontCss} font-size: 20px; font-weight: 600; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
+					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct};${bgCss} ${nameOnTop ? 'padding: 0;' : `padding-top: ${category?.tileNameSpaceBefore ?? 10}px;`} ${fontCss} font-size: ${nameFontSize}px; font-weight: 600; line-height: ${nameLineHeight}; ${nameMsoLine} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
 						<a href="${href}"${tileNameClass ? ` class="${tileNameClass}"` : ''} style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
 					</td>
 				`;
 
 				ctaCells += `
-					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct}; padding-top: ${tileButton.spaceBefore}px; vertical-align: top;${bgCss}">
+					<td class="newsletterCategoryTile" width="${width}" valign="top" align="center"${bgAttr} style="width: ${widthPct}; padding-top: ${ctaSpaceClass ? 0 : tileButton.spaceBefore}px; vertical-align: top;${bgCss}">
 						${CTA({
 							href,
 							text: ctaText,
@@ -416,7 +438,7 @@ export const render = ({
 				`;
 			} else if (showText) {
 				nameCells += `
-					<td class="newsletterCategoryTile frenchDaysCategoryName categoryTileStackedName" width="${width}" valign="top" align="center" style="width: ${widthPct}; padding-top: 16px; ${fontCss} font-size: 20px; font-weight: 700; line-height: 1.25; ${msoLine(MSO_NAME_LINE)} vertical-align: top; word-break: break-word; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
+					<td class="newsletterCategoryTile frenchDaysCategoryName categoryTileStackedName" width="${width}" valign="top" align="center" style="width: ${widthPct}; ${nameOnTop ? 'padding: 0;' : 'padding-top: 16px;'} ${fontCss} font-size: ${nameFontSize}px; font-weight: 700; line-height: ${nameLineHeight}; ${nameMsoLine} vertical-align: top; word-break: break-word; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};">
 						<a href="${href}" style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>
 					</td>
 				`;
@@ -433,14 +455,23 @@ export const render = ({
       <tr${bgAttr}>
         <td class="${containerClass}"${bgAttr}${bgCss ? ` style="${bgCss.trim()}"` : ''}>
           <table cellspacing="0" cellpadding="0" border="0" width="${layout.inner}"${bgAttr} style="width: 100%; max-width: ${layout.inner}px; table-layout: fixed;${bgCss}">
+            ${showText && nameOnTop ? `
+            <tr${bgAttr}>
+              ${nameCells}
+            </tr>
+            ${nameSpaceAfterClass ? spacerRow(nameSpaceAfterClass) : ''}
+            ` : ''}
             <tr${bgAttr}>
               ${imgCells}
             </tr>
             ${showText ? `
+            ${nameOnTop ? '' : `
             <tr${bgAttr}>
               ${nameCells}
             </tr>
+            `}
             ${textInRow && !stackText ? '' : `
+            ${textAsButton && ctaSpaceClass ? spacerRow(ctaSpaceClass) : ''}
             <tr${bgAttr}>
               ${ctaCells}
             </tr>
