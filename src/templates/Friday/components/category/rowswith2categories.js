@@ -299,6 +299,7 @@ export const render = ({
 	// category.tileNameFontSize (px, default 20) + category.tileNameLineHeight (unitless, default 1.25).
 	// Outlook gets the same line height in whole pixels (20 * 1.25 = 25 = the old fixed value).
 	const nameFontSize = parseFloat(category?.tileNameFontSize) || 20;
+	const nameFontWeight = category?.tileNameFontWeight ?? 600;
 	const nameLineHeight = parseFloat(category?.tileNameLineHeight) || 1.25;
 	const nameMsoLine = msoLine(Math.round(nameFontSize * nameLineHeight));
 	// Per-shop tweaks: category.tileButton.overrides = { 'fr,chfr,befr': { mobileFontSize: '14px' } }
@@ -465,7 +466,7 @@ export const render = ({
 			} else if (showText && textAsButton) {
 				// Name and button in separate rows of the outer table, so all buttons of a row
 				// start at the same height even when a neighbour's name wraps to two lines.
-				const nameTextCss = `${fontCss} font-size: ${nameFontSize}px; font-weight: 600; line-height: ${nameLineHeight}; ${nameMsoLine} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};`;
+				const nameTextCss = `${fontCss} font-size: ${nameFontSize}px; font-weight: ${nameFontWeight}; line-height: ${nameLineHeight}; ${nameMsoLine} vertical-align: top; text-align: center; word-break: normal; overflow-wrap: break-word; color: ${nameColor ?? '#750000'};`;
 				const nameLink = `<a href="${href}"${tileNameClass ? ` class="${tileNameClass}"` : ''} style="${fontCss} color: ${nameColor ?? '#750000'}; text-decoration: none;">${name}</a>`;
 
 				nameCells += `
