@@ -165,6 +165,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
           queries,
           categoryType: category.type,
           insideContainer: category.insideContainer ?? true,
+          container: category.container ?? 'newsletterContainer',
           color: category.color ?? '#000000',
           id,
           imageSide: category.imageSide,
@@ -231,7 +232,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
 
   return `
 
-  <tr>
+  <tr bgcolor="${background}" style="background-color: ${background};">
   <td bgcolor="${background}" style="background-color: ${background}; font-size: 1px; line-height: 1px; mso-line-height-rule: exactly;">
   <table bgcolor="${background}" style="background-color: ${background}; color: ${color}; font-size: 13px; line-height: normal;" cellspacing="0" cellpadding="0" border="0" width="100%">
         ${renderSpace(category.paddingTop, id === 0 ? 60 : 35)}
