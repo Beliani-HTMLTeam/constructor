@@ -47,6 +47,52 @@ const Categories = async ({ getPhrase, getCategoryLink, getCategoryTitle, catego
   return html;
 };
 
+const PLAIN_COLOR = /^(#[0-9a-f]{3,8}|[a-z]+)$/i;
+
+// Classic Outlook (110%+ zoom) draws a white hairline under a top-level #newsletter cell whose content ends
+// with a table: Word adds an empty paragraph there and leaves it unpainted. That hit every category, since
+// each one was a nested table. For newsletters the category rows go straight into #newsletter (each painted
+// with the category background), and any cell that still ends with a table gets an Outlook-only painted
+// block after it. Returns null (keep the nested table) when the rows can't be moved safely.
+const flattenCategoryRows = (rows, background, color) => {
+  if (typeof DOMParser === 'undefined' || !PLAIN_COLOR.test(String(background).trim())) return null;
+
+  const doc = new DOMParser().parseFromString(`<table><tbody>${rows}</tbody></table>`, 'text/html');
+  const table = doc.body.firstElementChild;
+  // anything that isn't a row got moved out of the table by the parser
+  if (doc.body.children.length !== 1 || table?.localName !== 'table' || table.tBodies.length !== 1) return null;
+
+  const trs = Array.from(table.tBodies[0].children);
+  // #newsletter has one column, so every row must be a single cell
+  if (trs.some((tr) => tr.localName !== 'tr' || tr.cells.length !== 1 || tr.cells[0].colSpan > 1)) return null;
+
+  const paint = (el) => {
+    if (!el.hasAttribute('bgcolor')) el.setAttribute('bgcolor', background);
+    if (!el.style.backgroundColor) el.style.backgroundColor = background;
+  };
+
+  const seamFix = `<!--[if mso]><div style="background-color: ${background}; font-size: 1px; line-height: 1px; mso-line-height-rule: exactly;">&nbsp;</div><![endif]-->`;
+  const endsWithTable = (td) => {
+    const last = td.lastElementChild;
+    if (last?.localName !== 'table') return false;
+    for (let node = last.nextSibling; node; node = node.nextSibling) {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) return false;
+    }
+    return true;
+  };
+
+  return trs
+    .map((tr) => {
+      paint(tr);
+      const td = tr.cells[0];
+      paint(td);
+      if (!/^#0{3}(0{3})?$/i.test(color) && !td.style.color) td.style.color = color;
+      if (endsWithTable(td)) td.insertAdjacentHTML('beforeend', seamFix);
+      return tr.outerHTML;
+    })
+    .join('\n');
+};
+
 const renderCategory = async (category, id, queries, getPhrase, getCategoryLink, getCategoryTitle, add_utm, links, type, country) => {
   const background = category.background ?? 'white';
   const color = category.color ?? '#000000';
@@ -230,11 +276,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
   const CTABeforeProducts = ctaPosition === 'beforeProducts' ? CTAElement : '';
   const CTAAfterProducts = ctaPosition === 'afterProducts' ? CTAElement : '';
 
-  return `
-
-  <tr bgcolor="${background}" style="background-color: ${background};">
-  <td bgcolor="${background}" style="background-color: ${background}; font-size: 1px; line-height: 1px; mso-line-height-rule: exactly;">
-  <table bgcolor="${background}" style="background-color: ${background}; color: ${color}; font-size: 13px; line-height: normal;" cellspacing="0" cellpadding="0" border="0" width="100%">
+  const rows = `
         ${renderSpace(category.paddingTop, id === 0 ? 60 : 35)}
 
         ${!category.title?.position || category.title?.position === 'beforeImg' ? TitleElement : ''}
@@ -274,6 +316,19 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
               })
             : ''
         }
+  `;
+
+  if (type === 'newsletter') {
+    const flatRows = flattenCategoryRows(rows, background, color);
+    if (flatRows !== null) return flatRows;
+  }
+
+  return `
+
+  <tr bgcolor="${background}" style="background-color: ${background};">
+  <td bgcolor="${background}" style="background-color: ${background}; font-size: 1px; line-height: 1px; mso-line-height-rule: exactly;">
+  <table bgcolor="${background}" style="background-color: ${background}; color: ${color}; font-size: 13px; line-height: normal;" cellspacing="0" cellpadding="0" border="0" width="100%">
+      ${rows}
       </table>
     </td>
   </tr>
