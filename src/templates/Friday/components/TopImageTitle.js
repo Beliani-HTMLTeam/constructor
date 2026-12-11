@@ -6,6 +6,7 @@ const keywordLine = (then, otherwise, ifIncludes = KEYWORDS) => ({ ifIncludes, t
 
 const PRESETS = {
   twoSameLines: { lines: ['newsletterTitleH1', 'newsletterTitleH1'] },
+  twoSameLinesMedium: { lines: ['newsletterTitleH1Medium', 'newsletterTitleH1Medium'] },
   singleLine: { lines: ['newsletterTitleH1'] },
   standard: { lines: ['newsletterTitleH1', 'newsletterTitleH2'] },
   standard_inverted: { lines: ['newsletterTitleH2', 'newsletterTitleH1'] },

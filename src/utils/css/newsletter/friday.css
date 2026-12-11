@@ -97,6 +97,10 @@ img {
   padding-bottom: 10px;
 }
 
+.newsletterBottom12px {
+  padding-bottom: 12px;
+}
+
 .newsletterBottom15px {
   padding-bottom: 15px;
 }
@@ -142,6 +146,14 @@ img {
 }
 .newsletterRight5px {
   padding-right: 5px;
+}
+
+.newsletterRight6px {
+  padding-right: 6px;
+}
+
+.newsletterLeft6px {
+  padding-left: 6px;
 }
 
 .newsletterRight10px {
@@ -574,6 +586,18 @@ img {
   }
   .newsletterBottom10px {
     padding-bottom: 4px;
+  }
+
+  .newsletterRight6px {
+    padding-right: 3px;
+  }
+
+  .newsletterLeft6px {
+    padding-left: 3px;
+  }
+  
+  .newsletterBottom12px {
+    padding-bottom: 6px;
   }
 
   .newsletterBottom15px {

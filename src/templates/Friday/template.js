@@ -13,6 +13,7 @@ import { ImageWithLink } from './components/ImageWithLink.js';
 import { TopImageSubtitleHandler } from './handlers/_TopImageSubtitle.js';
 import { TopImageUpHandler } from './handlers/_TopImageUp.js';
 import { getTimerLinks } from './helpers/getTimerLinks.js';
+import { FOOTER_THEMES } from '@/components/footer_new.js';
 
 const Friday = async ({
   links,
@@ -206,7 +207,7 @@ const TimerElement = await TimerHandler({
       ${IntroAfterTimerAfterCategoriesElement}
 
      ${FooterElement ? `<tr>
-        <td valign="top" style="padding:0;border:0;">
+        <td valign="top" style="padding:0;border:0; background-color: ${FOOTER_THEMES[footer_theme].frame || '#FFCCB7'};" bgcolor="${FOOTER_THEMES[footer_theme].frame || '#FFCCB7'}">
                ${FooterElement}
         </td>
       </tr>` : ''}

@@ -35,6 +35,13 @@ table {
   margin: 0;
 }
 
+#newsletter .newsletterTitleH1Medium {
+  font-size: 45px;
+  line-height: 53px;
+  font-weight: 500 !important;
+  margin: 0;
+}
+
 #newsletter .newsletterHrefTit {
   text-decoration: none;
   text-align: center;
@@ -130,6 +137,10 @@ table {
   padding-bottom: 10px;
 }
 
+#newsletter .newsletterBottom12px {
+  padding-bottom: 12px;
+}
+
 #newsletter .newsletterBottom15px {
   padding-bottom: 15px;
 }
@@ -175,6 +186,14 @@ table {
 }
 #newsletter .newsletterRight5px {
   padding-right: 5px;
+}
+
+#newsletter .newsletterRight6px {
+  padding-right: 6px;
+}
+
+#newsletter .newsletterLeft6px {
+  padding-left: 6px;
 }
 
 #newsletter .newsletterRight10px {
@@ -629,6 +648,10 @@ table {
     padding-bottom: 10px;
   }
 
+  #newsletter .newsletterBottom12px {
+    padding-bottom: 6px;
+  }
+
   #newsletter .newsletterBottom20px {
     padding-bottom: 10px;
   }
@@ -674,6 +697,13 @@ table {
     height: 20px;
   }
   
+  #newsletter .newsletterRight6px {
+    padding-right: 3px;
+  }
+
+  #newsletter .newsletterLeft6px {
+    padding-left: 3px;
+  }
   #newsletter .newsletterLeft5px {
     padding-left: 2px;
   }
@@ -711,6 +741,11 @@ table {
   }
 
   #newsletter .newsletterTitleH1 {
+    font-size: 30px !important;
+    line-height: 35px !important;
+  }
+
+  #newsletter .newsletterTitleH1Medium {
     font-size: 30px !important;
     line-height: 35px !important;
   }
