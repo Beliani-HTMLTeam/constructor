@@ -17,12 +17,12 @@ const lpHref = translateLink({ value: 'content/lp26-12-25' });
 
 
 const links = {
-  TopImageTitle_href: translateLink({ value: 'content/lp25-12-29' }),
+  TopImageTitle_href: translateLink({ value: 'content/lp25-12-25' }),
   TopImageTitle_src: translateImage({ value: '20261225_01.png' }),
 	TopImage_src: getImageUrl('20261225_top_image.jpg', true),
 	TopImage_href: lpHref,
 
-	Intro_cta_href: 'https://www.beliani.ch/bedroom-furniture/',
+	Intro_cta_href: 'https://www.beliani.ch/living-room-furniture/',
 	Timer_href: translateLink({ value: 'content/lp26-12-01' }),
 };
 
