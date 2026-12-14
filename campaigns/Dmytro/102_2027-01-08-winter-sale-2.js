@@ -17,7 +17,7 @@ const links = {
 	TopImage_src: translateImage({ value: '20270108_gif.gif' }),
 	TopImage_href: lpHref,
 
-	TopImage_src_landing: translateImage({ value: '20270108_gif.gif' }),
+	TopImage_src_landing: translateImage({ value: '20270108_video.mp4' }),
 
 	Intro_cta_href: 'https://www.beliani.ch/',
 };
