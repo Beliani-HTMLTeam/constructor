@@ -22,6 +22,7 @@ const CTA = ({
   borderColor = '',
   transform = '',
   letterSpacing = '',
+  fontWeight = 700,
 }) => {
   const tableAttributes = `cellspacing="0" cellpadding="0" border="0" width="100%"`;
 
@@ -102,7 +103,7 @@ const CTA = ({
         <table role="presentation" class="newsletterCtaTable" cellspacing="0" cellpadding="0" border="0" align="${align}" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
           <tr>
             <td align="${align}" style="font-size:${fontSize}px;line-height:24px;mso-line-height-rule:at-least;">
-              <a href="${href}" target="_blank" class="newsletterCtaBtn" style="display:inline-block;box-sizing:border-box;max-width:100%;background-color:${bgColor};color:${textColor} !important;font-family:Arial,sans-serif;font-size:${fontSize}px;font-weight:700;line-height:24px;mso-line-height-rule:at-least;text-align:center;text-decoration:none !important;text-underline-color:${bgColor};padding:${paddingTop}px ${paddingRight}px ${paddingBottom}px ${paddingLeft}px;mso-padding-alt:0;border:0 !important;border-radius:4px;letter-spacing:${resolvedSpacing};${transform ? `text-transform:${transform};` : ''}"><!--[if mso]>${outlookSpace(paddingLeft, totalRaise)}<span style="mso-text-raise:${bottomRaise}%;"><![endif]--><span style="color:${textColor} !important;text-decoration:none !important;">${text}</span><!--[if mso]></span>${outlookSpace(paddingRight)}<![endif]--></a>
+              <a href="${href}" target="_blank" class="newsletterCtaBtn" style="display:inline-block;box-sizing:border-box;max-width:100%;background-color:${bgColor};color:${textColor} !important;font-family:'Open Sans',Arial,sans-serif;font-size:${fontSize}px;font-weight:${fontWeight};line-height:24px;mso-line-height-rule:at-least;text-align:center;text-decoration:none !important;text-underline-color:${bgColor};padding:${paddingTop}px ${paddingRight}px ${paddingBottom}px ${paddingLeft}px;mso-padding-alt:0;border:0 !important;border-radius:4px;letter-spacing:${resolvedSpacing};${transform ? `text-transform:${transform};` : ''}"><!--[if mso]>${outlookSpace(paddingLeft, totalRaise)}<span style="mso-text-raise:${bottomRaise}%;"><![endif]--><span style="color:${textColor} !important;text-decoration:none !important;">${text}</span><!--[if mso]></span>${outlookSpace(paddingRight)}<![endif]--></a>
             </td>
           </tr>
         </table>

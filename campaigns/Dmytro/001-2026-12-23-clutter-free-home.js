@@ -101,8 +101,12 @@ const additionalCssLp = `
   padding-left: 40px !important;
   padding-right: 40px !important;
   }
-    
-  
+
+#newsletter .ctaBtn {
+  font-size: 20px;
+}
+
+
   @media screen and (max-width: 768px) {
     #newsletter .newsletterContainer40px {
       padding-left: 20px !important;
@@ -137,6 +141,7 @@ let categories = catData.map((cat, index) => ({
     bg: index % 2 === 0 ? theme.cozyBrown[100] : theme.subtlePeach[100],
     borderColor: index % 2 === 0 ? theme.cozyBrown[100] : theme.subtlePeach[100],
     borderWidth: '15px 45px',
+    fontWeight: 600,
     transform: 'none',
     phrase: 'Shop now',
     spaceAfter: 'newsletterBottom35px',
@@ -264,6 +269,7 @@ const templateSettings = {
       bg: theme.cozyBrown[100],
       borderColor: theme.cozyBrown[100],
       borderWidth: '15px 45px',
+      fontWeight: 600,
       transform: 'none',
       align: 'center',
       textOverrides: {

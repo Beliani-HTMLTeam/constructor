@@ -213,6 +213,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
         bg: category?.cta?.bg ?? theme?.ctaBg ?? '#F6E7E6',
         borderColor: category?.cta?.borderColor ?? '',
         borderWidth: category?.cta?.borderWidth ?? '',
+        fontWeight: category?.cta?.fontWeight,
         transform: category?.cta?.transform ?? '',
       })}
       ${category?.cta?.spaceBefore ? Space({ insideTr: true, className: category.cta.spaceBefore }) : ''}

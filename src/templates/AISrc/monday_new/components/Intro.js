@@ -96,6 +96,7 @@ const Intro = ({
           theme,
           borderColor: ctaSettings?.borderColor ?? '',
           borderWidth: ctaSettings?.borderWidth ?? '',
+          fontWeight: ctaSettings?.fontWeight,
         })}
       </td>
     </tr>

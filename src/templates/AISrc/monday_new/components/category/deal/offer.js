@@ -173,6 +173,7 @@ export const renderOfferSection = ({
                 borderWidth: ctaSettings?.borderWidth ?? '',
                 transform: ctaSettings?.transform ?? '',
                 letterSpacing: ctaSettings?.letterSpacing,
+                fontWeight: ctaSettings?.fontWeight,
               })}
             </td>
           </tr>
