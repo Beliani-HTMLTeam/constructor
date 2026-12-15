@@ -155,7 +155,7 @@ const renderFreebiesList = ({
 		? `
           <tr>
             <td colspan="${columns === 2 ? 7 : 3}" align="left" style="padding-bottom: 13px;">
-              <span class="newsletterFreebiesTitle" style="color: ${freebiesTitleColor}; font-family: 'Open Sans', sans-serif; font-size: 20px; line-height: 1.2; font-weight: 400;">${freebiesTitle}</span>
+              <span class="newsletterFreebiesTitle" style="color: ${freebiesTitleColor}; font-size: 20px; line-height: 1.2; font-weight: 400;">${freebiesTitle}</span>
             </td>
           </tr>
           `

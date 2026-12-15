@@ -155,6 +155,7 @@ const MondayNew = async ({
     categories: categoriesAfterIntro,
     ...categoriesSharedProps,
     indexOffset: categoriesBeforeIntro.length,
+    queryIndexOffset: categoriesBeforeIntro.filter((c) => !c?.skipQuery).length,
   });
 
   const ContentElement = renderContent({

@@ -103,7 +103,7 @@ let categories = catData.map((cat, index) => ({
   tdClass: '',
   ctaPosition: 'afterProducts',
   cta: {
-    variant: 'cream',
+    variant: 'filled',
     color: index % 2 === 0 ? theme.white : theme.cozyBrown[100],
     bg: index % 2 === 0 ? theme.cozyBrown[100] : theme.subtlePeach[100],
     borderColor: index % 2 === 0 ? theme.cozyBrown[100] : theme.subtlePeach[100],
@@ -225,7 +225,7 @@ const templateSettings = {
     position: 'beforeTopImage',
     secondaryLink: false,
     cta: {
-      variant: 'cream',
+      variant: 'filled',
       color: theme.white,
       phrase: 'Shop now',
       spaceBefore: 'newsletterBottom80px',

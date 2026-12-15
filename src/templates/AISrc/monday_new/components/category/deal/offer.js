@@ -11,10 +11,8 @@ export const renderOfferSection = ({
   ctaSrc = null,
   theme = {},
   combineOfferParts = false,
-  ctaSettings = {},
   prodSettings = {},
   offerSettings = {},
-  offerSpaceAfter = '',
   displayType = '',
   tdClass = 'newsletterContainer'
 }) => {
@@ -80,10 +78,14 @@ export const renderOfferSection = ({
   else
     codeText = 'xxx';
 
-  const bgColor = theme?.offerBg ?? theme?.primary ?? '#750000';
-  const titleColor = theme?.offerTitleColor ?? theme?.offerPrg1Color ?? '#ffffff';
-  const textColor = theme?.offerPrg1Color ?? '#ffffff';
-  const secondaryTextColor = theme?.offerPrg2Color ?? '#FFCCB7';
+  const offer = offerSettings ?? {};
+  const cta = offer.cta ?? {};
+  const bgColor = offer.background ?? theme?.offerBg ?? theme?.primary ?? '#750000';
+  const titleColor = offer.labelColor ?? theme?.offerTitleColor ?? '#ffffff';
+  const textColor = offer.headlineColor ?? theme?.offerPrg1Color ?? '#ffffff';
+  const secondaryTextColor = offer.textColor ?? theme?.offerPrg2Color ?? '#FFCCB7';
+  const dateColor = offer.dateColor ?? textColor;
+  const labelStyle = `${offer.labelUppercase === false ? '' : 'text-transform: uppercase; letter-spacing: 2px;'}${offer.labelSize ? ` font-size: ${offer.labelSize}px;` : ''} font-weight: ${offer.labelWeight ?? 600};`;
 
   const codeValue = typeof codeText === 'string' && codeText.includes(':')
     ? codeText.split(/:\s+/).slice(1).join(': ').trim()
@@ -97,45 +99,45 @@ export const renderOfferSection = ({
         <table cellspacing="0" cellpadding="0" border="0" width="100%" class="${tdClass}">
           ${displayType !== 'offerWithSubtitle'
             ? `
-              ${offerSettings?.titleSpaceBefore ? Space({ insideTr: true, className: offerSettings?.titleSpaceBefore }) : ''}
+              ${offer.spaceBefore ? Space({ insideTr: true, className: offer.spaceBefore }) : ''}
               ${offerTitle ? `
                 <tr>
                   <td align="center">
-                    <span style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} line-height: 1.2; text-transform: uppercase; letter-spacing: 2px; color: ${titleColor}; display: block; text-align: center;font-weight: 600;">
+                    <span class="${offer.labelClass ?? 'dealOfferLabel'}" style="line-height: 1.2; ${labelStyle} color: ${titleColor}; display: block; text-align: center;">
                       ${offerTitle}
                     </span>
                   </td>
                 </tr>
-                ${offerSettings?.titleSpaceAfter ? Space({ insideTr: true, className: offerSettings?.titleSpaceAfter }) : ''}
+                ${offer.labelSpaceAfter ? Space({ insideTr: true, className: offer.labelSpaceAfter }) : ''}
               ` : ''}
 
               ${offerPart1 ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedTitle" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} line-height: 1.2; color: ${textColor}; display: block; text-align: center;">
+                    <span class="introRedTitle" style="line-height: 1.2; color: ${textColor}; display: block; text-align: center;">
                       ${offerPart1}
                     </span>
                   </td>
                 </tr>
-                ${offerSettings?.mainTitleSpaceAfter ? Space({ insideTr: true, className: offerSettings?.mainTitleSpaceAfter }) : ''}
+                ${offer.headlineSpaceAfter ? Space({ insideTr: true, className: offer.headlineSpaceAfter }) : ''}
               ` : ''}
 
               ${offerPart2 ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: 16px; line-height: 1.2; color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introRedParagraph" style="font-size: 16px; line-height: 1.2; color: ${secondaryTextColor}; display: block; text-align: center;">
                       ${offerPart2}
                     </span>
                   </td>
                 </tr>
-                ${offerSettings?.textSpaceAfter ? Space({ insideTr: true, className: offerSettings?.textSpaceAfter }) : ''}
+                ${offer.textSpaceAfter ? Space({ insideTr: true, className: offer.textSpaceAfter }) : ''}
               ` : ''}`
             : `
               ${offerPart1 ? `
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
                       ${offerPart1}
                     </span>
                   </td>
@@ -146,7 +148,7 @@ export const renderOfferSection = ({
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
                       ${offerPart2}
                     </span>
                   </td>
@@ -160,35 +162,35 @@ export const renderOfferSection = ({
               ${CTA({
                 href: links?.TopImageTitle_href || links?.TopImage_href || '#',
                 text: getCodeBtnText,
-                variant: 'cream',
+                variant: 'filled',
                 type: renderType,
                 align: 'center',
                 codeValue: codeValue,
                 src: renderType === 'newsletter' ? ctaSrc : null,
                 getPhrase: getPhrase,
-                color: ctaSettings?.color ?? theme?.primary ?? '#750000',
-                bg: ctaSettings?.bg ?? theme?.secondary ?? '#ffe0d4',
+                color: cta.color ?? theme?.primary ?? '#750000',
+                bg: cta.bg ?? theme?.secondary ?? '#ffe0d4',
                 theme: theme,
-                borderColor: ctaSettings?.borderColor ?? '',
-                borderWidth: ctaSettings?.borderWidth ?? '',
-                transform: ctaSettings?.transform ?? '',
-                letterSpacing: ctaSettings?.letterSpacing,
+                borderColor: cta.borderColor ?? '',
+                borderWidth: cta.borderWidth ?? '',
+                transform: cta.transform ?? '',
+                letterSpacing: cta.letterSpacing,
               })}
             </td>
           </tr>
           ${displayType !== 'offerWithSubtitle'
             ? `
-              ${Space({ insideTr: true, className: ctaSettings?.spaceAfter ?? 'newsletterBottom15px' })}
+              ${Space({ insideTr: true, className: offer.ctaSpaceAfter ?? 'newsletterBottom15px' })}
 
               ${offerDate ? `
                 <tr>
                   <td align="center">
-                    <span style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: ${prodSettings.freebieSize ? prodSettings.freebieSize : 14}px; color: ${textColor}; display: block; text-align: center; line-height: 1.2;">
+                    <span style="font-size: ${offer.dateSize ?? 14}px; color: ${dateColor}; display: block; text-align: center; line-height: 1.2;">
                       ${offerDate}
                     </span>
                   </td>
                 </tr>
-                ${Space({ insideTr: true, className: offerSettings?.dateSpaceAfter ?? offerSpaceAfter ?? '' })}
+                ${Space({ insideTr: true, className: offer.spaceAfter ?? '' })}
               ` : ''}`
             : `
               ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
@@ -196,7 +198,7 @@ export const renderOfferSection = ({
               ${offerSubtitle ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
                       ${offerSubtitle}
                     </span>
                   </td>
@@ -207,7 +209,7 @@ export const renderOfferSection = ({
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="${renderType === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
                       ${offerDate}
                     </span>
                   </td>

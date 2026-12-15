@@ -1,7 +1,7 @@
 import { theme } from './theme.js';
 
 export const filledCta = ({ bg = theme.cozyBrown[100], color = theme.white, ...rest } = {}) => ({
-  variant: 'cream',
+  variant: 'filled',
   phrase: 'Shop now',
   color,
   bg,

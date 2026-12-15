@@ -44,7 +44,7 @@ const Intro = ({
 
   const isRedBlock = resolvedBg.toLowerCase() === (theme.introBg ?? '#750000').toLowerCase();
   const textColor = isRedBlock ? (theme.primaryText ?? '#ffffff') : resolvedColor;
-  const btnVariant = ctaVariant ?? (isRedBlock ? 'cream' : 'maroon');
+  const btnVariant = ctaVariant ?? 'filled';
 
   const sectionStyle = `background-color: ${resolvedBg}; color: ${textColor}; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;`;
   const wrapperCellStyle = `padding: 0; margin: 0; background-color: ${resolvedBg};`;
@@ -56,7 +56,7 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.titleClass ?? titleClass}" style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
+        <span class="${options?.titleClass ?? titleClass}" style="line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
           ${introTitle}
         </span>
       </td>
@@ -69,7 +69,7 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.paragraphClass ?? paragraphClass}" style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: 16px; line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
+        <span class="${options?.paragraphClass ?? paragraphClass}" style="font-size: 16px; line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
           ${introParagraph}
         </span>
       </td>
@@ -111,12 +111,14 @@ const Intro = ({
           ? CTA({
               href: secondaryLinkHref,
               text: secondaryLinkText,
-              variant: 'cream',
+              variant: 'filled',
+              bg: theme?.secondary ?? '#ffe0d4',
+              color: theme?.secondaryText ?? '#750000',
               type,
               align: paragraphAlign,
               theme,
             })
-          : `<a href="${secondaryLinkHref}" class="introSecondaryLink" style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: 13px; color: ${textColor} !important; text-decoration: underline;">${secondaryLinkText}</a>`}
+          : `<a href="${secondaryLinkHref}" class="introSecondaryLink" style="font-size: 13px; color: ${textColor} !important; text-decoration: underline;">${secondaryLinkText}</a>`}
       </td>
     </tr>
     `

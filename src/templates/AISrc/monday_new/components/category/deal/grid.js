@@ -1,5 +1,6 @@
 import { Product } from '../../Product.js';
 import { Space } from '../../Space.js';
+import { resolveFreebieName, resolveFreebieTeaser } from './title.js';
 
 const tableStyle = 'border:0;border-collapse:collapse;border-spacing:0;' + 'mso-table-lspace:0pt;mso-table-rspace:0pt;';
 
@@ -44,12 +45,17 @@ export const renderFreebieGrid = ({
 
   if (!rows.length) return '';
 
-  const background = theme.freebieColor ?? theme.primary ?? '#ffffff';
-  const outerBackground = theme.dealBg ?? background;
+  const background = prodSettings.background ?? theme.freebieColor ?? theme.primary ?? '#ffffff';
+  const outerBackground = prodSettings.background ?? theme.dealBg ?? background;
   const textColor = prodSettings.color ?? theme.black ?? color;
   const cardWidth = gridSize === 'small' ? 190 : 285;
   const gap = 10;
   const availableWidth = 610;
+
+  const rowSpace = (isLast) => {
+    const className = isLast ? (prodSettings.spaceAfter ?? 'newsletterBottom35px') : (prodSettings.itemSpace ?? 'newsletterBottom20px');
+    return className === false || className === '' ? '' : Space({ insideTr: true, className, bg: background });
+  };
 
   let productIndex = 0;
 
@@ -66,15 +72,10 @@ export const renderFreebieGrid = ({
             ...product.settings,
           };
 
-          const description = product.useDescription
-            ? (queries.freebie_teaser?.[productIndex] ?? product.description ?? 'product description not found')
-            : '';
+          const name = resolveFreebieName({ product, settings });
+          const description = resolveFreebieTeaser({ product, index: productIndex, queries });
 
           productIndex++;
-
-          const name = settings.freebieBold
-            ? `<span style="font-weight:${settings.freebieBold};">${product.name ?? ''}</span>`
-            : (product.name ?? '');
 
           const descriptionParts = [
             description,
@@ -93,11 +94,13 @@ export const renderFreebieGrid = ({
               ...settings,
               color: settings.color ?? textColor,
               insideColor: settings.insideColor ?? background,
-              prodSize: settings.freebieSize ?? settings.prodSize,
-              prodTitleClass: settings.prodTitleClass ?? 'newsletterProductTitleFreebie',
-              prodDescClass: settings.prodDescClass ?? 'newsletterProductTitleFreebie',
-              prodLowClass: settings.prodLowPriceClass ?? settings.prodLowClass ?? 'newsletterProductLowPrice',
-              prodHighClass: settings.prodHighPriceClass ?? settings.prodHighClass ?? 'newsletterProductHighPrice',
+              prodSize: settings.nameSize ?? settings.prodSize,
+              prodTitleClass: settings.prodTitleClass ?? 'dealGridName',
+              prodDescClass: settings.prodDescClass ?? 'dealGridTeaser',
+              prodLowClass: settings.prodLowPriceClass ?? settings.prodLowClass ?? 'dealGridLowPrice',
+              prodHighClass: settings.prodHighPriceClass ?? settings.prodHighClass ?? 'dealGridHighPrice',
+              priceLowSize: settings.priceLowSize ?? 13,
+              priceHighSize: settings.priceHighSize ?? 14,
               lowPriceColor: settings.lowPriceColor ?? theme.primary ?? textColor,
               highPriceColor: settings.highPriceColor ?? textColor,
               spaceAfter: false,
@@ -136,11 +139,7 @@ export const renderFreebieGrid = ({
           <!--[if mso]></td></tr></table><![endif]-->
         </td>
       </tr>
-      ${Space({
-        insideTr: true,
-        className: rowIndex === rows.length - 1 ? 'newsletterBottom35px' : 'newsletterBottom20px',
-        bg: background,
-      })}
+      ${rowSpace(rowIndex === rows.length - 1)}
     `;
     })
     .join('');

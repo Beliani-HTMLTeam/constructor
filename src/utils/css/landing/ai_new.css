@@ -1145,3 +1145,210 @@ table {
   text-align: center;
   padding: 10px 20px;
 }
+
+#newsletter .dealOfferLabel {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 768px) {
+  #newsletter .dealOfferLabel {
+    font-size: 16px !important;
+  }
+}
+
+#newsletter .dealGridName {
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+#newsletter .dealGridTeaser {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+#newsletter .dealGridLowPrice {
+  font-family: "Poppins", sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+#newsletter .dealGridHighPrice {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: line-through;
+}
+
+#newsletter .dealListTitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+#newsletter .dealListImageTd {
+  width: 96px;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#newsletter .dealListImageTdLast {
+  width: 96px;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#newsletter .dealListImage {
+  width: 96px;
+  height: 96px;
+  max-width: 96px;
+  max-height: 96px;
+  display: block;
+  margin: 0 auto;
+  border: 0;
+}
+
+#newsletter .dealListTitleTd {
+  vertical-align: middle !important;
+  width: 100%;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#newsletter .dealListTitleTdLast {
+  vertical-align: middle !important;
+  width: 100%;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+#newsletter .dealListName {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+#newsletter .dealListSize {
+  font-family: "Poppins", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+#newsletter .dealListPriceTd {
+  width: 1%;
+  padding-left: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#newsletter .dealListPriceTdLast {
+  width: 1%;
+  padding-left: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+#newsletter .dealListOldPrice {
+  font-family: "Poppins", sans-serif;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+#newsletter .dealListFree {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#newsletter .dealListPriceMobile {
+  display: none;
+  mso-hide: all;
+  max-height: 0px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  padding-top: 6px;
+}
+
+#newsletter .dealListOldPriceMobile {
+  font-family: "Poppins", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: line-through;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+#newsletter .dealListFreeMobile {
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  #newsletter .dealListImageTd,
+  #newsletter .dealListImageTdLast {
+    width: 80px !important;
+    padding-right: 10px !important;
+  }
+
+  #newsletter .dealListImage {
+    width: 80px !important;
+    height: 80px !important;
+    max-width: 80px !important;
+    max-height: 80px !important;
+  }
+
+  #newsletter .dealListTitleTd,
+  #newsletter .dealListTitleTdLast {
+    padding-right: 10px !important;
+  }
+
+  #newsletter .dealListName,
+  #newsletter .dealListSize {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  #newsletter .dealListPriceTd,
+  #newsletter .dealListPriceTdLast {
+    display: none !important;
+    width: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+
+  #newsletter .dealListPriceMobile {
+    display: block !important;
+    max-height: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    overflow: visible !important;
+  }
+}

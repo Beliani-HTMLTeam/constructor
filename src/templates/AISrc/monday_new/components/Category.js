@@ -28,7 +28,8 @@ export const renderCategory = async ({ category, index: id, context }) => {
 
   const styles = `background: ${background}; color: ${color}; ${category.styles || ''}`;
 
-  const catLinkQuery = queries.categoryLinks ? queries.categoryLinks[id] : '';
+  const queryIndex = category.queryIndex === undefined ? id : category.queryIndex;
+  const catLinkQuery = queries.categoryLinks && queryIndex !== null ? queries.categoryLinks[queryIndex] : '';
   const ctaHref = category.href ?? (catLinkQuery ? add_utm(catLinkQuery) : '');
   const ctaButtonHref =
     typeof category.cta === 'object' && category.cta?.href ? getCategoryLink(category.cta.href) : ctaHref;
@@ -72,7 +73,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
         href: category.imageHref ?? ctaHref,
         src: category.src,
         insideTr: true,
-        tdClass: categoryImageTdClass ?? category.tdClass ?? 'newsletterContainer',
+        tdClass: categoryImageTdClass,
         background,
         type,
       })
@@ -85,7 +86,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
       <tr>
         <td>
           ${Paragraph({
-            text: category.paragraphText ?? queries?.paragraphs?.[id] ?? 'Translation not found',
+            text: category.paragraphText ?? (queryIndex !== null ? queries?.paragraphs?.[queryIndex] : undefined) ?? 'Translation not found',
             align: category.paragraph.align,
             insideTable: true,
             spanStyle: `color: ${color};`,
@@ -151,6 +152,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
           copyCodeWeb: category.copyCodeWeb,
           offerTextOverrides: category.offerTextOverrides,
           gridSize: category?.gridSize ?? 'normal',
+          freebieSettings: category?.freebie ?? {},
           ctaSrc,
           theme,
           disableHighPrice,
@@ -192,7 +194,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
       : category.cta?.phrase
         ? getPhrase(category.cta.phrase)
         : (getPhrase('See more') ?? 'TRANSLATION NOT FOUND'));
-  const ctaVariant = typeof category.cta === 'object' && category.cta?.variant ? category.cta.variant : 'maroon';
+  const ctaVariant = typeof category.cta === 'object' && category.cta?.variant ? category.cta.variant : 'filled';
 
   // CTAElement only renders for non-deal categories
   const CTAElement =
@@ -229,7 +231,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
       ${Space({ insideTr: true, className: 'newsletterBottom20px' })}
       <tr>
         <td align="center" class="newsletterContainer" style="text-align: center;">
-          <span class="conditionText" style="${type === 'newsletter' ? "font-family: 'Open Sans', Arial, sans-serif;" : ''} font-size: 11px; color: #777777; line-height: 1.4; display: block;">
+          <span class="conditionText" style="font-size: 11px; color: #777777; line-height: 1.4; display: block;">
             ${Array.isArray(queries.condition) ? queries.condition.join('<br>') : queries.condition}
           </span>
         </td>

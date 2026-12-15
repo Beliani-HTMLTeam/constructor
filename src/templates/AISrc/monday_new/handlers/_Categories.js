@@ -68,6 +68,7 @@ const normalizeCategoryForRender = ({
   type,
 }) => {
   const countrySlug = String(country ?? '').toLowerCase();
+  queries = index === null ? {} : queries;
   const name = queries?.categories?.[index]
     ? queries.categories[index]
     : category?.nameOverride
@@ -116,6 +117,7 @@ const normalizeCategoryForRender = ({
 
   return {
     ...category,
+    queryIndex: index,
     href,
     name,
     src,
@@ -140,6 +142,7 @@ export const CategoriesHandler = async ({
   theme,
   disableHighPrice = false,
   indexOffset = 0,
+  queryIndexOffset = indexOffset,
 }) => {
   const safeCategories = Array.isArray(categories) ? categories : [];
   if (safeCategories.length === 0) {
@@ -151,10 +154,11 @@ export const CategoriesHandler = async ({
   );
 
   const source = categoriesWithProducts.length > 0 ? categoriesWithProducts : safeCategories;
-  const categoriesForRender = source.map((category, index) =>
+  let queryCounter = queryIndexOffset;
+  const categoriesForRender = source.map((category) =>
     normalizeCategoryForRender({
       category,
-      index: index + indexOffset,
+      index: category?.skipQuery ? null : queryCounter++,
       queries,
       getCategoryTitle,
       getCategoryLink,

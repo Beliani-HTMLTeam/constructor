@@ -587,7 +587,7 @@ img {
   }
 
   .newsletterSubtitleTimer {
-    font-size: 20px !important;
+    font-size: 18px !important;
   }
 
   .newsletterFooterCategoryRIGHTBottom {
@@ -733,7 +733,7 @@ img {
   .newsletterCtaBtn {
     text-align: center !important;
     box-sizing: border-box !important;
-    font-size: 16px !important;
+    font-size: 18px !important;
     padding: 10px 20px !important;
   }
 
@@ -1042,45 +1042,45 @@ img {
   font-size: 32px;
   line-height: 1.2;
   color: #ffffff;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .introTitle {
   font-size: 35px;
   line-height: 1.2;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .introTitleNormal {
   font-size: 28px;
   line-height: 1.2;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .introParagraphNormal {
   font-size: 16px;
   line-height: 1.2;
   color: #ffffff;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .introRedParagraph {
   font-size: 18px;
   line-height: 1.2;
   color: #ffffff;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .introParagraph {
   font-size: 15px;
   line-height: 1.5;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .ctaBtn {
   font-size: 16px;
   line-height: 1.2;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
   font-weight: 600;
   color: #ffffff;
   text-decoration: none;
@@ -1091,19 +1091,19 @@ img {
   color: #ffffff !important;
   font-size: 13px;
   text-decoration: underline !important;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .secondaryLink {
   font-size: 20px;
   text-decoration: underline !important;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .shopByCategoryTitle {
   font-size: 26px;
   font-weight: 700;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
   color: #000000;
   text-align: center;
 }
@@ -1112,7 +1112,7 @@ img {
   font-size: 14px;
   color: #555555;
   text-align: center;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .conditionText {
@@ -1120,7 +1120,7 @@ img {
   line-height: 1.4;
   color: #777777;
   text-align: center;
-  font-family: 'Open Sans', Arial, sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 .smallCategoryTilesLEFT {
@@ -1142,5 +1142,212 @@ img {
 
   .smallCategoryTilesRIGHT {
     padding-left: 3px;
+  }
+}
+
+.dealOfferLabel {
+  font-family: "Open Sans", sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 768px) {
+  .dealOfferLabel {
+    font-size: 16px !important;
+  }
+}
+
+.dealGridName {
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.dealGridTeaser {
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.dealGridLowPrice {
+  font-family: "Open Sans", sans-serif;
+  font-size: 13px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.dealGridHighPrice {
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: line-through;
+}
+
+.dealListTitle {
+  font-family: "Open Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+.dealListImageTd {
+  width: 96px;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dealListImageTdLast {
+  width: 96px;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dealListImage {
+  width: 96px;
+  height: 96px;
+  max-width: 96px;
+  max-height: 96px;
+  display: block;
+  margin: 0 auto;
+  border: 0;
+}
+
+.dealListTitleTd {
+  vertical-align: middle !important;
+  width: 100%;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dealListTitleTdLast {
+  vertical-align: middle !important;
+  width: 100%;
+  padding-right: 15px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.dealListName {
+  font-family: "Open Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.dealListSize {
+  font-family: "Open Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 400;
+}
+
+.dealListPriceTd {
+  width: 1%;
+  padding-left: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dealListPriceTdLast {
+  width: 1%;
+  padding-left: 10px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dealListOldPrice {
+  font-family: "Open Sans", sans-serif;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.dealListFree {
+  font-family: "Open Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dealListPriceMobile {
+  display: none;
+  mso-hide: all;
+  max-height: 0px;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  padding-top: 6px;
+}
+
+.dealListOldPriceMobile {
+  font-family: "Open Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: line-through;
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.dealListFreeMobile {
+  font-family: "Open Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  .dealListImageTd,
+  .dealListImageTdLast {
+    width: 80px !important;
+    padding-right: 10px !important;
+  }
+
+  .dealListImage {
+    width: 80px !important;
+    height: 80px !important;
+    max-width: 80px !important;
+    max-height: 80px !important;
+  }
+
+  .dealListTitleTd,
+  .dealListTitleTdLast {
+    padding-right: 10px !important;
+  }
+
+  .dealListName,
+  .dealListSize {
+    font-size: 20px !important;
+    line-height: 1.25 !important;
+  }
+
+  .dealListPriceTd,
+  .dealListPriceTdLast {
+    display: none !important;
+    width: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+  }
+
+  .dealListPriceMobile {
+    display: block !important;
+    max-height: none !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    overflow: visible !important;
   }
 }

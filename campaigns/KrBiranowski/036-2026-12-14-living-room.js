@@ -166,7 +166,7 @@ const templateSettings = {
     position: 'afterTopImage',
     secondaryLink: false,
     cta: {
-      variant: 'cream',
+      variant: 'filled',
       color: theme.white,
       phrase: 'Shop now',
       spaceBefore: 'newsletterBottom80px',

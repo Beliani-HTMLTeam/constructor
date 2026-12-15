@@ -1,5 +1,6 @@
 import { Space } from '../Space.js';
 import { renderFreebieGrid } from './deal/grid.js';
+import { renderFreebieList } from './deal/list.js';
 import { renderOfferSection } from './deal/offer.js';
 
 export const render = ({
@@ -28,6 +29,7 @@ export const render = ({
   offerSpaceAfter = '',
   tdClass = 'newsletterContainer',
   gridSize = 'normal',
+  freebieSettings = {},
 }) => {
   const countrySlug = String(country ?? '').toLowerCase();
   const offerTextOverrideRaw = offerTextOverrides?.[countrySlug];
@@ -64,8 +66,19 @@ export const render = ({
     (Array.isArray(freebies) && freebies.length > 0) || (Array.isArray(freebies?.rows) && freebies.rows.length > 0);
   const hasDealProducts = hasProducts || hasFreebiesRows;
 
-  let chooseFromHeader = queries?.freebies_title?.[0] ?? getPhrase?.('Choose from:') ?? 'TRANSLATION NOT FOUND';
-  chooseFromHeader = chooseFromHeader.toUpperCase();
+  const freebie = { ...prodSettings, ...freebieSettings };
+  const { titlePhrase, joinNameTeaser = false } = freebie;
+  const isList = (freebie.subtype ?? 'grid') === 'list';
+
+  const resolveHeader = () => {
+    if (titlePhrase === false) return '';
+    if (typeof titlePhrase === 'string') return getPhrase?.(titlePhrase) ?? titlePhrase;
+    return (
+      queries?.freebies_title?.[0] ?? getPhrase?.(isList ? 'Your free gifts' : 'Choose from:') ?? 'TRANSLATION NOT FOUND'
+    );
+  };
+
+  const chooseFromHeader = isList ? resolveHeader() : resolveHeader().toUpperCase();
 
   let html = '';
 
@@ -79,31 +92,43 @@ export const render = ({
     theme,
     combineOfferParts,
     displayType,
-    ctaSettings,
     prodSettings,
     offerSettings,
     tdClass,
-    offerSpaceAfter,
   });
 
-  if (hasDealProducts) {
+  if (hasDealProducts && isList) {
+    html += renderFreebieList({
+      queries,
+      freebies: filteredFreebies,
+      products,
+      heading: chooseFromHeader,
+      freeText: typeof getPhrase === 'function' ? getPhrase('Free') : 'FREE',
+      categoryHref,
+      theme,
+      disableHighPrice,
+      prodSettings: freebie,
+      joinNameTeaser,
+      tdClass,
+    });
+  } else if (hasDealProducts) {
 
-    const dealColorBg = theme?.dealBg ?? theme?.primary ?? '#ffffff';
+    const dealColorBg = freebie.background ?? theme?.dealBg ?? theme?.primary ?? '#ffffff';
     const dealColorText = theme?.black ?? '#000000';
+    const dealSpace = (className, fallback) =>
+      className === false || className === '' ? '' : Space({ insideTr: true, className: className ?? fallback, bg: dealColorBg });
 
-    html += `
-      ${Space({ insideTr: true, className: 'newsletterBottom35px', bg: dealColorBg })}
+    html += chooseFromHeader ? `
+      ${dealSpace(freebie.spaceBefore, 'newsletterBottom35px')}
       <tr>
         <td style="background-color: ${dealColorBg}; color: ${dealColorText};" class=${tdClass} align="center">
-          <span style="${type === 'newsletter' ? 'font-family: \'Open Sans\', Arial, sans-serif;' : ''} font-size: 16px; color: ${dealColorText}; display: block; text-align: center;">
+          <span style="font-size: 16px; color: ${dealColorText}; display: block; text-align: center;">
             ${chooseFromHeader}
           </span>
         </td>
       </tr>
-      ${Space({ insideTr: true, className: 'newsletterBottom35px', bg: dealColorBg })}
-    `;
-
-    const freebieSettings = {...prodSettings}
+      ${dealSpace(freebie.titleSpaceAfter, 'newsletterBottom35px')}
+    ` : dealSpace(freebie.spaceBefore, 'newsletterBottom35px');
 
     html += renderFreebieGrid({
       freebies: filteredFreebies,
@@ -114,14 +139,10 @@ export const render = ({
       freebiesPerRow,
       theme,
       disableHighPrice,
-      prodSettings: freebieSettings,
+      prodSettings: freebie,
       queries,
-      gridSize
+      gridSize: freebie.gridSize ?? gridSize,
     });
-
-    const colorBg = theme?.freebieColor ?? theme?.primary ?? '#ffffff';
-    const colorText = theme?.black ?? '#000000';
-    const colorGray = theme?.gray ?? '#555555';
   }
 
   return html;
