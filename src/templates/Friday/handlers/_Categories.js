@@ -54,8 +54,16 @@ const normalizeCategoryForRender = ({ category, index, queries, getCategoryTitle
       ? getCategoryTitle(category.name)
       : category?.name;
 
+  // Per-shop final URL, used as-is (no category translation) + utm for newsletters:
+  // category.hrefOverrides = { CHFR: 'https://www.beliani.ch/accessoires-de-jardin/lanternes-de-jardin/' }
+  const countryKey = String(country ?? '').toLowerCase();
+  const hrefOverride = Object.entries(category?.hrefOverrides ?? {})
+    .find(([key]) => key.toLowerCase() === countryKey)?.[1];
+
   let href = '';
-  if (queries?.categoryLinks?.[index]) {
+  if (hrefOverride) {
+    href = add_utm(String(hrefOverride));
+  } else if (queries?.categoryLinks?.[index]) {
     href = add_utm(queries.categoryLinks[index]);
   } else if (category?.href) {
     href = typeof category.href === 'string' ? getCategoryLink(category.href) : add_utm(category.href?.href);

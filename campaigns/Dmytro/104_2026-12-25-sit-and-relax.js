@@ -17,7 +17,7 @@ const lpHref = translateLink({ value: 'content/lp26-12-25' });
 
 
 const links = {
-  TopImageTitle_href: translateLink({ value: 'content/lp25-12-25' }),
+  TopImageTitle_href: translateLink({ value: 'content/lp26-12-25' }),
   TopImageTitle_src: translateImage({ value: '20261225_01.png' }),
 	TopImage_src: getImageUrl('20261225_top_image.jpg', true),
 	TopImage_href: lpHref,
@@ -223,6 +223,10 @@ const categories = [
     BISTAL: 325520,
     LUMBIS: 325483,
     MAURITIUS: 121564,
+  }, {
+    hrefOverrides: {
+      CHFR: 'https://www.beliani.ch/accessoires-de-jardin/lanternes-de-jardin/',
+    },
   }),
 ];
 
