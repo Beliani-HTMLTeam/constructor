@@ -225,6 +225,12 @@ const timer = {
   deadline: '2026-12-23',
   utmContent: 'advent_inside_banner',
   joinTexts: true,
+  cta: {
+    phrase: 'See more',
+    textOverrides: {
+      fi: 'Avaa luukku',
+    },
+  },
 };
 
 const Inside = {
