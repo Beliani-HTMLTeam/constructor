@@ -99,6 +99,7 @@ const timer = {
 	deadline: '2026-12-20',
 	utmContent: 'advent_inside_banner',
   cta: {
+		phrase: 'See more',
 		overrides: {
 			FI: 'Avaa luukku',
 		},
@@ -208,7 +209,7 @@ const categories = [
   }, { background: palette.happyRed }),
 
   productCategory(3, 'Bedside Tables', 'https://www.beliani.ch/storage/bedside-tables/', {
-    BOULIA: 846081,
+    KIMBERLEY : 839291,
     TOMINGLEY: 839291,
     BRADLEY: 448773,
     TAROOM: 854636,

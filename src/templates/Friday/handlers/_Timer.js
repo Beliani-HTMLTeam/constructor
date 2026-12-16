@@ -224,9 +224,11 @@ export const TimerHandler = async ({
 
   // new layout = freebies given as products (array); old one = single image
   const hasProductList = Array.isArray(freebies) && freebies.length > 0;
+  // country override > explicit cta.phrase > 'See more' (freebies list) > shopNow
+  const ctaPhrase = timer?.cta?.phrase ?? (hasProductList ? 'See more' : null);
   const ctaText =
     timer?.cta?.overrides?.[country] ??
-    (hasProductList ? getPhrase(timer?.cta?.phrase ?? 'See more') : shopNow);
+    (ctaPhrase ? getPhrase(ctaPhrase) : shopNow);
   const colors = {
     background: theme?.freebiesBackground,
     title: theme?.freebiesTextColor,
