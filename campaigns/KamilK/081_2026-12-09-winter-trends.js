@@ -206,7 +206,7 @@ const categories = [
 
 	trendCategory(3, 'Cosy layering', 'https://www.beliani.ch/living-room-furniture/textiles/', [
 		[423505, 1],
-		[845116, 2],
+		[859714, 2],
 		[666514, 1],
 		[194776, 1],
 		[694824, 1],
