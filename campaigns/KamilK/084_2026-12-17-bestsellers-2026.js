@@ -51,7 +51,7 @@ const TopImage_data = {};
 const intro = {
 	type: 'paragraph',
 	position: 'afterTopImage',
-	container: 'newsletterContainer10px',
+	container: 'newsletterContainer25px',
 	alignment: 'center',
 	color: palette.text,
 	backgroundColor: palette.page,
@@ -66,6 +66,7 @@ const intro = {
 const timer = {
 	deadline: '2026-12-17',
 	utmContent: 'advent_inside_banner',
+	cta: { phrase: 'See more' },
 };
 
 const Inside = {
@@ -126,6 +127,13 @@ const additionalCss = `
   padding-left: 25px;
   padding-right: 25px;
 }
+
+@media screen and (max-width:768px) {
+  .newsletterContainer25px {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
 `;
 
 const lpProducts = [
@@ -135,7 +143,7 @@ const lpProducts = [
 	[[674950, 'AVA'], [575229, 'MYLO'], [579839, 'HOLLY'], [664937, 'DALBO'], [650449, 'PENNY'], [583587, 'MINA'], [91330, 'LYNN'], [578775, 'ETHETE']],
 	[[633284, 'MOORE'], [410850, 'MARAMO'], [28028, 'MADOX'], [645146, 'LOCKHART'], [643838, 'BOCA'], [312582, 'WINSTON'], [312564, 'SAVONI'], [242205, 'ALTURA']],
 	[[622259, 'EASTON'], [622070, 'AMMON'], [676113, 'SEUL'], [563646, 'DACOMA'], [652251, 'KENDALL'], [592326, 'MANTI'], [597134, 'LEONA'], [624294, 'BRADLEY']],
-	[[689959, 'SATNA'], [456086, 'CANBAR'], [463348, 'SINJUWI'], [308938, 'BOGONG'], [676631, 'NANGAL'], [456536, 'TOPKO'], [211866, 'NAMBUNG'], [652042, 'BULUSAN']],
+	[[689959, 'SATNA'], [456086, 'CANBAR'], [463348, 'SINJUWI'], [308938, 'BOGONG'], [676631, 'NANGAL'], [456536, 'TOPKO'], [211866, 'NAMBUNG'], [459990, 'SAREKI']],
 	[[664623, 'ILALA'], [458981, 'MASCOTA'], [565887, 'ANADYR'], [315442, 'CAINE'], [677335, 'PUNGWE'], [583205, 'EREBATO'], [647292, 'CAPLINA'], [647691, 'OSMORE']],
 	[[672749, 'COSTELLO'], [569047, 'LYNWOOD'], [624257, 'BRADLEY'], [651233, 'DUBBO'], [526300, 'ALDER'], [610663, 'WINNIPEG'], [527307, 'RALTSON'], [525110, 'NIVO']],
 ];
@@ -145,6 +153,8 @@ const lpAnchors = ['sofas', 'beds', 'armchairs', 'chairs', 'dining-tables', 'cof
 const lpNames = ['Sofas', 'Beds', 'Armchairs', 'Chairs', 'Dining Tables', 'Coffee Tables', 'Rugs', 'Lighting', 'Storage'];
 
 const lpItem = (category, n, [id, name]) => ({ id, name, src: getImageUrl(`20261217_Pic${category}${n}.png`, true) });
+
+const lpFeature = (category, [id, name]) => ({ id, name, src: getImageUrl(`20261217_Feature${category}.jpg`, true) });
 
 const sectionsLp = [
 	{
@@ -169,7 +179,7 @@ const sectionsLp = [
 		theme: i % 2 === 0 ? 'dark' : 'light',
 		title: { q: 'categories', i, fallback: lpNames[i] },
 		cta: { text: { q: 'paragraphs', i, fallback: `Shop ${lpNames[i]}` }, href: categoryHrefs[i] },
-		feature: lpItem(i, 1, feature),
+		feature: lpFeature(i, feature),
 		products: products.map((product, n) => lpItem(i, n + 2, product)),
 		mobileProducts: 4,
 	})),
@@ -214,7 +224,7 @@ export default new entities.Campaign({
 			css: types.CSS.LP_WIDE,
 			translationsSpreadsheet: campaignTranslationsSheet,
 
-			maxWidth: 1280,
+			maxWidth: 1820,
 			background: palette.page,
 			color: palette.text,
 
