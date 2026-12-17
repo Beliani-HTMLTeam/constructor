@@ -43,6 +43,7 @@ const MondayAI = async ({
   disableTopImageTitle = false,
   disableHighPrice = false,
   footerOverride = {},
+  footer_theme,
 }) => {
   const themeData = {...theme};
 
@@ -50,7 +51,8 @@ const MondayAI = async ({
 
   const countrySlug = String(country ?? '').toLowerCase();
   const conditionText = conditionOverrides?.[countrySlug] ?? queries.condition;
-  const FooterElement = Footer({ getFooter, getCategoryLink, getCategoryTitle, queries: { ...queries, condition: conditionText }, country, type, id, disableFooterCategories, disableKlarna, selectedCampaign, date });
+  const FooterElement = 
+  Footer({ getFooter, getCategoryLink, getCategoryTitle, queries, country, type, id, hasSmallTilesCategory: false, selectedCampaign, date, theme: footer_theme });
   const shopNow = intro?.cta?.textOverrides?.[countrySlug] ?? getPhrase('Shop now');
   const shopLimitedTimeDeals = getPhrase('Shop limited-time deals');
 
@@ -127,12 +129,15 @@ const MondayAI = async ({
       ${IntroAfterFreebiesElement}
 
       ${CategoriesAfterIntroElement}
-
+      ${FooterElement ? `<tr>
+      <td valign="top" style="padding:0;border:0;">
+             ${FooterElement}
+      </td>
+    </tr>` : ''}
     </table>
 
-    ${!disableSoonEnding?.includes(country) ? SoonEndingBannersHandler({ links, shopLimitedTimeDeals, country }) : ''}
+   
 
-    ${FooterElement}
   `;
 };
 

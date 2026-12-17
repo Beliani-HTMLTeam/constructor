@@ -1,6 +1,6 @@
 import { Space } from './Space.js';
 
-const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type, renderType }) => {
+const TopImageTitle = ({ href, src, title1, title2, title3, backgroundColor, color, type, renderType }) => {
   const keywords = ['retrò', 'retró', 'rétro', '%', 'halloween', 'retro'];
 
   function includesKeywords(title) {
@@ -30,6 +30,11 @@ const TopImageTitle = ({ href, src, title1, title2, backgroundColor, color, type
       <h5 style="color:${color};" class="newsletterTitleH1">${title1}</h5>
       <h4 style="color:${color};" class="newsletterTitleH2">${title2}</h4>
     `,
+    threeLines: `
+    <h1 style="color:${color};" class="newsletterTitleH1">${title1}</h1>
+    <h2 style="color:${color};" class="newsletterTitleH2">${title2}</h2>
+    <h2 style="color:${color};" class="newsletterTitleH2">${title3}</h2>
+  `,
     standard_inverted: `
       <h5 style="color:${color};" class="newsletterTitleH2">${title1}</h5>
       <h4 style="color:${color};" class="newsletterTitleH1">${title2}</h4>

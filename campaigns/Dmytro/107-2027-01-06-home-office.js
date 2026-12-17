@@ -35,6 +35,23 @@ const theme = {
   catText: '#750000',
 };
 
+const additionalCss = `
+.newsletterCta {
+font-size: 20px;
+font-weight: 700 !important;
+}
+
+.newsletterAditionalTitle {
+font-weight: 600;
+}
+`;
+
+const additionalCssLp = `
+
+}
+`;
+
+
 const catData = [
   {
     name: 'Desks',
@@ -201,7 +218,7 @@ const links = {
 const TopImageTitle_data = {
   color: theme.black,
   backgroundColor: theme.secondary,
-  type: 'singleLine',
+  type: 'threeLines',
 };
 
 const catObj = {
@@ -214,7 +231,7 @@ const catObj = {
   ctaPosition: 'afterParagraph',
   tdClass: 'newsletterContainer',
   cta: {
-    variant: 'maroon',
+    variant: 'button',
     color: theme.ctaSecondaryText,
     bg: theme.ctaSecondary,
     phrase: 'Shop now',
@@ -285,7 +302,7 @@ const categories = [
     type: 'categorytiles',
     displayType: '2col',
     cta: false,
-    background: theme.addColor,
+    background: theme.primary,
     spaceAfter: 'newsletterBottom80px',
     tileBgColor: theme.white,
     tileTextColor: theme.titleText,
@@ -374,24 +391,24 @@ export default new entities.Campaign({
         backgroundColor: theme.primary,
         alignment: 'left',
         spaceTop: 'newsletterBottom25px',
-        spaceBottom: 'newsletterBottom25px',
+        spaceBottom: 'newsletterBottom35px',
         paragraphSpace: false,
         position: 'beforeFreebies',
         secondaryLink: false,
         cta: {
-          variant: 'cream',
+          variant: 'button',
           color: theme.ctaPrimaryText,
-          bg: theme.ctaPrimary,
-          borderColor: theme.ctaPrimary,
+          bg: theme.ctaSecondary,
+          borderColor: theme.ctaSecondary,
           borderWidth: '15px 45px',
           textOverrides: {
             fi: 'Tutustu valikoimaan',
           },
         },
         disableLine: true,
-        containerClass: 'newsletterContainer',
+        containerClass: 'newsletterContainer40px',
         options: {
-          useLinks: ["header", "title", "paragraph", "cta"],
+          useLinks: ["intro_header", "title", "paragraph", "cta"],
           align: 'left',
 
           headerColor: theme.secondaryText,
@@ -401,7 +418,9 @@ export default new entities.Campaign({
           titleWeight: 600,
         },
       },
-      disableTopImageTitle: true,
+      additionalCss: additionalCss,
+			footer_theme: 'peach',
+      optimizeCss: true,
     },
     {
       background: theme.white,
@@ -425,24 +444,24 @@ export default new entities.Campaign({
         backgroundColor: theme.primary,
         alignment: 'left',
         spaceTop: 'newsletterBottom25px',
-        spaceBottom: 'newsletterBottom25px',
+        spaceBottom: 'newsletterBottom35px',
         paragraphSpace: false,
         position: 'beforeCategories',
         secondaryLink: false,
         cta: {
-          variant: 'cream',
+          variant: 'button',
           color: theme.ctaPrimaryText,
-          bg: theme.ctaPrimary,
-          borderColor: theme.ctaPrimary,
+          bg: theme.ctaSecondary,
+          borderColor: theme.ctaSecondary,
           borderWidth: '6px 20px',
           textOverrides: {
             fi: 'Tutustu valikoimaan',
           },
         },
         disableLine: true,
-        containerClass: 'newsletterContainer',
+        containerClass: 'newsletterContainer40px',
         options: {
-          useLinks: ["header", "title", "paragraph", "cta"],
+          useLinks: ["intro_header", "title", "paragraph", "cta"],
 
           align: 'left',
           headerColor: theme.secondaryText,
@@ -452,8 +471,8 @@ export default new entities.Campaign({
           titleWeight: 600,
         },
       },
-      disableTopImageTitle: true,
-      disableKlarna: ['SI', 'HR'],
+      additionalCss: additionalCssLp,
+			footer_theme: 'peach',
     },
   ],
 });
