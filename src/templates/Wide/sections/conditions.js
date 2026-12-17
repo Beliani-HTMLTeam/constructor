@@ -1,5 +1,5 @@
-const DEFAULT_TITLE = { phrase: 'Conditions:' };
-const DEFAULT_TEXT = { phrase: 'Conditions Regular' };
+const DEFAULT_TITLE = { footer: 'Conditions title' };
+const DEFAULT_TEXT = { footer: 'Conditions_description' };
 
 export const render = ({ section, h }) => {
   const title = h.text(section.title ?? DEFAULT_TITLE);

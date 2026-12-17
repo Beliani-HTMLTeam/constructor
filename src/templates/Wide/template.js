@@ -24,10 +24,11 @@ export const Wide = ({
   color,
   queries,
   getPhrase,
+  getFooter,
   getProductById,
   getCategoryLink,
 }) => {
-  const h = createHelpers({ queries, getPhrase, getProductById, getCategoryLink });
+  const h = createHelpers({ queries, getPhrase, getFooter, getProductById, getCategoryLink });
   const body = computeValue(sections)
     .map((section) => renderSection(section, h))
     .join('');

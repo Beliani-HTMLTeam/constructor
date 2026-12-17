@@ -16,10 +16,11 @@ export const styleVars = (vars) => {
 export const image = ({ src, alt = '', className, loading = 'lazy' }) =>
   `<img class="${className}" src="${src}" alt="${escapeAttribute(alt)}" loading="${loading}">`;
 
-export const createHelpers = ({ queries, getPhrase, getProductById, getCategoryLink }) => {
+export const createHelpers = ({ queries, getPhrase, getFooter, getProductById, getCategoryLink }) => {
   const text = (ref) => {
     if (typeof ref === 'string') return ref;
     if (ref.phrase) return getPhrase(ref.phrase);
+    if (ref.footer) return getFooter(ref.footer);
 
     return queries?.[ref.q]?.[ref.i] || ref.fallback || '';
   };
