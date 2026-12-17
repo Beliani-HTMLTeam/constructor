@@ -223,9 +223,9 @@ export const TimerHandler = async ({
 	let freeText = getPhrase('Free')
 	const freebiesTitle = getPhrase('Your free gifts');
 
-	// new layout = freebies given as products (array); old one = single image
 	const hasProductList = Array.isArray(freebies) && freebies.length > 0;
-	const ctaText = hasProductList ? getPhrase(timer?.cta?.phrase ?? 'See more') : shopNow;
+	const ctaPhrase = timer?.cta?.phrase ?? (hasProductList ? 'See more' : null);
+	const ctaText = ctaPhrase ? getPhrase(ctaPhrase) : shopNow;
 	const colors = {
 		background: theme?.freebiesBackground,
 		title: theme?.freebiesTextColor,
