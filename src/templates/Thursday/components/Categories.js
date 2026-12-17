@@ -6,8 +6,7 @@ import { toast } from 'sonner';
 import { CTA } from './CTA.js';
 import { Line } from './Line.js';
 
-// category types that render on their own, without products/tiles/freebies
-const STANDALONE_CATEGORY_TYPES = ['deal_new', 'rowswith3categories'];
+const STANDALONE_CATEGORY_TYPES = ['deal_new', 'rowswith3categories', 'bg-banner'];
 
 const resolveSpaceClass = (value, fallback) => {
   const raw = value ?? fallback;
