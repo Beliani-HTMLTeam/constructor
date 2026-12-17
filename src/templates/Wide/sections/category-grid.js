@@ -1,4 +1,4 @@
-import { image } from '../helpers.js';
+import { image, styleVars } from '../helpers.js';
 
 const ARROW_ICON =
   '<svg class="wideCtaIcon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">' +
@@ -19,8 +19,10 @@ const renderTile = (tile, className, order) => `
       <span class="wideTileName">${tile.name}</span>
     </a>`;
 
+const longestWordLength = (text) => Math.max(...text.split(/\s+/).map((word) => word.length));
+
 const renderCta = (text, href, order) => `
-    <a class="wideCta" data-reveal ${revealOrder(order)} href="${href}">
+    <a class="wideCta" data-reveal${styleVars({ '--reveal-order': order, '--wide-cta-word': longestWordLength(text) })} href="${href}">
       <span class="wideCtaText">${text}</span>
       <span class="wideCtaArrow">${ARROW_ICON}</span>
     </a>`;
