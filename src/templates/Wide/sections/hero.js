@@ -1,7 +1,7 @@
 import { image, styleVars } from '../helpers.js';
 
 export const render = ({ section, h }) => {
-  const { background, accent, badgeText, badges = [], title, imageSide = 'right' } = section;
+  const { background, accent, badgeText, badges = [], title, titleFirst = false, imageSide = 'right' } = section;
 
   const vars = styleVars({
     '--wide-hero-bg': background,
@@ -10,6 +10,7 @@ export const render = ({ section, h }) => {
   });
 
   const badgesHtml = badges.map((badge) => `<div class="wideHeroBadge">${h.text(badge)}</div>`).join('');
+  const titleHtml = `<div class="wideHeroTitle">${h.text(title)}</div>`;
 
   const heroImage = image({
     src: section.image.src,
@@ -25,8 +26,7 @@ export const render = ({ section, h }) => {
   return `
 <div class="${imageSide === 'left' ? 'wideHeroReverse' : 'wideHero'}"${vars}>
   <div class="wideHeroText">
-    ${badgesHtml}
-    <div class="wideHeroTitle">${h.text(title)}</div>
+    ${titleFirst ? titleHtml + badgesHtml : badgesHtml + titleHtml}
   </div>
   <div class="wideHeroMedia">${media}</div>
 </div>`;

@@ -11,6 +11,8 @@ const sectionRenderers = Object.fromEntries(
 const missingSection = (type) =>
   `<div class="wideMissing">Section "${type}" not found in src/templates/Wide/sections/</div>`;
 
+const resolveCountry = (section, country) => ({ ...section, ...section.byCountry?.[country] });
+
 const renderSection = (section, h) => {
   const render = section.render ?? sectionRenderers[section.type];
 
@@ -22,6 +24,7 @@ export const Wide = ({
   maxWidth = 1280,
   background,
   color,
+  country,
   queries,
   getPhrase,
   getFooter,
@@ -30,7 +33,7 @@ export const Wide = ({
 }) => {
   const h = createHelpers({ queries, getPhrase, getFooter, getProductById, getCategoryLink });
   const body = computeValue(sections)
-    .map((section) => renderSection(section, h))
+    .map((section) => renderSection(resolveCountry(section, country), h))
     .join('');
 
   const style = styleVars({ 'max-width': `${maxWidth}px`, 'background-color': background, color });
