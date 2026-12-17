@@ -166,6 +166,14 @@ const sectionsLp = [
 			{ q: 'topTitles', i: 2 },
 		],
 		title: { q: 'topTitles', i: 0 },
+		byCountry: {
+			CZ: { titleFirst: true },
+			SK: { titleFirst: true },
+			DE: { titleFirst: true },
+			AT: { titleFirst: true },
+			CHDE: { titleFirst: true },
+			FI: { title: 'vuoden suosikeista' },
+		},
 		image: { src: getImageUrl('20261217_GifLP.gif', true) },
 	},
 	{
