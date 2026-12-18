@@ -49,8 +49,11 @@ const additionalCss = `
 }
 
 @media screen and (max-width: 768px) {
+.introParagraph {
+  font-size: 16px !important;
+}
   .newsletterParagraph {
-  font-size: 16px;
+  font-size: 16px !important;
   }
   .newsletterCta {
     font-size: 16px !important;
@@ -72,8 +75,11 @@ const additionalCssLp = `
 }
 
 @media screen and (max-width: 768px) {
+  #newsletter .introParagraph {
+    font-size: 16px !important;
+  }
   #newsletter .newsletterParagraph {
-  font-size: 16px;
+  font-size: 16px !important;
   }
 
   #newsletter .newsletterCta {
@@ -444,6 +450,7 @@ export default new entities.Campaign({
         paragraphSpace: false,
         position: 'beforeFreebies',
         headerQuery: 'intro_header',
+        headerCase: 'sentence',
         titleQuery: 'TopImageTitle',
         linkKeys: { title: 'TopImageTitle_href' },
         secondaryLink: false,
@@ -502,6 +509,7 @@ export default new entities.Campaign({
         paragraphSpace: false,
         position: 'beforeCategories',
         headerQuery: 'intro_header',
+        headerCase: 'sentence',
         titleQuery: 'TopImageTitle',
         linkKeys: { title: 'TopImageTitle_href' },
         secondaryLink: false,

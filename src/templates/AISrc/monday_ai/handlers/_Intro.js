@@ -14,7 +14,29 @@ export const IntroHandler = ({ intro, queries, introCta_href, shopNow, countrySl
     if (Array.isArray(value)) return value.filter(Boolean).join('<br />');
     return value ?? '';
   };
-  const introHeaderText = intro?.headerQuery ? queryText(intro.headerQuery) || 'TRANSLATION NOT FOUND' : '';
+  // intro.headerCase: 'sentence' turns an all-caps sheet text into "First letter capital, rest lower case"
+  // (tags like <br /> are left untouched).
+  const toSentenceCase = (text) => {
+    let first = true;
+    return String(text)
+      .split(/(<[^>]*>)/)
+      .map((part) => {
+        if (part.startsWith('<')) return part;
+        let lower = part.toLocaleLowerCase();
+        if (first) {
+          const idx = lower.search(/\p{L}/u);
+          if (idx >= 0) {
+            lower = lower.slice(0, idx) + lower.charAt(idx).toLocaleUpperCase() + lower.slice(idx + 1);
+            first = false;
+          }
+        }
+        return lower;
+      })
+      .join('');
+  };
+  const rawHeaderText = intro?.headerQuery ? queryText(intro.headerQuery) || 'TRANSLATION NOT FOUND' : '';
+  const introHeaderText =
+    intro?.headerCase === 'sentence' && rawHeaderText !== 'TRANSLATION NOT FOUND' ? toSentenceCase(rawHeaderText) : rawHeaderText;
   const introTitleText = intro?.titleQuery ? queryText(intro.titleQuery) || 'TRANSLATION NOT FOUND' : '';
   const introParagraphText = Array.isArray(baseText) ? baseText.join(' ') : baseText;
   const rawText = intro?.headerQuery || intro?.titleQuery
