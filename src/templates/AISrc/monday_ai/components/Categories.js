@@ -35,6 +35,53 @@ const Categories = async ({ getPhrase, getCategoryLink, getCategoryTitle, catego
   return html;
 };
 
+const PLAIN_COLOR = /^(#[0-9a-f]{3,8}|[a-z]+)$/i;
+
+// Classic Outlook draws a white hairline under a top-level #newsletter cell whose content ends with a table:
+// Word adds an empty paragraph there and leaves it unpainted. Each category used to be one nested table, so
+// every category got that line. For newsletters the category rows go straight into #newsletter (each painted
+// with the category background), and any cell that still ends with a table gets an Outlook-only painted block
+// after it. Returns null (keep the nested table) when the rows can't be moved safely.
+// Same fix as the Friday template (commit 3cc5185 on dev).
+const flattenCategoryRows = (rows, background, color) => {
+  if (typeof DOMParser === 'undefined' || !PLAIN_COLOR.test(String(background).trim())) return null;
+
+  const doc = new DOMParser().parseFromString(`<table><tbody>${rows}</tbody></table>`, 'text/html');
+  const table = doc.body.firstElementChild;
+  // anything that isn't a row got moved out of the table by the parser
+  if (doc.body.children.length !== 1 || table?.localName !== 'table' || table.tBodies.length !== 1) return null;
+
+  const trs = Array.from(table.tBodies[0].children);
+  // #newsletter has one column, so every row must be a single cell
+  if (trs.some((tr) => tr.localName !== 'tr' || tr.cells.length !== 1 || tr.cells[0].colSpan > 1)) return null;
+
+  const paint = (el) => {
+    if (!el.hasAttribute('bgcolor')) el.setAttribute('bgcolor', background);
+    if (!el.style.backgroundColor) el.style.backgroundColor = background;
+  };
+
+  const seamFix = `<!--[if mso]><div style="background-color: ${background}; font-size: 1px; line-height: 1px; mso-line-height-rule: exactly;">&nbsp;</div><![endif]-->`;
+  const endsWithTable = (td) => {
+    const last = td.lastElementChild;
+    if (last?.localName !== 'table') return false;
+    for (let node = last.nextSibling; node; node = node.nextSibling) {
+      if (node.nodeType === Node.TEXT_NODE && node.textContent.trim()) return false;
+    }
+    return true;
+  };
+
+  return trs
+    .map((tr) => {
+      paint(tr);
+      const td = tr.cells[0];
+      paint(td);
+      if (!/^#0{3}(0{3})?$/i.test(color) && !td.style.color) td.style.color = color;
+      if (endsWithTable(td)) td.insertAdjacentHTML('beforeend', seamFix);
+      return tr.outerHTML;
+    })
+    .join('\n');
+};
+
 const renderCategory = async (category, id, queries, getPhrase, getCategoryLink, getCategoryTitle, add_utm, links, type, country, categoryImageTdClass, theme, disableHighPrice = false) => {
   const isDeal = category.type === 'deal';
   const background = isDeal ? theme?.dealBg ?? 'transparent' : (category.background ?? theme.white ?? 'white');
@@ -206,6 +253,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
         borderColor: category?.cta?.borderColor ?? '',
         borderWidth: category?.cta?.borderWidth ?? '',
         transform: category?.cta?.transform ?? '',
+        friday: category?.cta?.friday ?? null,
       })}
       ${category?.cta?.spaceBefore ? Space({ insideTr: true, className: category.cta.spaceBefore }) : ''}
     `
@@ -228,10 +276,7 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
     `
     : '';
 
-  return `
-  <tr>
-    <td>
-      <table style="${styles}" cellspacing="0" cellpadding="0" border="0" width="100%">
+  const rows = `
         ${
           !isDeal && (!category.paddingTop || category.paddingTop > 0)
             ? Space({
@@ -278,6 +323,18 @@ const renderCategory = async (category, id, queries, getPhrase, getCategoryLink,
               })
             : ''
         }
+  `;
+
+  if (type === 'newsletter' && !isDeal && !category.styles) {
+    const flatRows = flattenCategoryRows(rows, background, color);
+    if (flatRows !== null) return flatRows;
+  }
+
+  return `
+  <tr>
+    <td>
+      <table style="${styles}" cellspacing="0" cellpadding="0" border="0" width="100%">
+        ${rows}
       </table>
     </td>
   </tr>

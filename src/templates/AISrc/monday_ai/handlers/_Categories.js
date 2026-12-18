@@ -53,8 +53,13 @@ const enrichCategoryProducts = async ({ category, getProductById, getCategoryLin
 
 const normalizeCategoryForRender = ({ category, index, queries, getCategoryTitle, getCategoryLink, add_utm, country, type }) => {
   const countrySlug = String(country ?? '').toLowerCase();
+  // category.nameQuery: name of a tableQuery holding this category's title (e.g. 'category_title_4')
+  const nameQueryRaw = category?.nameQuery ? queries?.[category.nameQuery] : null;
+  const nameQueryValue = Array.isArray(nameQueryRaw) ? nameQueryRaw.filter(Boolean).join(' ') : nameQueryRaw;
   const name = queries?.categories?.[index]
     ? queries.categories[index]
+    : nameQueryValue
+      ? nameQueryValue
     : category?.nameOverride
       ? category.nameOverride
       : category?.nameOverrides?.[countrySlug]

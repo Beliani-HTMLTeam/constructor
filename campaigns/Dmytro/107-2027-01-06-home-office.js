@@ -36,18 +36,49 @@ const theme = {
 };
 
 const additionalCss = `
+.newsletterParagraph {
+  font-size: 18px;
+}
 .newsletterCta {
-font-size: 20px;
-font-weight: 700 !important;
+  font-size: 20px;
+  font-weight: 700 !important;
 }
 
 .newsletterAditionalTitle {
-font-weight: 600;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  .newsletterParagraph {
+  font-size: 16px;
+  }
+  .newsletterCta {
+    font-size: 16px !important;
+  }
 }
 `;
 
 const additionalCssLp = `
+#newsletter .newsletterParagraph {
+  font-size: 18px;
+}
+#newsletter .newsletterCta {
+  font-size: 20px;
+  font-weight: 700 !important;
+}
 
+#newsletter .newsletterAditionalTitle {
+  font-weight: 600;
+}
+
+@media screen and (max-width: 768px) {
+  #newsletter .newsletterParagraph {
+  font-size: 16px;
+  }
+
+  #newsletter .newsletterCta {
+    font-size: 16px !important;
+  }
 }
 `;
 
@@ -88,7 +119,7 @@ const catData = [
     },
     paragraph: {
       position: 'beforeImg',
-      spaceAfter: 'newsletterBottom20px',
+      spaceAfter: 'newsletterBottom35px',
     },
   },
   {
@@ -106,11 +137,12 @@ const catData = [
     },
     paragraph: {
       position: 'beforeImg',
-      spaceAfter: 'newsletterBottom20px',
+      spaceAfter: 'newsletterBottom35px',
     },
   },
   {
     name: 'Desk lamps',
+    nameQuery: 'category_title_4',
     href: 'https://www.beliani.ch/office-furniture/office-lamps/',
     src: getImageUrl('20270106_Cat04.jpg', true),
     ctaPosition: 'afterProducts',
@@ -124,7 +156,7 @@ const catData = [
     },
     paragraph: {
       position: 'beforeImg',
-      spaceAfter: 'newsletterBottom20px',
+      spaceAfter: 'newsletterBottom35px',
     },
   },
 ];
@@ -215,6 +247,24 @@ const links = {
   // TopImage_href: translateLink({ value: catData[0].href }),
 };
 
+// Friday template button (see src/templates/Friday/components/CTA.js)
+const fridayCta = {
+  paddingX: 45,
+  paddingY: 14,
+  mobilePaddingX: 30,
+  mobilePaddingY: 12,
+  fontSize: '20px',
+  lineHeight: '20px',
+  fontWeight: '700',
+  textTransform: 'none',
+  borderRadius: '4px',
+};
+
+const fridayCtaLp = {
+  ...fridayCta,
+  fontFamily: "'Poppins', sans-serif",
+};
+
 const TopImageTitle_data = {
   color: theme.black,
   backgroundColor: theme.secondary,
@@ -240,6 +290,7 @@ const catObj = {
     tdClass: 'newsletterContainer',
     borderColor: theme.ctaSecondary,
     borderWidth: '15px 45px',
+    friday: fridayCta,
   },
   paddingTop: false,
   title: {
@@ -248,7 +299,7 @@ const catObj = {
     align: 'left',
     color: theme.titleText,
     spaceBefore: 'newsletterBottom40px',
-    spaceAfter: 'newsletterBottom15px',
+    spaceAfter: 'newsletterBottom10px',
     tdClass: 'newsletterContainer',
   },
   paragraph: {
@@ -338,12 +389,9 @@ const categories = [
         href: 'https://www.beliani.ch/office-furniture/accessories-decor/office-accessories/',
       },
       {
-        name: 'Bookcases & Shelving Units',
+        name: 'Artificial Plants and Flowers',
         src: getImageUrl('20270106_Add04.png', true),
-        href: 'https://www.beliani.ch/office-furniture/storage/bookcases-and-shelves/',
-        nameOverrides: {
-          fi: 'Kirjahyllyt ja hyllyköt',
-        },
+        href: 'https://www.beliani.ch/office-furniture/accessories-decor/artificial-plants-and-flowers/',
       },
       
     ],
@@ -379,6 +427,7 @@ export default new entities.Campaign({
       translationsSpreadsheet: campaignTranslationsSheet,
       wrapper: types.WRAPPER,
       TopImageTitle_data: TopImageTitle_data,
+      disableTopImageTitle: true,
       categories: categories,
       categoryImageTdClass: false,
       links: links,
@@ -394,6 +443,9 @@ export default new entities.Campaign({
         spaceBottom: 'newsletterBottom35px',
         paragraphSpace: false,
         position: 'beforeFreebies',
+        headerQuery: 'intro_header',
+        titleQuery: 'TopImageTitle',
+        linkKeys: { title: 'TopImageTitle_href' },
         secondaryLink: false,
         cta: {
           variant: 'button',
@@ -401,6 +453,7 @@ export default new entities.Campaign({
           bg: theme.ctaSecondary,
           borderColor: theme.ctaSecondary,
           borderWidth: '15px 45px',
+          friday: fridayCta,
           textOverrides: {
             fi: 'Tutustu valikoimaan',
           },
@@ -432,6 +485,7 @@ export default new entities.Campaign({
       type: types.LANDINGPAGE,
       translationsSpreadsheet: campaignTranslationsSheet,
       TopImageTitle_data: TopImageTitle_data,
+      disableTopImageTitle: true,
       categories: categories,
       categoryImageTdClass: false,
       links: links,
@@ -447,6 +501,9 @@ export default new entities.Campaign({
         spaceBottom: 'newsletterBottom35px',
         paragraphSpace: false,
         position: 'beforeCategories',
+        headerQuery: 'intro_header',
+        titleQuery: 'TopImageTitle',
+        linkKeys: { title: 'TopImageTitle_href' },
         secondaryLink: false,
         cta: {
           variant: 'button',
@@ -454,6 +511,7 @@ export default new entities.Campaign({
           bg: theme.ctaSecondary,
           borderColor: theme.ctaSecondary,
           borderWidth: '6px 20px',
+          friday: fridayCtaLp,
           textOverrides: {
             fi: 'Tutustu valikoimaan',
           },

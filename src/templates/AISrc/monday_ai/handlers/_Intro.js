@@ -5,7 +5,21 @@ export const IntroHandler = ({ intro, queries, introCta_href, shopNow, countrySl
 
   const introColor = intro?.color ?? theme?.primaryText ?? '#ffffff';
   // empty array is truthy so || alone won't trigger the fallback
-  const rawText = queries.intro?.length ? queries.intro : 'TRANSLATION NOT FOUND';
+  const baseText = queries.intro?.length ? queries.intro : 'TRANSLATION NOT FOUND';
+
+  // Optional header + title above the intro paragraph, read from other queries:
+  // intro.headerQuery ('intro_header') and intro.titleQuery ('TopImageTitle', rows joined with <br />).
+  const queryText = (name) => {
+    const value = name ? queries?.[name] : null;
+    if (Array.isArray(value)) return value.filter(Boolean).join('<br />');
+    return value ?? '';
+  };
+  const introHeaderText = intro?.headerQuery ? queryText(intro.headerQuery) || 'TRANSLATION NOT FOUND' : '';
+  const introTitleText = intro?.titleQuery ? queryText(intro.titleQuery) || 'TRANSLATION NOT FOUND' : '';
+  const introParagraphText = Array.isArray(baseText) ? baseText.join(' ') : baseText;
+  const rawText = intro?.headerQuery || intro?.titleQuery
+    ? [introHeaderText, introTitleText, introParagraphText]
+    : baseText;
   const titleOverride = intro?.titleOverrides?.[countrySlug] ?? intro?.titleOverride;
   const introText =
     titleOverride && Array.isArray(rawText)
@@ -41,6 +55,12 @@ export const IntroHandler = ({ intro, queries, introCta_href, shopNow, countrySl
     disableLine: intro?.disableLine ?? false,
     ctaSettings: intro?.cta,
     containerClass: intro?.containerClass,
-    options: intro?.options
+    options: intro?.options,
+    // intro.linkKeys: per-element link from the template's links, e.g. { title: 'TopImageTitle_href' }
+    linkHrefs: Object.fromEntries(
+      Object.entries(intro?.linkKeys ?? {})
+        .map(([elem, key]) => [elem, links?.[key]])
+        .filter(([, href]) => href)
+    ),
   });
 };

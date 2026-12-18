@@ -111,6 +111,50 @@ export const render = ({
 
         productsInnerHtml += '</tr>';
       }
+    } else if (tiles) {
+      // 2-col tiles: image, title and CTA each get their own table row shared by both columns,
+      // so the CTAs of a pair stay on one line when one title wraps to 2-3 lines (mobile).
+      const cols = 2;
+      const colClass = (c) => ((c + 1) % 2 !== 0 ? 'class="newsletterRight10px"' : 'class="newsletterLeft10px"');
+      const gapRow = (className) =>
+        `<tr><td colspan="${cols}" class="${className}" style="border:0;mso-border-alt:none;font-size:0;line-height:0;mso-line-height-rule:exactly;"></td></tr>`;
+
+      for (let i = 0; i < items.length; i += cols) {
+        const rowItems = Array.from({ length: cols }, (_, c) => items[i + c]).map((item) => {
+          if (!item) return null;
+          const href = item.resolvedHref ?? (getCategoryLink ? getCategoryLink(item.href) : item.href);
+          const name = getCategoryTitle ? getCategoryTitle(item.name) : item.name;
+          const nameOverride = item?.nameOverrides?.[country.toLowerCase()] !== undefined ? item.nameOverrides[country.toLowerCase()] : name;
+          return { item, href, nameOverride };
+        });
+
+        const cells = (renderCell, valign = 'top') =>
+          '<tr>' +
+          rowItems
+            .map((entry, c) => `<td style="color: ${color}; width:50%;vertical-align:${valign};" width="50%" valign="${valign}" ${colClass(c)}>${entry ? renderCell(entry) : ''}</td>`)
+            .join('') +
+          '</tr>';
+
+        // images
+        productsInnerHtml += cells(({ item, href }) =>
+          `<table width="100%" border="0" cellpadding="0" cellspacing="0">${ImageWithLink({ src: item.src, href, insideTr: true, align: 'center' })}</table>`
+        );
+        productsInnerHtml += gapRow('newsletterBottom10px');
+
+        // titles (may wrap to several lines)
+        productsInnerHtml += cells(({ href, nameOverride }) => `
+          <a class="newsletterAdditionalCategoryTitle" href="${href}" style="color: ${tileTextColor ?? color}; font-weight: 700;">
+            ${nameOverride}
+          </a>`);
+        productsInnerHtml += gapRow('newsletterBottom5px');
+
+        // CTAs, on one line for the whole row
+        productsInnerHtml += cells(({ href }) => `
+          <a class="newsletterAdditionalCategoryCta" href="${href}" style="color: ${tileTextColor ?? color}; font-weight: 700;">
+            ${getPhrase('Shop now')}
+          </a>`);
+        productsInnerHtml += gapRow('newsletterBottom20px');
+      }
     } else {
       const cols = 2;
 

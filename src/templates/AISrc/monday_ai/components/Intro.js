@@ -23,6 +23,7 @@ const Intro = ({
   disableLine = false,
   ctaSettings = {},
   options = {},
+  linkHrefs = {},
 }) => {
   const resolvedBg = backgroundColor ?? theme.introBg ?? '#750000';
   const resolvedColor = color ?? theme.introText ?? '#ffffff';
@@ -35,7 +36,7 @@ const Intro = ({
     return String(value).trim();
   };
 
-  const getAnchorUse = (elem, content, { href = ctaHref, style = ''} = {}) => {
+  const getAnchorUse = (elem, content, { href = linkHrefs?.[elem] ?? ctaHref, style = ''} = {}) => {
     if (!options?.useLinks?.includes(elem) || !href)
       return content;
 
@@ -152,6 +153,7 @@ const Intro = ({
         theme,
         borderColor: ctaSettings?.borderColor ?? '',
         borderWidth: ctaSettings?.borderWidth ?? '',
+        friday: ctaSettings?.friday ?? null,
       })
       : '';
 

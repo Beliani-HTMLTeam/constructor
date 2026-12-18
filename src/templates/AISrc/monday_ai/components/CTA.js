@@ -1,5 +1,6 @@
 import { toast } from 'sonner';
 import { buildCopyIcon } from './CopyCodeCTA.js';
+import { CTA as FridayCTA } from '../../../Friday/components/CTA.js';
 
 const CTA = ({
   disableLink = false,
@@ -22,7 +23,30 @@ const CTA = ({
   borderWidth = '',
   borderColor = '',
   transform = '',
+  friday = null,
 }) => {
+  // Opt-in: render the Friday template's button (Outlook-safe padding, generated CTA classes).
+  // `friday` is an object of extra Friday CTA props (paddingX, paddingY, fontSize, textTransform, ...).
+  if (friday && !src && !alwaysRenderAsImage) {
+    return FridayCTA({
+      href: disableLink ? '#' : href,
+      text,
+      color,
+      textColor: color,
+      bg: bg || undefined,
+      align,
+      insideTr,
+      tdClass,
+      insideTable,
+      tableContainer,
+      variant: 'button',
+      type,
+      codeValue,
+      getPhrase,
+      ...(typeof friday === 'object' ? friday : {}),
+    });
+  }
+
   const tableAttributes = `cellspacing="0" cellpadding="0" border="0" width="100%"`;
 
   const ctaMaroonBg = theme?.primary ?? '#750000';
