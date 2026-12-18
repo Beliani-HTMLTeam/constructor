@@ -2,10 +2,12 @@ export const renderContent = ({
   topImage,
   intro,
   timer,
+  promotion = '',
   categoriesBeforeIntro,
   categoriesAfterIntro,
   introPosition,
   timerPosition,
+  promotionPosition = 'afterTopImage',
 }) => {
   const positions = {
     beforeTopImage: {
@@ -22,14 +24,23 @@ export const renderContent = ({
     },
   };
 
+  const promotionAt = (position) => (promotionPosition === position ? promotion : '');
+  const introWithPromotion = (position) =>
+    introPosition === position
+      ? `${positions[position].intro}${promotionPosition === 'afterIntro' ? promotion : ''}`
+      : '';
+
   return [
-    positions.beforeTopImage.intro,
+    promotionAt('beforeTopImage'),
+    introWithPromotion('beforeTopImage'),
     positions.beforeTopImage.timer,
     topImage,
-    positions.afterTopImage.intro,
+    promotionAt('afterTopImage'),
+    introWithPromotion('afterTopImage'),
     positions.afterTopImage.timer,
     categoriesBeforeIntro,
-    positions.afterFreebies.intro,
+    promotionAt('afterFreebies'),
+    introWithPromotion('afterFreebies'),
     positions.afterFreebies.timer,
     categoriesAfterIntro,
   ].join('');

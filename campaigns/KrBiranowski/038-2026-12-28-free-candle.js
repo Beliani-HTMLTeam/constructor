@@ -3,7 +3,7 @@ import { generateLinks } from './shared/generateLinks.js';
 import { createImages } from './shared/createImages.js';
 import { getCampaignInfo } from './shared/getCampaignInfo.js';
 import { mapProducts } from './shared/mapProducts.js';
-import { filledCta, underlineCta } from './shared/cta.js';
+import { filledCta } from './shared/cta.js';
 import { createTableQueries } from './shared/createTableQueries.js';
 import { theme } from './shared/theme.js';
 
@@ -128,19 +128,21 @@ categories = [
       headlineColor: theme.black,
       textColor: theme.black,
       dateColor: theme.black,
+      dateCase: 'normal',
       spaceBefore: 'newsletterBottom35px',
       labelSpaceAfter: 'newsletterBottom10px',
       headlineSpaceAfter: 'newsletterBottom15px',
       textSpaceAfter: 'newsletterBottom20px',
       ctaSpaceAfter: 'newsletterBottom15px',
       spaceAfter: 'newsletterBottom35px',
-      cta: filledCta({ borderWidth: '12px 30px' }),
+      cta: filledCta({ borderWidth: '12px 30px', fontWeight: 'regular' }), // 'regular' | 'semibold' | 'bold'
     },
     freebie: {
       subtype: 'grid',
       joinNameTeaser: true,
       background: theme.softPeach[100],
       lineColor: '#E3CCCC',
+      titleCase: 'normal',
       lowPriceColor: theme.cozyBrown[100],
       highPriceColor: theme.cozyBrown[100],
       spaceBefore: 'newsletterBottom40px',

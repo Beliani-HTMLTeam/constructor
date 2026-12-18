@@ -6,11 +6,13 @@ import { TopImageHandler } from './handlers/_TopImage.js';
 import { IntroHandler } from './handlers/_Intro.js';
 import { CategoriesHandler } from './handlers/_Categories.js';
 import { SoonEndingBannersHandler } from './handlers/_SoonEndingBanners.js';
+import { PromotionBannerHandler } from './handlers/_PromotionBanner.js';
 import { getIntroCtaHref } from './helpers/getIntroCtaHref.js';
 import { TimerHandler } from './handlers/_Timer.js';
 import { getTimerLinks } from '@/templates/Friday/helpers/getTimerLinks.js';
 import { renderContent } from './helpers/renderContent.js';
 import { computeValue } from '@/helpers/computeValue.js';
+import { addOutlookSeamFix } from './helpers/outlookSeamFix.js';
 
 const MondayNew = async ({
   links,
@@ -26,6 +28,7 @@ const MondayNew = async ({
   date,
 
   intro,
+  promotion,
   TopImageTitle_data,
   topImage_data,
   topImageTdClass,
@@ -121,15 +124,18 @@ const MondayNew = async ({
     theme: themeData,
   });
 
+  const PromotionElement = PromotionBannerHandler({ promotion, queries, countrySlug, theme: themeData });
+
   const introPosition = intro?.position ?? 'afterTopImage';
   const safeCategories = Array.isArray(categories) ? categories : [];
   const dealIndex = safeCategories.findIndex((c) => String(c?.type).toLowerCase() === 'deal');
 
-  const categoriesBeforeIntro =
-    introPosition === 'afterFreebies' && dealIndex >= 0 ? safeCategories.slice(0, dealIndex + 1) : safeCategories;
+  const splitAfterFreebies =
+    (introPosition === 'afterFreebies' || promotion?.position === 'afterFreebies') && dealIndex >= 0;
 
-  const categoriesAfterIntro =
-    introPosition === 'afterFreebies' && dealIndex >= 0 ? safeCategories.slice(dealIndex + 1) : [];
+  const categoriesBeforeIntro = splitAfterFreebies ? safeCategories.slice(0, dealIndex + 1) : safeCategories;
+
+  const categoriesAfterIntro = splitAfterFreebies ? safeCategories.slice(dealIndex + 1) : [];
 
   const categoriesSharedProps = {
     getProductById,
@@ -162,10 +168,12 @@ const MondayNew = async ({
     topImage: TopImageElement,
     intro: IntroElement,
     timer: TimerElement,
+    promotion: PromotionElement,
     categoriesBeforeIntro: CategoriesBeforeIntroElement,
     categoriesAfterIntro: CategoriesAfterIntroElement,
     introPosition,
     timerPosition: Inside?.position,
+    promotionPosition: promotion?.position,
   });
 
   const hideSoonEnding =
@@ -173,11 +181,7 @@ const MondayNew = async ({
     (Array.isArray(disableSoonEnding) && disableSoonEnding.includes(country)) ||
     shouldUseNewFooter(date || selectedCampaign?.date);
 
-  return `
-    ${HeaderElement}
-
-    <table cellspacing="0" cellpadding="0" border="0" align="center" width="100%" style="max-width: 650px; background-color: ${background}; color: ${color};" id="newsletter">
-
+  const BodyRows = `
       ${TopImageTitleElement}
 
       ${ContentElement}
@@ -196,6 +200,14 @@ const MondayNew = async ({
           ${FooterElement}
         </td>
       </tr>
+  `;
+
+  return `
+    ${HeaderElement}
+
+    <table cellspacing="0" cellpadding="0" border="0" align="center" width="100%" style="max-width: 650px; background-color: ${background}; color: ${color};" id="newsletter">
+
+      ${type === 'newsletter' ? addOutlookSeamFix(BodyRows) : BodyRows}
     </table>
   `;
 };

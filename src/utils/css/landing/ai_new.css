@@ -261,7 +261,7 @@ table {
 }
 
 #newsletter .newsletterParagraph {
-  font-size: 16px;
+  font-size: 18px;
   line-height: 1.2;
 }
 .newsletterMarkTitle {
@@ -556,9 +556,6 @@ table {
     vertical-align: middle !important;
   }
 
-  #newsletter .introRedTitle {
-    font-size: 30px !important;
-  }
 
   #newsletter .newsletterFooterCategoryRIGHTBottom {
     padding-left: 5px !important;
@@ -664,7 +661,22 @@ table {
   }
 
   #newsletter .introTitleNormal {
-    font-size: 24px !important;
+    font-size: 25px !important;
+  }
+
+  #newsletter .introParagraphNormal {
+    font-size: 16px !important;
+  }
+
+  #newsletter .promotionText {
+    font-size: 30px !important;
+    line-height: 38px !important;
+  }
+
+  #newsletter .promotionPercent {
+    font-size: 48px !important;
+    line-height: 52px !important;
+    vertical-align: -6px !important;
   }
 
   #newsletter .newsletterTitleOfferPart {
@@ -781,7 +793,7 @@ table {
   }
 
   #newsletter .newsletterParagraph {
-    font-size: 15px !important;
+    font-size: 16px !important;
   }
 
 	#newsletter .newsletterRight5px {
@@ -898,6 +910,10 @@ table {
     font-size: 19px !important;
   }
 
+  #newsletter .categoryTitleLarge {
+    font-size: 30px !important;
+  }
+
   .newsletter3ProdsLeft10px {
     padding: 0 5px 0 0 !important;
   }
@@ -908,6 +924,18 @@ table {
   
   .newsletter3ProdsRight10px {
     padding: 0 0 0 5px !important;
+  }
+
+  #newsletter .newsletter3ProdsLeft20px {
+    padding: 0 7px 0 0 !important;
+  }
+
+  #newsletter .newsletter3ProdsCenter20px {
+    padding: 0 3px !important;
+  }
+
+  #newsletter .newsletter3ProdsRight20px {
+    padding: 0 0 0 7px !important;
   }
 }
 
@@ -972,10 +1000,19 @@ table {
   padding: 0 0 0 10px;
 }
 
+#newsletter .newsletter3ProdsLeft20px {
+  padding: 0 13px 0 0;
+}
+
+#newsletter .newsletter3ProdsCenter20px {
+  padding: 0 7px;
+}
+
+#newsletter .newsletter3ProdsRight20px {
+  padding: 0 0 0 13px;
+}
+
 @media screen and (max-width: 768px) {
-  .introRedParagraph {
-    font-size: 15px !important;
-  }
 
   .newsletter3ProductsLeft {
     padding-left: 10px !important;
@@ -1037,11 +1074,6 @@ table {
   text-align: center;
 }
 
-.introRedTitle {
-  font-size: 32px;
-  line-height: 1.2;
-  color: #ffffff;
-}
 
 .introTitle {
   font-size: 35px;
@@ -1050,23 +1082,27 @@ table {
   letter-spacing: 0.5px;
 }
 
-.introTitleNormal {
-  font-size: 28px;
+#newsletter .introTitleNormal {
+  font-size: 30px;
   line-height: 1.2;
-  margin-bottom: 12px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.3px;
 }
 
-.introRedParagraph {
+
+#newsletter .introParagraphNormal {
   font-size: 18px;
   line-height: 1.2;
-  color: #ffffff;
 }
 
-.introParagraphNormal {
-  font-size: 16px;
-  line-height: 1.2;
-  color: #ffffff;
+#newsletter .promotionText {
+  font-size: 45px;
+  line-height: 54px;
+}
+
+#newsletter .promotionPercent {
+  font-size: 72px;
+  line-height: 78px;
+  vertical-align: -10px;
 }
 
 .introParagraph {
@@ -1138,6 +1174,14 @@ table {
   font-weight: 600;
 }
 
+#newsletter .categoryTitleLarge {
+  font-size: 40px;
+  color: #000000;
+  letter-spacing: 0.3px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
 .conditionText {
   font-size: 11px;
   line-height: 1.4;
@@ -1154,6 +1198,28 @@ table {
 
 @media screen and (max-width: 768px) {
   #newsletter .dealOfferLabel {
+    font-size: 16px !important;
+  }
+}
+
+#newsletter .dealChooseFrom {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+#newsletter .dealOfferDate {
+  font-family: "Poppins", sans-serif;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+@media screen and (max-width: 768px) {
+  #newsletter .dealChooseFrom {
+    font-size: 16px !important;
+  }
+
+  #newsletter .dealOfferDate {
     font-size: 16px !important;
   }
 }

@@ -7,6 +7,17 @@ const DEFAULT_COLORS = {
   toastBg: '#ffe0d4',
 };
 
+const FONT_WEIGHTS = {
+  regular: 400,
+  semibold: 600,
+  bold: 700,
+};
+
+const resolveFontWeight = (value) => {
+  if (value == null || value === '') return '';
+  return FONT_WEIGHTS[String(value).toLowerCase()] ?? value;
+};
+
 const pick = (...values) => values.find((value) => String(value ?? '').trim() !== '');
 
 const toSpacing = (value) => {
@@ -14,7 +25,7 @@ const toSpacing = (value) => {
   return /^-?\d*\.?\d+$/.test(spacing) ? `${spacing}px` : spacing;
 };
 
-const renderNewsletterButton = ({ href, text, align, bgColor, textColor, borderColor, borderWidth, letterSpacing, transform }) => {
+const renderNewsletterButton = ({ href, text, align, bgColor, textColor, borderColor, borderWidth, letterSpacing, transform, fontWeight }) => {
   if (!borderColor || !borderWidth) toast.error(`CTA ${text} needs borderWidth and borderColor attributes.`);
 
   const paddingProbe = document.createElement('span');
@@ -41,7 +52,7 @@ const renderNewsletterButton = ({ href, text, align, bgColor, textColor, borderC
         <table role="presentation" class="newsletterCtaTable" cellspacing="0" cellpadding="0" border="0" align="${align}" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;">
           <tr>
             <td align="${align}" style="font-size:${fontSize}px;line-height:24px;mso-line-height-rule:at-least;">
-              <a href="${href}" target="_blank" class="newsletterCtaBtn" style="display:inline-block;box-sizing:border-box;max-width:100%;background-color:${bgColor};color:${textColor} !important;font-size:${fontSize}px;line-height:24px;mso-line-height-rule:at-least;text-align:center;text-decoration:none !important;text-underline-color:${bgColor};padding:${paddingTop}px ${paddingRight}px ${paddingBottom}px ${paddingLeft}px;mso-padding-alt:0;border:0 !important;border-radius:4px;letter-spacing:${pick(toSpacing(letterSpacing), '1.2px')};${transform ? `text-transform:${transform};` : ''}"><!--[if mso]>${outlookSpace(paddingLeft, totalRaise)}<span style="mso-text-raise:${bottomRaise}%;"><![endif]--><span style="color:${textColor} !important;text-decoration:none !important;">${text}</span><!--[if mso]></span>${outlookSpace(paddingRight)}<![endif]--></a>
+              <a href="${href}" target="_blank" class="newsletterCtaBtn" style="display:inline-block;box-sizing:border-box;max-width:100%;background-color:${bgColor};color:${textColor} !important;font-size:${fontSize}px;line-height:24px;mso-line-height-rule:at-least;text-align:center;text-decoration:none !important;text-underline-color:${bgColor};padding:${paddingTop}px ${paddingRight}px ${paddingBottom}px ${paddingLeft}px;mso-padding-alt:0;border:0 !important;border-radius:4px;letter-spacing:${pick(toSpacing(letterSpacing), '1.2px')};${transform ? `text-transform:${transform};` : ''}${fontWeight ? `font-weight:${fontWeight};` : ''}"><!--[if mso]>${outlookSpace(paddingLeft, totalRaise)}<span style="mso-text-raise:${bottomRaise}%;"><![endif]--><span style="color:${textColor} !important;text-decoration:none !important;${fontWeight ? `font-weight:${fontWeight};` : ''}">${text}</span><!--[if mso]></span>${outlookSpace(paddingRight)}<![endif]--></a>
             </td>
           </tr>
         </table>
@@ -69,7 +80,9 @@ const CTA = ({
   borderColor = '',
   transform = '',
   letterSpacing = '',
+  fontWeight = '',
 }) => {
+  const resolvedFontWeight = resolveFontWeight(fontWeight);
   const isLanding = type === 'landing';
   const isUnderline = variant === 'underline';
   const linkHref = isLanding && codeValue ? '#' : href;
@@ -102,9 +115,9 @@ const CTA = ({
       ? `<a href="${linkHref}" ${codeCopyHandler} class="secondaryLink" style="color: ${color};${transformStyle}">${text} ${copyIcon}</a>`
       : `<a href="${href}" class="secondaryLink" style="color: ${color};">${text}</a>`;
   } else if (isLanding) {
-    html = `<a href="${linkHref}" ${codeCopyHandler} class="ctaBtn" style="background-color: ${bgColor}; color: ${textColor} !important;${letterSpacing ? `letter-spacing:${letterSpacing};` : ''}">${text} ${copyIcon}</a>`;
+    html = `<a href="${linkHref}" ${codeCopyHandler} class="ctaBtn" style="background-color: ${bgColor}; color: ${textColor} !important;${letterSpacing ? `letter-spacing:${letterSpacing};` : ''}${resolvedFontWeight ? `font-weight:${resolvedFontWeight};` : ''}">${text} ${copyIcon}</a>`;
   } else {
-    html = renderNewsletterButton({ href, text, align, bgColor, textColor, borderColor, borderWidth, letterSpacing, transform });
+    html = renderNewsletterButton({ href, text, align, bgColor, textColor, borderColor, borderWidth, letterSpacing, transform, fontWeight: resolvedFontWeight });
   }
 
   if (insideTr && insideTable) {
