@@ -7,6 +7,7 @@ import { Line } from './Line.js';
 import { translateImage } from '@/helpers/translateImage.js';
 import { translateLink } from '@/helpers/translateLink.js';
 import { TitleBox } from './TileBox.js';
+import { computeValue } from '@/helpers/computeValue.js';
 
 export const renderCategory = async ({ category, index: id, context }) => {
   const {
@@ -25,6 +26,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
   const isDeal = category.type === 'deal';
   const background = isDeal ? (theme?.dealBg ?? 'transparent') : (category.background ?? theme.white ?? 'white');
   const color = category.color ?? theme.black ?? '#000000';
+  const titleColor = category?.title?.color ?? color;
 
   const styles = `background: ${background}; color: ${color}; ${category.styles || ''}`;
 
@@ -54,11 +56,11 @@ export const renderCategory = async ({ category, index: id, context }) => {
           <td class="${category?.title?.tdClass ?? 'newsletterContainer'}">
             ${Paragraph({
               text: category.name,
-              color: color,
+              color: titleColor,
               background: background,
               align: category.title?.align ?? 'left',
               insideTable: true,
-              spanStyle: `color: ${color};${category?.title?.style ?? ''}`,
+              spanStyle: `color: ${titleColor};${category?.title?.style ?? ''}`,
               tableContainer: false,
               className: category.title?.className ?? 'categoryTitle',
             })}
@@ -112,10 +114,6 @@ export const renderCategory = async ({ category, index: id, context }) => {
           ? 'beforeImg'
           : paragraphPositionRaw;
 
-  const ParagraphBeforeImg = paragraphPosition === 'beforeImg' ? ParagraphElement : '';
-  const ParagraphAfterImg = paragraphPosition === 'afterImg' ? ParagraphElement : '';
-  const ParagraphBeforeProducts = paragraphPosition === 'beforeProducts' ? ParagraphElement : '';
-  const ParagraphAfterProducts = paragraphPosition === 'afterProducts' ? ParagraphElement : '';
   const SpaceBeforeProducts = category?.spaceBeforeProducts
     ? Space({ insideTr: true, className: category.spaceBeforeProducts })
     : '';
@@ -168,14 +166,29 @@ export const renderCategory = async ({ category, index: id, context }) => {
         })
       : '';
 
+  const insideBannerHref = (() => {
+    const href = category?.insideBanner?.link?.href;
+    if (!href) return '';
+    if (typeof href === 'string') return getCategoryLink(href, { suppressWarning: true });
+
+    const url = typeof href.href === 'string' ? href.href : computeValue(href)?.href;
+    return url ? add_utm(url) : '';
+  })();
+
+  const insideBannerSrc = (() => {
+    let src = category?.insideBanner?.image?.src ?? category?.insideBanner?.image;
+    while (src && typeof src === 'object' && 'src' in src) src = src.src;
+    return typeof src === 'string' ? src : '';
+  })();
+
   const insideBannerElement = category?.insideBanner
     ? `
       ${category.insideBanner?.spaceAfter ? Space({ insideTr: true, className: category.insideBanner?.spaceAfter }) : ''}
       ${
-        category?.insideBanner?.image && category?.insideBanner?.link
+        insideBannerSrc && insideBannerHref
           ? ImageWithLink({
-              href: add_utm(category.insideBanner?.link.href),
-              src: category.insideBanner?.image.src,
+              href: insideBannerHref,
+              src: insideBannerSrc,
               insideTr: true,
               tdClass: categoryImageTdClass ?? category.insideBanner?.tdClass,
               type,
@@ -185,6 +198,33 @@ export const renderCategory = async ({ category, index: id, context }) => {
       ${category.insideBanner?.spaceBefore ? Space({ insideTr: true, className: category.insideBanner?.spaceBefore }) : ''}
     `
     : '';
+
+  const INSIDE_BANNER_POSITIONS = [
+    'beforeTitle',
+    'afterTitle',
+    'beforeParagraph',
+    'afterParagraph',
+    'beforeImg',
+    'afterImg',
+    'beforeProducts',
+    'afterProducts',
+    'beforeCta',
+    'afterCta',
+  ];
+  let insideBannerPosition = category?.insideBanner?.position ?? 'afterImg';
+  if (!INSIDE_BANNER_POSITIONS.includes(insideBannerPosition)) {
+    const message = `Category "${category.name}": insideBanner position "${insideBannerPosition}" is not supported (${INSIDE_BANNER_POSITIONS.join(', ')}). Using afterImg.`;
+    toast.error(message, { id: message });
+    insideBannerPosition = 'afterImg';
+  }
+  const bannerAt = (position) => (insideBannerPosition === position ? insideBannerElement : '');
+  const withBanner = (name, element) => `${bannerAt(`before${name}`)}${element}${bannerAt(`after${name}`)}`;
+
+  const ParagraphWithBanner = withBanner('Paragraph', ParagraphElement);
+  const ParagraphBeforeImg = paragraphPosition === 'beforeImg' ? ParagraphWithBanner : '';
+  const ParagraphAfterImg = paragraphPosition === 'afterImg' ? ParagraphWithBanner : '';
+  const ParagraphBeforeProducts = paragraphPosition === 'beforeProducts' ? ParagraphWithBanner : '';
+  const ParagraphAfterProducts = paragraphPosition === 'afterProducts' ? ParagraphWithBanner : '';
 
   // Object-format cta uses categoryButton from queries; fallback is TRANSLATION NOT FOUND (not a phrase)
   const ctaText =
@@ -216,6 +256,7 @@ export const renderCategory = async ({ category, index: id, context }) => {
         borderColor: category?.cta?.borderColor ?? '',
         borderWidth: category?.cta?.borderWidth ?? '',
         transform: category?.cta?.transform ?? '',
+        fontWeight: category?.cta?.fontWeight,
       })}
       ${category?.cta?.spaceBefore ? Space({ insideTr: true, className: category.cta.spaceBefore }) : ''}
     `
@@ -224,6 +265,10 @@ export const renderCategory = async ({ category, index: id, context }) => {
   let ctaPos = 'afterProducts';
 
   if (category?.ctaPosition) ctaPos = category.ctaPosition;
+
+  const titlePos = category.title?.position ?? 'beforeImg';
+  const TitleWithBanner = withBanner('Title', TitleElement);
+  const CTAWithBanner = withBanner('Cta', CTAElement);
 
   const ConditionElement =
     !isDeal && category.showCondition && queries?.condition
@@ -252,31 +297,29 @@ export const renderCategory = async ({ category, index: id, context }) => {
             : ''
         }
 
-        ${!category.title?.position || category.title?.position === 'beforeImg' ? TitleElement : ''}
+        ${titlePos === 'beforeImg' ? TitleWithBanner : ''}
 
         ${ParagraphBeforeImg}
 
-        ${ImageElement}
-
-        ${insideBannerElement}
+        ${withBanner('Img', ImageElement)}
 
         ${ParagraphAfterImg}
 
-        ${category.title?.position === 'afterImg' ? TitleElement : ''}
+        ${titlePos === 'afterImg' ? TitleWithBanner : ''}
 
         ${ParagraphBeforeProducts}
 
         ${SpaceBeforeProducts}
 
-        ${ctaPos === 'afterParagraph' ? CTAElement : ''}
+        ${ctaPos === 'afterParagraph' ? CTAWithBanner : ''}
 
-        ${ProductsElement}
+        ${withBanner('Products', ProductsElement)}
 
         ${ParagraphAfterProducts}
 
         ${ConditionElement}
 
-        ${ctaPos === 'afterProducts' ? CTAElement : ''}
+        ${ctaPos === 'afterProducts' ? CTAWithBanner : ''}
 
         ${category.spaceAfter === 0 ? '' : Space({ insideTr: true, className: category.spaceAfter ?? 'newsletterBottom60px', bg: category?.spaceColor ?? '' })}
 

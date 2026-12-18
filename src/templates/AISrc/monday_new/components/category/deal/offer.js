@@ -1,6 +1,7 @@
 import { Paragraph } from '../../Paragraph.js';
 import { CTA } from '../../CTA.js';
 import { Space } from '../../Space.js';
+import { applyTextCase } from '../../../helpers/applyTextCase.js';
 
 export const renderOfferSection = ({
   queries,
@@ -43,7 +44,7 @@ export const renderOfferSection = ({
 
   let offerSubtitle = queries?.offer_subtitle?.[0] ?? missingTranslation;
 
-  const offerDate = queries?.offer_date?.[0] ?? offerItems[4] ?? '';
+  const offerDate = applyTextCase(queries?.offer_date?.[0] ?? offerItems[4] ?? '', offerSettings?.dateCase);
   const translatedGetCode = t('Get code') || missingTranslation;
   const codeRow = queries?.offer_code?.[0] ?? offerItems[3] ?? '';
 
@@ -114,7 +115,7 @@ export const renderOfferSection = ({
               ${offerPart1 ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedTitle" style="line-height: 1.2; color: ${textColor}; display: block; text-align: center;">
+                    <span class="introTitleNormal" style="color: ${textColor};">
                       ${offerPart1}
                     </span>
                   </td>
@@ -125,7 +126,7 @@ export const renderOfferSection = ({
               ${offerPart2 ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="font-size: 16px; line-height: 1.2; color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introParagraphNormal" style="color: ${secondaryTextColor};">
                       ${offerPart2}
                     </span>
                   </td>
@@ -137,7 +138,7 @@ export const renderOfferSection = ({
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introParagraphNormal" style="color: ${secondaryTextColor};">
                       ${offerPart1}
                     </span>
                   </td>
@@ -148,7 +149,7 @@ export const renderOfferSection = ({
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introParagraphNormal" style="color: ${secondaryTextColor};">
                       ${offerPart2}
                     </span>
                   </td>
@@ -175,6 +176,7 @@ export const renderOfferSection = ({
                 borderWidth: cta.borderWidth ?? '',
                 transform: cta.transform ?? '',
                 letterSpacing: cta.letterSpacing,
+                fontWeight: cta.fontWeight,
               })}
             </td>
           </tr>
@@ -185,7 +187,7 @@ export const renderOfferSection = ({
               ${offerDate ? `
                 <tr>
                   <td align="center">
-                    <span style="font-size: ${offer.dateSize ?? 14}px; color: ${dateColor}; display: block; text-align: center; line-height: 1.2;">
+                    <span class="${offer.dateClass ?? 'dealOfferDate'}" style="${offer.dateSize ? `font-size: ${offer.dateSize}px; ` : ''}color: ${dateColor}; display: block; text-align: center;">
                       ${offerDate}
                     </span>
                   </td>
@@ -198,7 +200,7 @@ export const renderOfferSection = ({
               ${offerSubtitle ? `
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introParagraphNormal" style="color: ${secondaryTextColor};">
                       ${offerSubtitle}
                     </span>
                   </td>
@@ -209,7 +211,7 @@ export const renderOfferSection = ({
                 ${Space({ insideTr: true, className: 'newsletterBottom35px' })}
                 <tr>
                   <td align="center">
-                    <span class="introRedParagraph" style="color: ${secondaryTextColor}; display: block; text-align: center;">
+                    <span class="introParagraphNormal" style="color: ${secondaryTextColor};">
                       ${offerDate}
                     </span>
                   </td>

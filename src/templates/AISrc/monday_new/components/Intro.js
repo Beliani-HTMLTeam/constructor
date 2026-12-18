@@ -49,14 +49,14 @@ const Intro = ({
   const sectionStyle = `background-color: ${resolvedBg}; color: ${textColor}; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;`;
   const wrapperCellStyle = `padding: 0; margin: 0; background-color: ${resolvedBg};`;
 
-  const titleClass = isRedBlock ? 'introRedTitle' : 'introTitle';
-  const paragraphClass = isRedBlock ? 'introRedParagraph' : 'introParagraph';
+  const titleClass = 'introTitleNormal';
+  const paragraphClass = 'introParagraphNormal';
 
   const IntroTitleElement = introTitle
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.titleClass ?? titleClass}" style="line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
+        <span class="${options?.titleClass ?? titleClass}" style="color: ${textColor};">
           ${introTitle}
         </span>
       </td>
@@ -69,7 +69,7 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.paragraphClass ?? paragraphClass}" style="font-size: 16px; line-height: 1.2; color: ${textColor}; text-align: ${paragraphAlign};">
+        <span class="${options?.paragraphClass ?? paragraphClass}" style="color: ${textColor};">
           ${introParagraph}
         </span>
       </td>
@@ -96,6 +96,7 @@ const Intro = ({
           theme,
           borderColor: ctaSettings?.borderColor ?? '',
           borderWidth: ctaSettings?.borderWidth ?? '',
+          fontWeight: ctaSettings?.fontWeight,
         })}
       </td>
     </tr>
