@@ -204,7 +204,7 @@ const productCategory = (number, name, href, products, overrides) => merge({
 
 const categories = [
   productCategory(1, 'Living room', 'https://www.beliani.ch/living-room-furniture/', {
-    HUSUM: 866178,
+    HUSUM: 854682,
     CONZA: 636095,
     CHARGES: 685534,
     DAGARI: 425670,
