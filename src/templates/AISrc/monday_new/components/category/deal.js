@@ -115,7 +115,7 @@ export const render = ({
   } else if (hasDealProducts) {
 
     const dealColorBg = freebie.background ?? theme?.dealBg ?? theme?.primary ?? '#ffffff';
-    const dealColorText = theme?.black ?? '#000000';
+    const dealColorText = freebie.headerColor ?? theme?.black ?? '#000000';
     const dealSpace = (className, fallback) =>
       className === false || className === '' ? '' : Space({ insideTr: true, className: className ?? fallback, bg: dealColorBg });
 

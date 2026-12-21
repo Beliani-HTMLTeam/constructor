@@ -135,6 +135,7 @@ const templateSettings = {
   promotion: {
     position: 'afterTopImage',
     join: [1, 2],
+    break: ['chde', 'de', 'at'],
     align: 'center',
     background: theme.cozyBrown[100],
     color: theme.white,

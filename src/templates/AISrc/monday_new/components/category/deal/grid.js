@@ -72,6 +72,7 @@ export const renderFreebieGrid = ({
             ...product.settings,
           };
 
+          const useProductStyle = settings.productStyle === true;
           const name = resolveFreebieName({ product, settings });
           const description = resolveFreebieTeaser({ product, index: productIndex, queries });
 
@@ -95,11 +96,11 @@ export const renderFreebieGrid = ({
               color: settings.color ?? textColor,
               insideColor: settings.insideColor ?? background,
               prodSize: settings.nameSize ?? settings.prodSize,
-              prodTitleClass: settings.prodTitleClass ?? 'dealGridName',
-              prodDescClass: settings.prodDescClass ?? 'dealGridTeaser',
-              prodLowClass: settings.prodLowPriceClass ?? settings.prodLowClass ?? 'dealGridLowPrice',
-              prodHighClass: settings.prodHighPriceClass ?? settings.prodHighClass ?? 'dealGridHighPrice',
-              priceLowSize: settings.priceLowSize ?? 13,
+              prodTitleClass: settings.prodTitleClass ?? (useProductStyle ? 'newsletterProductTitle' : 'dealGridName'),
+              prodDescClass: settings.prodDescClass ?? (useProductStyle ? 'newsletterProductDescription' : 'dealGridTeaser'),
+              prodLowClass: settings.prodLowPriceClass ?? settings.prodLowClass ?? (useProductStyle ? 'newsletterProductLowPrice' : 'dealGridLowPrice'),
+              prodHighClass: settings.prodHighPriceClass ?? settings.prodHighClass ?? (useProductStyle ? 'newsletterProductHighPrice' : 'dealGridHighPrice'),
+              priceLowSize: settings.priceLowSize ?? (useProductStyle ? undefined : 13),
               priceHighSize: settings.priceHighSize ?? 14,
               lowPriceColor: settings.lowPriceColor ?? theme.primary ?? textColor,
               highPriceColor: settings.highPriceColor ?? textColor,

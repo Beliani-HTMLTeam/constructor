@@ -7,6 +7,7 @@ const Intro = ({
   spaceTop = 'newsletterBottom35px',
   spaceBottom = 'newsletterBottom35px',
   paragraphSpace = 'newsletterBottom25px',
+  titleSpace = 'newsletterBottom20px',
   paragraphAlign = 'center',
   containerClass = '',
   color,
@@ -49,6 +50,9 @@ const Intro = ({
   const sectionStyle = `background-color: ${resolvedBg}; color: ${textColor}; border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;`;
   const wrapperCellStyle = `padding: 0; margin: 0; background-color: ${resolvedBg};`;
 
+  const titleColor = options?.titleColor ?? textColor;
+  const paragraphColor = options?.paragraphColor ?? textColor;
+
   const titleClass = 'introTitleNormal';
   const paragraphClass = 'introParagraphNormal';
 
@@ -56,12 +60,12 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.titleClass ?? titleClass}" style="color: ${textColor};">
+        <span class="${options?.titleClass ?? titleClass}" style="color: ${titleColor};">
           ${introTitle}
         </span>
       </td>
     </tr>
-    ${Space({ insideTr: true, className: 'newsletterBottom20px' })}
+    ${titleSpace === false ? '' : Space({ insideTr: true, className: titleSpace ?? 'newsletterBottom20px' })}
     `
     : '';
 
@@ -69,7 +73,7 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.paragraphClass ?? paragraphClass}" style="color: ${textColor};">
+        <span class="${options?.paragraphClass ?? paragraphClass}" style="color: ${paragraphColor};">
           ${introParagraph}
         </span>
       </td>

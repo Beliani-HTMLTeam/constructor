@@ -33,9 +33,12 @@ export const renderOfferSection = ({
   };
 
   const titleFromSheet = prodSettings?.titleFromSheet ?? false;
-  const offerTitle = titleFromSheet
-    ? resolveOfferText(offerTexts?.[0], 0)
-    : getPhrase('Gift with purchase');
+  const showLabel = offerSettings?.showLabel ?? true;
+  const offerTitle = !showLabel
+    ? ''
+    : titleFromSheet
+      ? resolveOfferText(offerTexts?.[0], 0)
+      : getPhrase('Gift with purchase');
 
   let offset = titleFromSheet ? 0 : 1;
 

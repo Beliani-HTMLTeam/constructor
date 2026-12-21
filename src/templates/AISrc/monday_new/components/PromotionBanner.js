@@ -78,6 +78,49 @@ const highlightPercent = (text, { percentColor, percentFontWeight }) =>
     return `<span class="promotionPercent" style="${style}">${match.replace(/\s/g, '&nbsp;')}</span>`;
   });
 
+const NEWSLETTER_WIDTH = 650;
+const TEXT_FONT_SIZE = 45;
+const PERCENT_FONT_SIZE = 72;
+const FONT_FAMILY = '"Open Sans", sans-serif';
+
+let measureContext = null;
+
+const getMeasureContext = () => {
+  if (measureContext) return measureContext;
+  if (typeof document === 'undefined') return null;
+  measureContext = document.createElement('canvas').getContext('2d');
+  return measureContext;
+};
+
+const getContainerPadding = (containerClass) => {
+  const match = String(containerClass ?? '').match(/(\d+)px$/);
+  return match ? Number(match[1]) : 0;
+};
+
+const measureLine = (lineTexts, { textWeight, percentWeight }) => {
+  const context = getMeasureContext();
+  if (!context) return null;
+
+  const measure = (text, weight, size) => {
+    context.font = `${weight || 400} ${size}px ${FONT_FAMILY}`;
+    return context.measureText(text).width;
+  };
+
+  return lineTexts.join(' ').split(new RegExp(`(${PERCENT_REGEX.source})`)).reduce((width, segment, index) => {
+    if (!segment) return width;
+    const isPercent = index % 2 === 1;
+    return isPercent
+      ? width + measure(segment.replace(/\s/g, '\u00a0'), percentWeight, PERCENT_FONT_SIZE)
+      : width + measure(segment, textWeight, TEXT_FONT_SIZE);
+  }, 0);
+};
+
+const lineOverflows = (lineTexts, options, containerClass) => {
+  const width = measureLine(lineTexts, options);
+  if (width == null) return false;
+  return width > NEWSLETTER_WIDTH - getContainerPadding(containerClass) * 2;
+};
+
 const pickColor = (colors, index, fallback) => {
   if (Array.isArray(colors)) return colors[index] ?? fallback;
   if (colors && typeof colors === 'object') return colors[index] ?? fallback;
@@ -98,6 +141,7 @@ const PromotionBanner = ({
   spaceBottom = 'newsletterBottom35px',
   containerClass = 'newsletterContainer35px',
   lineSpace = 'newsletterBottom20px',
+  breakBeforePercent = false,
 }) => {
   const texts = normalizeRows(rows);
   if (!texts.some(Boolean)) return '';
@@ -126,10 +170,24 @@ const PromotionBanner = ({
 
       if (!parts.length) return '';
 
+      let content = parts.join('');
+      if (
+        breakBeforePercent &&
+        visible.length > 1 &&
+        lineOverflows(
+          visible.map((index) => texts[index]),
+          { textWeight, percentWeight },
+          containerClass,
+        )
+      ) {
+        const percentIndex = content.indexOf('<span class="promotionPercent"');
+        if (percentIndex > 0) content = `${content.slice(0, percentIndex).replace(/\s+$/, '')}<br>${content.slice(percentIndex)}`;
+      }
+
       return `
           <tr>
             <td align="${resolvedAlign}"${containerClass ? ` class="${containerClass}"` : ''} style="text-align:${resolvedAlign};">
-              ${parts.join('')}
+              ${content}
             </td>
           </tr>`;
     })

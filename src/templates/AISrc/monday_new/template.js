@@ -124,7 +124,7 @@ const MondayNew = async ({
     theme: themeData,
   });
 
-  const PromotionElement = PromotionBannerHandler({ promotion, queries, countrySlug, theme: themeData });
+  const PromotionElement = await PromotionBannerHandler({ promotion, queries, countrySlug, theme: themeData });
 
   const introPosition = intro?.position ?? 'afterTopImage';
   const safeCategories = Array.isArray(categories) ? categories : [];
