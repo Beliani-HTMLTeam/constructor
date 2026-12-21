@@ -86,9 +86,17 @@ const additionalCss = `
 padding-left: 40px !important;
 padding-right: 40px !important;
 }
-	
+
+.introParagraphNormal {
+  font-size: 18px !important;
+}
+
 
 @media screen and (max-width: 768px) {
+  .introParagraphNormal {
+    font-size: 15px !important;
+  }
+
 	.newsletterContainer40px {
     padding-left: 20px !important;
     padding-right: 20px !important;
@@ -106,8 +114,20 @@ const additionalCssLp = `
   font-size: 20px;
 }
 
+#newsletter .newsletterTitleH1 {
+  font-size: 40px;
+}
+
+#newsletter .introParagraphNormal {
+  font-size: 18px !important;
+}
+
 
   @media screen and (max-width: 768px) {
+    #newsletter .introParagraphNormal {
+      font-size: 15px !important;
+    }
+
     #newsletter .newsletterContainer40px {
       padding-left: 20px !important;
       padding-right: 20px !important;
@@ -227,9 +247,6 @@ const timer = {
   joinTexts: true,
   cta: {
     phrase: 'See more',
-    textOverrides: {
-      fi: 'Avaa luukku',
-    },
   },
 };
 
