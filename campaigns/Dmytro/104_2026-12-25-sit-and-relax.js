@@ -50,7 +50,9 @@ const additionalCssLp = `
   font-size: 35px;
   font-weight: 500;
   }
+#newsletter .newsletterTitleH1Fr{font-size: 43px; line-height: 51px; font-family: "Poppins", sans-serif; font-weight: 400; margin: 0;}
 @media screen and (max-width: 768px) {
+#newsletter .newsletterTitleH1Fr{font-size: 30px; line-height: 35px;}
 #newsletter  .newsletterTitleOverride{font-size: 20px;}
 #newsletter  .newsletterProductTitleOverride{font-size: 13px; padding-left: 5px;}
 #newsletter  .newsletterProductPriceLeft {padding-left: 5px;}
@@ -64,6 +66,9 @@ const TopImageTitle_data = {
   color: '#750000',
   backgroundColor: '#FFF4E6',
   type: 'twoSameLines',
+  overrides: Object.fromEntries(
+    ['CHFR', 'FR', 'BEFR'].map((country) => [country, { lines: ['newsletterTitleH1Fr', 'newsletterTitleH1Fr'] }])
+  ),
 };
 
 
