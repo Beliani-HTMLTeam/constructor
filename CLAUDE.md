@@ -309,6 +309,9 @@ mapping helpers in
 - `lang` — language key from [src/config/languages.js](src/config/languages.js),
   e.g. `UK`, `BENL`, `CHFR_Mattress`
 - `view` — `mobile` for mobile preview (omit for desktop)
+- `font` — phone font size simulation for mobile/tablet views: `115`, `130`,
+  `150`, `200` (omit for 100%). Text-only scaling (Android WebView/Gmail app)
+  by default; add `fontMode=page` for whole-page zoom (Safari Aa)
 
 Example:
 
