@@ -1,11 +1,24 @@
-import { PREVIEW_MODE, PREVIEW_ORIENT, setPreviewMode } from '@/main/rendering/preview.js';
+import {
+  DEFAULT_FONT_SCALE,
+  FONT_SCALES,
+  FONT_SCALE_MODE,
+  PREVIEW_MODE,
+  PREVIEW_ORIENT,
+  setPreviewFontScale,
+  setPreviewMode,
+} from '@/main/rendering/preview.js';
 import { initialUrlParams } from '@/utils/urlState.js';
 
 const STORAGE_KEYS = {
   mode: 'constructor_preview_mode',
   orient: 'constructor_preview_orient',
   fullscreen: 'constructor_preview_fullscreen',
+  fontScale: 'constructor_preview_font_scale',
+  fontMode: 'constructor_preview_font_mode',
 };
+
+const FONT_MODES = Object.values(FONT_SCALE_MODE);
+const FONT_MODE_LABELS = { [FONT_SCALE_MODE.TEXT]: 'text only', [FONT_SCALE_MODE.PAGE]: 'page zoom' };
 
 const POSITIONED_CLASS = 'is-positioned';
 const DRAGGING_CLASS = 'is-dragging';
@@ -13,7 +26,8 @@ const VIEWPORT_MARGIN = 8;
 
 const FULLSCREEN_CLASS = 'preview-fullscreen';
 const FULLSCREEN_ICONS = { on: '/icons/minimize.svg', off: '/icons/maximize.svg' };
-const OPEN_OVERLAY_SELECTOR = '#panel.open, .custom-select-wrapper.is-open, .swal2-container';
+const OPEN_OVERLAY_SELECTOR =
+  '#panel.open, .custom-select-wrapper.is-open, .swal2-container, #device-bar .device-bar__popover:not([hidden])';
 
 const MODES = Object.values(PREVIEW_MODE);
 const ORIENTS = Object.values(PREVIEW_ORIENT);
@@ -30,6 +44,94 @@ const readInitialPreview = () => {
   const orient = firstValid(ORIENTS, [initialUrlParams.orient, storedOrient, PREVIEW_ORIENT.PORTRAIT]);
 
   return { mode, orient };
+};
+
+const readInitialFontScale = () => {
+  const scales = FONT_SCALES.map(String);
+  const scale = firstValid(scales, [
+    initialUrlParams.font,
+    localStorage.getItem(STORAGE_KEYS.fontScale),
+    String(DEFAULT_FONT_SCALE),
+  ]);
+  const fontMode = firstValid(FONT_MODES, [
+    initialUrlParams.fontMode,
+    localStorage.getItem(STORAGE_KEYS.fontMode),
+    FONT_SCALE_MODE.TEXT,
+  ]);
+
+  return { scale: Number(scale), fontMode };
+};
+
+const setupFontScale = (deviceBar, setState) => {
+  const button = deviceBar.querySelector('#device_font');
+  const popover = deviceBar.querySelector('#device_font_popover');
+  const modeButtons = [...popover.querySelectorAll('[data-font-mode]')];
+  const scaleButtons = [...popover.querySelectorAll('[data-font-scale]')];
+  let { scale, fontMode } = readInitialFontScale();
+
+  const isOpen = () => !popover.hidden;
+
+  const setOpen = (open) => {
+    popover.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+  };
+
+  const showState = () => {
+    const isScaled = scale !== DEFAULT_FONT_SCALE;
+    button.setAttribute('aria-pressed', String(isScaled));
+    button.title = isScaled ? `Font size ${scale}% (${FONT_MODE_LABELS[fontMode]})` : 'Font size';
+    modeButtons.forEach((modeButton) =>
+      modeButton.setAttribute('aria-pressed', String(modeButton.dataset.fontMode === fontMode)),
+    );
+    scaleButtons.forEach((scaleButton) =>
+      scaleButton.setAttribute('aria-pressed', String(Number(scaleButton.dataset.fontScale) === scale)),
+    );
+  };
+
+  const apply = () => {
+    localStorage.setItem(STORAGE_KEYS.fontScale, String(scale));
+    localStorage.setItem(STORAGE_KEYS.fontMode, fontMode);
+    showState();
+    setPreviewFontScale(scale, fontMode);
+  };
+
+  const closeOnOutsideClick = (event) => {
+    if (isOpen() && !popover.contains(event.target) && !button.contains(event.target)) setOpen(false);
+  };
+
+  const closeOnEscape = (event) => {
+    if (event.key === 'Escape' && isOpen()) setOpen(false);
+  };
+
+  setState('previewFontMode', fontMode);
+  setState('previewFontScale', scale);
+  showState();
+
+  button.addEventListener('click', () => setOpen(!isOpen()));
+  modeButtons.forEach((modeButton) =>
+    modeButton.addEventListener('click', () => {
+      if (modeButton.dataset.fontMode === fontMode) return;
+      fontMode = modeButton.dataset.fontMode;
+      apply();
+    }),
+  );
+  scaleButtons.forEach((scaleButton) =>
+    scaleButton.addEventListener('click', () => {
+      const nextScale = Number(scaleButton.dataset.fontScale);
+      if (nextScale === scale) return;
+      scale = nextScale;
+      apply();
+    }),
+  );
+  document.addEventListener('pointerdown', closeOnOutsideClick, true);
+  document.addEventListener('keydown', closeOnEscape);
+
+  return {
+    setAvailable: (isAvailable) => {
+      button.hidden = !isAvailable;
+      if (!isAvailable) setOpen(false);
+    },
+  };
 };
 
 const isOverlayOpen = () =>
@@ -125,10 +227,12 @@ export const setupDeviceBar = ({ deviceBar }, setState) => {
   const viewButtons = [...deviceBar.querySelectorAll('[data-view]')];
   const rotateButton = deviceBar.querySelector('#device_rotate');
   let { mode, orient } = readInitialPreview();
+  const fontScale = setupFontScale(deviceBar, setState);
 
   const showState = () => {
     viewButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === mode)));
     rotateButton.hidden = mode === PREVIEW_MODE.DESKTOP;
+    fontScale.setAvailable(mode !== PREVIEW_MODE.DESKTOP);
     rotateButton.setAttribute('aria-pressed', String(orient === PREVIEW_ORIENT.LANDSCAPE));
     rotateButton.title = orient === PREVIEW_ORIENT.LANDSCAPE ? 'Rotate to portrait' : 'Rotate to landscape';
   };

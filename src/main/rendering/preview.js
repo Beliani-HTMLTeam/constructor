@@ -3,6 +3,10 @@ import { getState, setState } from '@/main/state/appState.js';
 export const PREVIEW_MODE = { DESKTOP: 'desktop', TABLET: 'tablet', MOBILE: 'mobile' };
 export const PREVIEW_ORIENT = { PORTRAIT: 'portrait', LANDSCAPE: 'landscape' };
 
+export const FONT_SCALE_MODE = { TEXT: 'text', PAGE: 'page' };
+export const FONT_SCALES = [100, 115, 130, 150, 200];
+export const DEFAULT_FONT_SCALE = 100;
+
 export const PREVIEW_SIZES = {
   [PREVIEW_MODE.TABLET]: { width: 820, height: 1180 },
   [PREVIEW_MODE.MOBILE]: { width: 390, height: 844 },
@@ -72,6 +76,38 @@ function fitFrameToContent(frame, minHeight) {
   new frameWindow.ResizeObserver(setHeight).observe(frameDocument.documentElement);
 }
 
+// like Android WebView text zoom: only font sizes grow, widths, images and paddings stay
+function scaleTextOnly(frameDocument, factor) {
+  const frameWindow = frameDocument.defaultView;
+  const elements = [...frameDocument.body.querySelectorAll('*')];
+
+  // read everything first, otherwise inherited sizes would be scaled twice
+  const originals = elements.map((element) => {
+    const { fontSize, lineHeight } = frameWindow.getComputedStyle(element);
+    return { fontSize: parseFloat(fontSize), lineHeight: lineHeight.endsWith('px') ? parseFloat(lineHeight) : null };
+  });
+
+  elements.forEach((element, index) => {
+    const { fontSize, lineHeight } = originals[index];
+    element.style.setProperty('font-size', `${fontSize * factor}px`, 'important');
+    if (lineHeight !== null) element.style.setProperty('line-height', `${lineHeight * factor}px`, 'important');
+  });
+}
+
+function applyFontScale(frame) {
+  const frameDocument = frame.contentDocument;
+  const scale = getState('previewFontScale') ?? DEFAULT_FONT_SCALE;
+  if (!frameDocument?.body || scale === DEFAULT_FONT_SCALE) return;
+
+  const factor = scale / 100;
+
+  if (getState('previewFontMode') === FONT_SCALE_MODE.PAGE) {
+    frameDocument.documentElement.style.zoom = String(factor);
+  } else {
+    scaleTextOnly(frameDocument, factor);
+  }
+}
+
 function renderInFrame(root, html, mode, size) {
   const frame = document.createElement('iframe');
   frame.className = 'preview-frame';
@@ -79,7 +115,10 @@ function renderInFrame(root, html, mode, size) {
   frame.scrolling = 'no';
   frame.style.width = `${size.width}px`;
   frame.style.height = `${size.height}px`;
-  frame.addEventListener('load', () => fitFrameToContent(frame, size.height));
+  frame.addEventListener('load', () => {
+    applyFontScale(frame);
+    fitFrameToContent(frame, size.height);
+  });
   frame.srcdoc = toFrameDocument(html);
 
   root.replaceChildren(frame);
@@ -109,4 +148,12 @@ export function setPreviewMode(mode, orient = PREVIEW_ORIENT.PORTRAIT) {
 
   const renderedHtml = getState('html');
   if (renderedHtml) showPreview(renderedHtml);
+}
+
+export function setPreviewFontScale(scale, fontMode) {
+  setState('previewFontMode', fontMode);
+  setState('previewFontScale', scale);
+
+  const renderedHtml = getState('html');
+  if (renderedHtml && getFrameSize(getState('previewMode'), getState('previewOrient'))) showPreview(renderedHtml);
 }

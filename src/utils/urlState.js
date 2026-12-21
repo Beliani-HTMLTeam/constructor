@@ -1,8 +1,8 @@
 import { getState, subscribeState } from '@/main/state/appState.js';
-import { PREVIEW_MODE, PREVIEW_ORIENT } from '@/main/rendering/preview.js';
+import { DEFAULT_FONT_SCALE, FONT_SCALE_MODE, PREVIEW_MODE, PREVIEW_ORIENT } from '@/main/rendering/preview.js';
 import { templateToParam, languageToParam } from '@/utils/selectionParams.js';
 
-const URL_PARAMS = ['scope', 'campaign', 'template', 'shop', 'lang', 'view', 'orient'];
+const URL_PARAMS = ['scope', 'campaign', 'template', 'shop', 'lang', 'view', 'orient', 'font', 'fontMode'];
 const SYNCED_STATE_KEYS = new Set([
   'scope',
   'selectedCampaign',
@@ -11,6 +11,8 @@ const SYNCED_STATE_KEYS = new Set([
   'selectedLanguage',
   'previewMode',
   'previewOrient',
+  'previewFontScale',
+  'previewFontMode',
 ]);
 
 // read at import time, before the first state change rewrites the URL
@@ -41,6 +43,12 @@ function buildSearchParams() {
   if (previewMode && previewMode !== PREVIEW_MODE.DESKTOP) {
     params.set('view', previewMode);
     if (getState('previewOrient') === PREVIEW_ORIENT.LANDSCAPE) params.set('orient', PREVIEW_ORIENT.LANDSCAPE);
+
+    const fontScale = getState('previewFontScale');
+    if (fontScale && fontScale !== DEFAULT_FONT_SCALE) {
+      params.set('font', fontScale);
+      if (getState('previewFontMode') === FONT_SCALE_MODE.PAGE) params.set('fontMode', FONT_SCALE_MODE.PAGE);
+    }
   }
 
   return params;

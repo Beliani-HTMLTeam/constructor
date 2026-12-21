@@ -177,6 +177,22 @@
       <button id="device_rotate" class="device-bar__button" type="button" aria-pressed="false" title="Rotate" hidden>
         <img src="/icons/rotate-cw.svg" class="svg-icon" alt="Rotate" />
       </button>
+      <button id="device_font" class="device-bar__button" type="button" aria-pressed="false" aria-expanded="false" aria-controls="device_font_popover" title="Font size" hidden>
+        <img src="/icons/a-large-small.svg" class="svg-icon" alt="Font size" />
+      </button>
+      <div id="device_font_popover" class="device-bar__popover" role="group" aria-label="Phone font size" hidden>
+        <div class="device-bar__popover-row">
+          <button class="device-bar__chip" type="button" data-font-mode="text" aria-pressed="false" title="Only font sizes grow (Gmail app on Android, WebView text zoom)">Text only</button>
+          <button class="device-bar__chip" type="button" data-font-mode="page" aria-pressed="false" title="Whole page zooms and reflows (Safari Aa, Chrome page zoom)">Page zoom</button>
+        </div>
+        <div class="device-bar__popover-row">
+          <button class="device-bar__chip" type="button" data-font-scale="100" aria-pressed="false">100%</button>
+          <button class="device-bar__chip" type="button" data-font-scale="115" aria-pressed="false">115%</button>
+          <button class="device-bar__chip" type="button" data-font-scale="130" aria-pressed="false">130%</button>
+          <button class="device-bar__chip" type="button" data-font-scale="150" aria-pressed="false">150%</button>
+          <button class="device-bar__chip" type="button" data-font-scale="200" aria-pressed="false">200%</button>
+        </div>
+      </div>
       <button id="device_fullscreen" class="device-bar__button" type="button" aria-pressed="false" title="Fullscreen">
         <img src="/icons/maximize.svg" class="svg-icon" alt="Fullscreen" />
       </button>
