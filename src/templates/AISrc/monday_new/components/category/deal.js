@@ -2,6 +2,7 @@ import { Space } from '../Space.js';
 import { renderFreebieGrid } from './deal/grid.js';
 import { renderFreebieList } from './deal/list.js';
 import { renderOfferSection } from './deal/offer.js';
+import { applyTextCase } from '../../helpers/applyTextCase.js';
 
 export const render = ({
   freebies,
@@ -78,7 +79,7 @@ export const render = ({
     );
   };
 
-  const chooseFromHeader = isList ? resolveHeader() : resolveHeader().toUpperCase();
+  const chooseFromHeader = applyTextCase(resolveHeader(), freebie.titleCase, isList ? 'normal' : 'upper');
 
   let html = '';
 
@@ -114,7 +115,7 @@ export const render = ({
   } else if (hasDealProducts) {
 
     const dealColorBg = freebie.background ?? theme?.dealBg ?? theme?.primary ?? '#ffffff';
-    const dealColorText = theme?.black ?? '#000000';
+    const dealColorText = freebie.headerColor ?? theme?.black ?? '#000000';
     const dealSpace = (className, fallback) =>
       className === false || className === '' ? '' : Space({ insideTr: true, className: className ?? fallback, bg: dealColorBg });
 
@@ -122,7 +123,7 @@ export const render = ({
       ${dealSpace(freebie.spaceBefore, 'newsletterBottom35px')}
       <tr>
         <td style="background-color: ${dealColorBg}; color: ${dealColorText};" class=${tdClass} align="center">
-          <span style="font-size: 16px; color: ${dealColorText}; display: block; text-align: center;">
+          <span class="${freebie.titleClass ?? 'dealChooseFrom'}" style="color: ${dealColorText}; display: block; text-align: center;">
             ${chooseFromHeader}
           </span>
         </td>

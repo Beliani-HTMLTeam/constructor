@@ -47,15 +47,30 @@ const enrichCategoryProducts = async ({ category, getProductById, getCategoryLin
   };
 };
 
+// FI category titles use "ja" instead of "&" (raw "&" or "&amp;"; other entities like &nbsp; are left alone).
+const localizeAmpersand = (title, country) => {
+  if (typeof title !== 'string' || String(country ?? '').toUpperCase() !== 'FI') return title;
+  return title.replace(/\s*&(?:amp;)?(?![#a-z0-9]+;)\s*/gi, ' ja ');
+};
+
 const normalizeCategoryForRender = ({ category, index, queries, getCategoryTitle, getCategoryLink, add_utm, country }) => {
-  const name = queries?.categories?.[index]
+  const rawName = queries?.categories?.[index]
     ? queries.categories[index]
     : category.overrides?.[country] ? category.overrides[country] : category?.name
       ? getCategoryTitle(category.name)
       : category?.name;
+  const name = localizeAmpersand(rawName, country);
+
+  // Per-shop final URL, used as-is (no category translation) + utm for newsletters:
+  // category.hrefOverrides = { CHFR: 'https://www.beliani.ch/accessoires-de-jardin/lanternes-de-jardin/' }
+  const countryKey = String(country ?? '').toLowerCase();
+  const hrefOverride = Object.entries(category?.hrefOverrides ?? {})
+    .find(([key]) => key.toLowerCase() === countryKey)?.[1];
 
   let href = '';
-  if (queries?.categoryLinks?.[index]) {
+  if (hrefOverride) {
+    href = add_utm(String(hrefOverride));
+  } else if (queries?.categoryLinks?.[index]) {
     href = add_utm(queries.categoryLinks[index]);
   } else if (category?.href) {
     href = typeof category.href === 'string' ? getCategoryLink(category.href) : add_utm(category.href?.href);

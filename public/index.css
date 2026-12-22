@@ -553,3 +553,50 @@ body {
   margin: 0 4px;
   background: rgba(168, 168, 168, 0.4);
 }
+
+#device-bar .device-bar__popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid rgba(168, 168, 168, 0.25);
+  border-radius: 14px;
+  background: #f9f9f9;
+  box-shadow: 0 4px 36px rgba(191, 191, 191, 0.35);
+}
+
+#device-bar .device-bar__popover[hidden] {
+  display: none;
+}
+
+#device-bar .device-bar__popover-row {
+  display: flex;
+  gap: 4px;
+}
+
+#device-bar .device-bar__chip {
+  flex: 1;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #333333;
+  font-family: "Poppins", sans-serif;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+#device-bar .device-bar__chip:hover {
+  background: #ececec;
+}
+
+#device-bar .device-bar__chip[aria-pressed="true"] {
+  background: #6366f1;
+  color: #ffffff;
+}

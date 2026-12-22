@@ -5,6 +5,7 @@ import { Space_new as Space } from "../components/Space_new.js";
 export const FOOTER_THEMES = {
   peach: { frame: '#FFCCB7', legal: '#750000' },
   black: { frame: '#000000', legal: '#FFFFFF' },
+  subtlePeach: { frame: "#F6E7E6", legal: '#750000'}
 };
  
 export const getFooterTheme = (theme) => FOOTER_THEMES[theme] ?? FOOTER_THEMES.peach;

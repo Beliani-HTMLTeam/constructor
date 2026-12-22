@@ -72,7 +72,7 @@ const Friday = async ({
   const TopImageSubtitleAfterTopImage = topImageSubtitlePosition === 'afterTopImage' ? TopImageSubtitleElement : '';
   const TopImageSubtitleAfterTopImageTitle = topImageSubtitlePosition === 'afterTopImageTitle' ? TopImageSubtitleElement : '';
 
-  const TopImageTitleElement = TopImageTitleHandler({ links, queries, TopImageTitle_data, type });
+  const TopImageTitleElement = TopImageTitleHandler({ links, queries, TopImageTitle_data, type, country });
 
   const TopImageTitleAfterTopImageElement = TopImageTitle_data?.position === 'afterTopImage' ? TopImageTitleElement : '';
   const TopImageTitleBeforeTopImageElement = TopImageTitle_data?.position !== 'afterTopImage' ? TopImageTitleElement : '';
