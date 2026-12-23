@@ -43,7 +43,7 @@ function figmaCardHandler(url) {
 }
 
 async function purgeDynamicSpreadsheetData(year, tabName) {
-  const url = `${config.external_api_url}dynamic/${year}/${tabName}/force-refresh`;
+  const url = `${config.external_api_url}dynamic/${year}/${encodeURIComponent(tabName)}/force-refresh`;
 
   const headers = {
     Accept: 'application/json',
