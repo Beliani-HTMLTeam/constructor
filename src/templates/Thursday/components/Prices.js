@@ -14,7 +14,8 @@ const Prices = ({
   reserveHighPrice = false,
 }) => {
   const lowSpan = `<span style="color: ${lowColor ?? color}; ${lowStyles}" class="${lowClassName}">${low}</span>`;
-  const highSpan = `<span style="color: ${highColor ?? color}; ${highStyles}" class="${highClassName}">${high}</span>`;
+  const reservedLine = reserveHighPrice ? '&zwnj;' : '';
+  const highSpan = `<span style="color: ${highColor ?? color}; ${highStyles}" class="${highClassName}">${high || reservedLine}</span>`;
 
   let html = `<table cellspacing="0" cellpadding="0" border="0" width="100%" class="${className}">`;
 
