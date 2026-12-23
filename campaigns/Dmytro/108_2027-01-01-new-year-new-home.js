@@ -211,7 +211,7 @@ const categories = [
   }, {paddingTop: 60}),
 
   productCategory(2, 'Bedroom', 'https://www.beliani.ch/bedroom-furniture/', {
-    CAUGE:828018 ,
+    CAUGE: 867682,
     NAMURKACH: 828018,
     KARGIL: 729299,
     CHAGYL: 503210,

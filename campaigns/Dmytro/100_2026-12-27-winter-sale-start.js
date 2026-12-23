@@ -110,7 +110,7 @@ const categories = [
 		tileCtaColor: palette.text,
 		// long names - smaller on mobile: FI/PL 18px, CHDE/AT/DE 17px (see additionalCss)
 		// PT stays 20px - its long Bathtubs name is shortened via overrides instead
-		tileNameClass: { 'FI,PL': 'categoryTileName18', DACH: 'categoryTileNameDach', 'BENL,NL': 'categoryTileName17' },
+		tileNameClass: { 'FI': 'categoryTileName18', DACH: 'categoryTileNameDach', 'BENL,NL,PL': 'categoryTileNameDach' },
 		spaceBetweenRows: 'newsletterBottom45px',
 		spaceAfter: 'newsletterBottom60px',
 		container: 'newsletterContainer30px',
