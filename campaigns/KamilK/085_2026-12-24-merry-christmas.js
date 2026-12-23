@@ -68,23 +68,12 @@ const intro = {
 	color: palette.text,
 	backgroundColor: palette.page,
 	spaceTop: 'newsletterBottom35px',
-	cta: {
-		...button,
-		spaceBefore: 'newsletterBottom30px',
-		spaceAfter: 'newsletterBottom45px',
-	},
-};
-
-const introLp = {
-	...intro,
-	cta: {
-		...intro.cta,
-		fontFamily: "'Poppins', sans-serif",
-	},
+	spaceBottom: 'newsletterBottom45px',
+	paragraph: { className: 'christmasIntro' },
 };
 
 const categoryTiles = [
-	{ name: 'Outdoor', href: 'https://www.beliani.ch/garden-furniture/' },
+	{ name: 'Outdoor', href: 'https://www.beliani.ch/garden-furniture/outdoor-furniture/' },
 	{ name: 'Sofas', href: 'https://www.beliani.ch/sofas/' },
 	{ name: 'Beds', href: 'https://www.beliani.ch/beds/' },
 	{ name: 'Armchairs', href: 'https://www.beliani.ch/armchairs/' },
@@ -97,7 +86,7 @@ const categoryTiles = [
 	{ name: 'Bathtubs', href: 'https://www.beliani.ch/bathtubs-hot-tubs/' },
 	{ name: 'Desks', href: 'https://www.beliani.ch/office-furniture/desks-eng/' },
 	{ name: 'Rugs', href: 'https://www.beliani.ch/rugs/' },
-	{ name: 'Accessories', href: 'https://www.beliani.ch/accessories-decor/' },
+	{ name: 'Accessories', href: 'https://www.beliani.ch/home-accessories/accessories-decor/' },
 ];
 
 const categories = [
@@ -109,7 +98,7 @@ const categories = [
 		paragraph: { spaceAfter: 0 },
 		spaceAfter: 0,
 		banner: {
-			image: 'https://i.imgur.com/bgusBZc.png',
+			image: getImageUrl('20261224_InsideBanner_background.png', true),
 			color: palette.banner,
 			height: 310,
 			href: 'https://www.beliani.ch/',
@@ -143,15 +132,17 @@ const categories = [
 ];
 
 const additionalCss = `
+.christmasIntro{font-size:25px;line-height:1.2;font-family:"Open Sans",sans-serif;font-weight:400;}
 .winterBannerTitle{font-size:44px;line-height:1.2;font-family:"Open Sans",sans-serif;font-weight:400;}
-.winterBannerSubtitle{font-size:28px;line-height:1.2;font-family:"Open Sans",sans-serif;font-weight:400;}
-@media screen and (max-width:768px){.winterBannerTitle{font-size:28px;}.winterBannerSubtitle{font-size:18px;}}
+.winterBannerSubtitle{font-size:30px;line-height:1.2;font-family:"Open Sans",sans-serif;font-weight:400;}
+@media screen and (max-width:768px){.christmasIntro{font-size:18px;}.winterBannerTitle{font-size:24px;}.winterBannerSubtitle{font-size:18px;}}
 `;
 
 const additionalCssLp = `
+#newsletter .christmasIntro{font-size:25px;line-height:1.2;font-family:"Poppins",sans-serif;font-weight:400;}
 #newsletter .winterBannerTitle{font-size:44px;line-height:1.2;font-family:"Poppins",sans-serif;font-weight:400;}
-#newsletter .winterBannerSubtitle{font-size:28px;line-height:1.2;font-family:"Poppins",sans-serif;font-weight:400;}
-@media screen and (max-width:768px){#newsletter .winterBannerTitle{font-size:28px;}#newsletter .winterBannerSubtitle{font-size:18px;}}
+#newsletter .winterBannerSubtitle{font-size:30px;line-height:1.2;font-family:"Poppins",sans-serif;font-weight:400;}
+@media screen and (max-width:768px){#newsletter .christmasIntro{font-size:18px;}#newsletter .winterBannerTitle{font-size:24px;}#newsletter .winterBannerSubtitle{font-size:18px;}}
 `;
 
 export default new entities.Campaign({
@@ -202,7 +193,7 @@ export default new entities.Campaign({
 			timer: timer,
 			Inside: Inside,
 			TopImage_data: TopImage_data,
-			intro: introLp,
+			intro: intro,
 		},
 	],
 });
