@@ -10,11 +10,9 @@ export class ExtensionError extends Error {
   }
 }
 
-const isExtensionReady = () => document.documentElement.dataset.proloProducts === 'ready';
+const isReady = (feature) => document.documentElement.dataset[feature] === 'ready';
 
-export function fetchFromPrologistics(ids, onProgress) {
-  if (!isExtensionReady()) return Promise.reject(new ExtensionError('no-extension'));
-
+function askExtension(request, onProgress) {
   const requestId = crypto.randomUUID();
 
   return new Promise((resolve, reject) => {
@@ -49,6 +47,18 @@ export function fetchFromPrologistics(ids, onProgress) {
 
     window.addEventListener('message', onMessage);
     restartSilenceTimer();
-    window.postMessage({ source: PAGE_SOURCE, type: 'fetch-products', requestId, ids }, window.location.origin);
+    window.postMessage({ ...request, source: PAGE_SOURCE, requestId }, window.location.origin);
   });
+}
+
+export function fetchFromPrologistics(ids, onProgress) {
+  if (!isReady('proloProducts')) return Promise.reject(new ExtensionError('no-extension'));
+  return askExtension({ type: 'fetch-products', ids }, onProgress);
+}
+
+export async function fetchSaList(issueId) {
+  if (!isReady('proloProducts')) throw new ExtensionError('no-extension');
+  if (!isReady('proloSaList')) throw new ExtensionError('outdated');
+  const { items } = await askExtension({ type: 'fetch-sa-list', issueId });
+  return items;
 }

@@ -124,7 +124,7 @@ async function loadMissing(ids) {
   if (idsToFetch.length > 0) showFetchResult(await fetchProducts(idsToFetch, showProgressToast));
 }
 
-async function loadProducts(ids) {
+export async function loadProducts(ids) {
   const newIds = ids.filter((id) => needsFetch(id) && !pendingBatches.has(id));
 
   if (newIds.length > 0) {
