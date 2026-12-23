@@ -57,7 +57,7 @@ const Intro = ({
       </td>
     </tr>
 
-    ${Space({ insideTr: true, className: 'newsletterBottom20px', background: backgroundColor })}
+    ${Space({ insideTr: true, className: title?.spaceAfter ?? 'newsletterBottom20px', background: backgroundColor })}
     `
     : '';
 
@@ -71,7 +71,7 @@ const Intro = ({
             
           <tr ${backgroundColor ? `style="background-color: ${backgroundColor};" bgcolor="${backgroundColor}"` : ''}>
             <td align="${paragraphAlign}" ${containerClass ? `class="${containerClass}"` : ''} ${backgroundColor ? `style="background-color: ${backgroundColor};" bgcolor="${backgroundColor}"` : ''}>
-              <span class="newsletterParagraph" style="${paragraph?.styles ? `${paragraph.styles} ` : ''}color: ${color}; display: block; text-align: ${paragraphAlign};">${finalIntroParagraph}</span>
+              <span class="${paragraph?.className ?? 'newsletterParagraph'}" style="${paragraph?.styles ? `${paragraph.styles} ` : ''}color: ${color}; display: block; text-align: ${paragraphAlign};">${finalIntroParagraph}</span>
             </td>
           </tr>
     
