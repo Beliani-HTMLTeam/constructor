@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
 
+import { loadSaList } from '@/main/products/saList.js';
 import { setPreviewClickHandler } from '@/main/rendering/preview.js';
 import { getState, subscribeState } from '@/main/state/appState.js';
 
@@ -57,8 +58,15 @@ export function ProductEditor() {
   const toggle = () => {
     setSwapFromId(null);
     setActive(!active);
-    if (active) toast.dismiss(HINT_TOAST_ID);
-    else toast.info('Click a product in the preview to change it.', { id: HINT_TOAST_ID });
+    if (active) {
+      toast.dismiss(HINT_TOAST_ID);
+      return;
+    }
+
+    toast.info('Click a product in the preview to change it.', { id: HINT_TOAST_ID });
+    // slow to load, so it starts before a product is clicked
+    const campaign = getState('selectedCampaign');
+    if (campaign?.startId) loadSaList(campaign);
   };
 
   const startSwap = () => {

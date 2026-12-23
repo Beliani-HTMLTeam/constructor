@@ -64,7 +64,7 @@ export function EditDialog({ campaign, productId, swapWithId, onSwap, onClose })
                   Swap with another tile
                 </button>
               </div>
-              <ProductPicker currentId={productId} onPick={(id) => setReplacements({ [productId]: id })} />
+              <ProductPicker campaign={campaign} onPick={(id) => setReplacements({ [productId]: id })} />
             </>
           )}
         </div>
