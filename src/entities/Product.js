@@ -69,7 +69,7 @@ export const countryToLanguage = {
   si: 'slovene',
 };
 
-const sellerToslug = {
+export const sellerToslug = {
   Beliani: 'chde',
   'Beliani UK': 'uk',
   'Beliani DE': 'de',

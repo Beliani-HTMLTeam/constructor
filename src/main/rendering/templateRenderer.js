@@ -1,7 +1,6 @@
 import { addParams } from '@/helpers/getQueryLink.js';
 import { TemplateHandlers } from '@/main/handlers/handlers.js';
 import { wrapTemplate, styleTags, getWrapperForCampaign, getWrapperCssForCampaign } from '@/helpers/wrapTemplate.js';
-import { normalizeProducts } from '@/utils/normalizeProducts.js';
 import { computeValue } from '@/helpers/computeValue.js';
 import { getTrackingUrl } from '@/utils/getTrackingUrl.js';
 import { root } from '@/app.jsx';
@@ -11,8 +10,12 @@ import { getState, setState } from '@/main/state/appState';
 import { optimizeHtmlImages } from '@/helpers/optimizeHtmlImages.js';
 
 import { toast } from 'sonner';
-import { decompress } from 'compress-json';
-import { COMPRESSED_PRODUCTS_MARKER } from '@main/ui/manageProducts/constants.js';
+import {
+  areProductsReady,
+  getRenderProducts,
+  loadCampaignProducts,
+  loadProductsFoundInRender,
+} from '@/main/products/campaignProducts.js';
 import { dynamicTranslations, translationCache, staticTranslations } from '@/api';
 
 import footerNewsletterCss from '@css/newsletter/footer.css?inline';
@@ -363,6 +366,13 @@ export async function renderTemplate(getState, setState) {
 
   if (!templateToRender) return toast.error('No template selected.');
 
+  if (!areProductsReady(selectedCampaign)) {
+    setState('loading', true);
+    await loadCampaignProducts(selectedCampaign);
+    if (isStale()) return;
+    setState('loading', false);
+  }
+
   // Handle translations if needed
   if (!selectedCampaign.data && templateToRender.tableQueries.length > 0) {
     try {
@@ -442,58 +452,6 @@ export async function renderTemplate(getState, setState) {
   const links = addParams({ links: templateToRender.links });
   const ids = getState('ids');
 
-  const isCompressedProducts = (value) =>
-    value &&
-    typeof value === 'object' &&
-    !Array.isArray(value) &&
-    value[COMPRESSED_PRODUCTS_MARKER] === true &&
-    Array.isArray(value.payload);
-
-  const decompressIfNeeded = (value) => {
-    if (!value) return value;
-
-    if (!isCompressedProducts(value)) return value;
-
-    try {
-      return decompress(value.payload);
-    } catch {
-      return [];
-    }
-  };
-
-  const ensureNormalizedProducts = (value) => {
-    const arr = Array.isArray(value) ? value : [];
-
-    // check if normalization is needed
-    const needsNormalize = arr.some((p) => p && typeof p === 'object' && 'saved_params' in p);
-
-    return needsNormalize ? normalizeProducts(arr) : arr;
-  };
-
-  const localProducts = getState('selectedCampaign')?.products;
-  let productsForTemplate = [];
-
-  if (localProducts) {
-    productsForTemplate = ensureNormalizedProducts(decompressIfNeeded(localProducts));
-  } else {
-    let parsedIndex = [];
-
-    try {
-      const rawIndex = localStorage.getItem('products');
-
-      parsedIndex = rawIndex ? JSON.parse(rawIndex) : [];
-    } catch {
-      parsedIndex = [];
-    }
-
-    // cast to string to avoid type issues
-    const campaignEntry = Array.isArray(parsedIndex)
-      ? parsedIndex.find((item) => String(item?.campaign_id) === String(getState('selectedCampaign').startId))
-      : null;
-
-    productsForTemplate = ensureNormalizedProducts(decompressIfNeeded(campaignEntry?.products));
-  }
-
   // Create template handlers
   const handlers = new TemplateHandlers({
     // templates: getState('queries').templates,
@@ -501,7 +459,7 @@ export async function renderTemplate(getState, setState) {
     // footer: getState('queries').footer,
     // categoriesLinks: getState('queries').categoriesLinks,
     // categoriesTitles: getState('queries').categoriesTitles,
-    products: productsForTemplate,
+    products: getRenderProducts(selectedCampaign),
   });
 
   try {
@@ -555,6 +513,12 @@ export async function renderTemplate(getState, setState) {
 
     if (isStale()) return;
 
+    if (!selectedCampaign.products && (await loadProductsFoundInRender(selectedCampaign, [...handlers.missingIds]))) {
+      if (isStale()) return;
+      return renderTemplate(getState, setState);
+    }
+    if (isStale()) return;
+
     let generatedCtaCss = '';
     if (typeof globalThis !== 'undefined' && globalThis.collectedCtaStyles) {
       generatedCtaCss = Array.from(globalThis.collectedCtaStyles).join('\n');
@@ -606,49 +570,8 @@ export async function renderTemplateHtmlForCountry({ templateToRender, selectedC
   await staticTranslations.whenReady();
   const country = getState('country');
 
-  const isCompressedProducts = (value) =>
-    value &&
-    typeof value === 'object' &&
-    !Array.isArray(value) &&
-    value[COMPRESSED_PRODUCTS_MARKER] === true &&
-    Array.isArray(value.payload);
-
-  const decompressIfNeeded = (value) => {
-    if (!value) return value;
-    if (!isCompressedProducts(value)) return value;
-    try {
-      return decompress(value.payload);
-    } catch {
-      return [];
-    }
-  };
-
-  const ensureNormalizedProducts = (value) => {
-    const arr = Array.isArray(value) ? value : [];
-    const needsNormalize = arr.some((p) => p && typeof p === 'object' && 'saved_params' in p);
-    return needsNormalize ? normalizeProducts(arr) : arr;
-  };
-
-  const localProducts = selectedCampaign?.products;
-  let productsForTemplate = [];
-
-  if (localProducts) {
-    productsForTemplate = ensureNormalizedProducts(decompressIfNeeded(localProducts));
-  } else {
-    let parsedIndex = [];
-    try {
-      const rawIndex = localStorage.getItem('products');
-      parsedIndex = rawIndex ? JSON.parse(rawIndex) : [];
-    } catch {
-      parsedIndex = [];
-    }
-    const campaignEntry = Array.isArray(parsedIndex)
-      ? parsedIndex.find((item) => String(item?.campaign_id) === String(selectedCampaign.startId))
-      : null;
-    productsForTemplate = ensureNormalizedProducts(decompressIfNeeded(campaignEntry?.products));
-  }
-
-  const handlers = new TemplateHandlers({ products: productsForTemplate });
+  await loadCampaignProducts(selectedCampaign);
+  const handlers = new TemplateHandlers({ products: getRenderProducts(selectedCampaign) });
   const links = addParams({ links: templateToRender.links });
 
   let slugData = {};

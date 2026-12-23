@@ -76,6 +76,15 @@ export function readProductsIndex(storage = localStorage) {
   return parsed.value;
 }
 
+export const findEntry = (index, campaignId) =>
+  index.find((entry) => String(entry?.campaign_id) === String(campaignId));
+
+// a linked entry has no products of its own, it uses the JSON of another campaign
+export function resolveSavedEntry(index, campaignId) {
+  const entry = findEntry(index, campaignId);
+  return entry?.linked_to ? findEntry(index, entry.linked_to) : entry;
+}
+
 export function writeProductsIndex(nextIndex, storage = localStorage) {
   storage.setItem('products', JSON.stringify(nextIndex));
   window.dispatchEvent(new Event(PRODUCTS_CHANGED_EVENT));
