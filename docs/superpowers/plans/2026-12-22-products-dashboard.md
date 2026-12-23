@@ -15,12 +15,13 @@ the extension became the main path.
 - [x] Linked JSON
 - [x] Editing in the preview: `src/main/ui/productEditor/`,
   `plugins/replace-product-ids-plugin.js`
+- [x] Products from SA details in the preview editor
 
 ## Left
 
 - [x] Browser check on 2026-12-23: fetch, expired session, timeout, import,
   remove and undo, linking, replacing and swapping, newsletter and LP
-- [ ] Extension: version bump and release
+- [x] Extension: release with the SA list (v1.7.0)
 
 ## Rules
 

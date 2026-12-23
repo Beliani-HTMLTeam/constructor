@@ -50,8 +50,11 @@ Fetched products are shared anyway, so links only concern saved JSON.
 
 - Only under `bun run dev`. Turn it on with the button above "Manage Products",
   then click a product.
-- Pick another product (search the known ones, or type an ID to fetch it), or
-  swap two tiles.
+- Pick another product or swap two tiles. The list shows products from the
+  issue's SA details that the campaign does not use yet, with pictures and with
+  inactive ones last. Any other product can be fetched by typing its ID.
+- The SA list comes through the extension (field "SA Details link" of
+  `issueCardId`) and is read again every time the window opens.
 - The changed lines are shown before saving. Only IDs change, so pictures, names
   and comments may need a manual fix. The dialog says so.
 - An ID that is in the file more than once, or not at all, is not saved. The

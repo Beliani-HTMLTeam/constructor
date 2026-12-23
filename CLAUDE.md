@@ -232,8 +232,10 @@ campaign files directly into `campaigns/<scope>/` from the browser during
 [plugins/replace-product-ids-plugin.js](plugins/replace-product-ids-plugin.js)
 adds `POST /api/replace-product-ids` for the preview editor
 ([src/main/ui/productEditor/](src/main/ui/productEditor/)): click a product in
-the preview to replace it or swap two. Only product IDs in the campaign file
-change, and only when each ID is written there exactly once.
+the preview to replace it or swap two. The picker lists the unused products
+from the issue's SA details ([saList.js](src/main/products/saList.js)). Only
+product IDs in the campaign file change, and only when each ID is written there
+exactly once.
 
 ### State
 
