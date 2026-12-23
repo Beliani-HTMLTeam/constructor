@@ -128,11 +128,22 @@ orchestrates rendering:
 
 ### Product & translation data flow
 
-- Products come from two places, checked in order in `templateRenderer.js`:
-  the selected campaign's own `products` (optionally compressed via
-  `compress-json`, marked with `COMPRESSED_PRODUCTS_MARKER`), otherwise
-  `localStorage['products']` — an array of `{ campaign_id, products }`, matched
-  by campaign `startId`.
+- Products are loaded by
+  [src/main/products/campaignProducts.js](src/main/products/campaignProducts.js).
+  Selecting a campaign collects the product IDs from its templates (keys `id`,
+  `productId`, `imageProductId`), and the render waits until they are loaded.
+  IDs written only in a template are fetched after the first render, then it
+  renders again.
+- They are fetched from Prologistics through the Prolo extension
+  (`postMessage`, [extensionBridge.js](src/main/products/extensionBridge.js)):
+  the page itself can't send the Prologistics session cookies. Each product is
+  cached for 24 h in IndexedDB (`constructor_products`), shared by all
+  campaigns, so A/B campaigns need no copies.
+- A campaign's own `products` win over everything. JSON imported by hand in the
+  products dashboard ([src/main/ui/productsDashboard/](src/main/ui/productsDashboard/),
+  stored in `localStorage['products']` as `{ campaign_id, products }`) only
+  fills in products that were not fetched. An entry `{ campaign_id, linked_to }`
+  uses the JSON of another campaign (read it with `resolveSavedEntry`).
 - [src/utils/normalizeProducts.js](src/utils/normalizeProducts.js) converts raw
   pasted product JSON (items with `saved_params`) into `Product` entities. It
   strips dots from seller usernames ("Beliani." → "Beliani"), keeps master
@@ -217,6 +228,12 @@ in-app campaign creator UI
 ([src/main/ui/createCampaign.js](src/main/ui/createCampaign.js)) can write new
 campaign files directly into `campaigns/<scope>/` from the browser during
 `bun run dev`.
+
+[plugins/replace-product-ids-plugin.js](plugins/replace-product-ids-plugin.js)
+adds `POST /api/replace-product-ids` for the preview editor
+([src/main/ui/productEditor/](src/main/ui/productEditor/)): click a product in
+the preview to replace it or swap two. Only product IDs in the campaign file
+change, and only when each ID is written there exactly once.
 
 ### State
 
@@ -324,8 +341,8 @@ dropped. The URL is kept in sync with the UI, so selecting things in the UI and
 copying the URL also works.
 
 **Use the user's own browser — it has the campaign's products.** Products
-usually live only in the user's browser (`localStorage['products']`, see the
-product data flow above). The Playwright MCP plugin runs
+need the Prolo extension and a Prologistics login, so they load only in the
+user's browser (see the product data flow above). The Playwright MCP plugin runs
 `npx @playwright/mcp@latest` with its own empty profile, so product tiles
 render as "PRODUCT NOT FOUND [ID: ...]" / `00.00`. Connect to the user's
 running Chrome instead:
@@ -337,15 +354,14 @@ running Chrome instead:
    below). It drives the user's real tabs, so `localStorage` is theirs. Don't
    use `--cdp-endpoint` / `--remote-debugging-port` for this: Chrome 136+
    ignores them on the default profile.
-1. Before reading the render, check that the products are there (snippet
+1. Before reading the render, check that the extension is there (snippet
    below must return `true`). If not, switch to another Chrome profile and
    check again.
 1. Fall back to a product-less preview only for checks that don't involve
    products (fonts, spacing), and say so.
 
 ```javascript
-JSON.parse(localStorage.products || '[]')
-  .some(e => String(e.campaign_id) === '<startId>')
+document.documentElement.dataset.proloProducts === 'ready'
 ```
 
 ```json
