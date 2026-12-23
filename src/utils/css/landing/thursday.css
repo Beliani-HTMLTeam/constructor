@@ -324,14 +324,14 @@ table {
   font-size: clamp(11px, 2vw, 14px);
   margin-top: clamp(2px, 1vw, 4px);
 }
-.freebiesContainer {
+#newsletter .freebiesContainer {
   padding-left: 40px;
   padding-right: 40px;
   padding-top: 25px;
   padding-bottom: 13px;
 }
 
-.freebieImage {
+#newsletter .freebieImage {
   width: 96px;
   height: 96px;
   max-width: 96px;
@@ -356,7 +356,7 @@ table {
   font-weight: 400;
 }
 
-.freebieImageTd {
+#newsletter .freebieImageTd {
   width: 96px;
   padding-right: 15px;
   padding-top: 12px;
@@ -364,14 +364,14 @@ table {
   border-bottom: 1px solid #eeeeee;
 }
 
-.freebieImageTdLast {
+#newsletter .freebieImageTdLast {
   width: 96px;
   padding-right: 15px;
   padding-top: 12px;
   padding-bottom: 12px;
 }
 
-.freebieTitleTd {
+#newsletter .freebieTitleTd {
   vertical-align: middle !important;
   width: 100%;
   padding-right: 15px;
@@ -380,7 +380,7 @@ table {
   border-bottom: 1px solid #eeeeee;
 }
 
-.freebieTitleTdLast {
+#newsletter .freebieTitleTdLast {
   vertical-align: middle !important;
   width: 100%;
   padding-right: 15px;
@@ -388,7 +388,7 @@ table {
   padding-bottom: 12px;
 }
 
-.freebiePriceDesktopTd {
+#newsletter .freebiePriceDesktopTd {
   width: 1%;
   padding-left: 10px;
   padding-top: 12px;
@@ -398,7 +398,7 @@ table {
   white-space: nowrap;
 }
 
-.freebiePriceDesktopTdLast {
+#newsletter .freebiePriceDesktopTdLast {
   width: 1%;
   padding-left: 10px;
   padding-top: 12px;
@@ -407,7 +407,7 @@ table {
   white-space: nowrap;
 }
 
-.freebiePriceMobile {
+#newsletter .freebiePriceMobile {
   display: none;
   mso-hide: all;
   max-height: 0px;
@@ -417,7 +417,7 @@ table {
   padding-top: 6px;
 }
 
-.freebieOldPriceMobile {
+#newsletter .freebieOldPriceMobile {
   font-size: 14px;
   line-height: 1.2;
   text-decoration: line-through;
@@ -425,17 +425,17 @@ table {
   white-space: nowrap;
 }
 
-.freebieOldPriceMobileSingleColumn {
+#newsletter .freebieOldPriceMobileSingleColumn {
   margin-right: 6px;
 }
 
-.freebieLowPriceMobile {
+#newsletter .freebieLowPriceMobile {
   font-size: 16px;
   line-height: 1.2;
   font-weight: 600;
 }
 
-.freebieOldPriceDesktop {
+#newsletter .freebieOldPriceDesktop {
   margin-bottom: 6px;
   font-size: 13px;
   line-height: 1.0;
@@ -444,13 +444,13 @@ table {
   white-space: nowrap;
 }
 
-.freebieLowPriceDesktop {
+#newsletter .freebieLowPriceDesktop {
   font-size: 15px;
   line-height: 1.0;
   font-weight: 600;
 }
 
-.freebieImgTd2col {
+#newsletter .freebieImgTd2col {
   width: 96px;
   padding-right: 12px;
   padding-top: 12px;
@@ -460,7 +460,7 @@ table {
   text-align: center;
 }
 
-.freebieImgTd2colLast {
+#newsletter .freebieImgTd2colLast {
   width: 96px;
   padding-right: 12px;
   padding-top: 12px;
@@ -469,7 +469,7 @@ table {
   text-align: center;
 }
 
-.freebieTileMobile {
+#newsletter .freebieTileMobile {
   display: none;
   max-height: 0;
   overflow: hidden;
@@ -477,7 +477,7 @@ table {
   line-height: 0;
 }
 
-.freebieTitleTd2col {
+#newsletter .freebieTitleTd2col {
   padding-right: 12px;
   padding-top: 12px;
   padding-bottom: 12px;
@@ -485,14 +485,14 @@ table {
   vertical-align: middle;
 }
 
-.freebieTitleTd2colLast {
+#newsletter .freebieTitleTd2colLast {
   padding-right: 12px;
   padding-top: 12px;
   padding-bottom: 12px;
   vertical-align: middle;
 }
 
-.frebiePriceTd2col {
+#newsletter .frebiePriceTd2col {
   padding-top: 12px;
   padding-bottom: 12px;
   border-bottom: 1px solid #eeeeee;
@@ -501,7 +501,7 @@ table {
   white-space: nowrap;
 }
 
-.frebiePriceTd2colLast {
+#newsletter .frebiePriceTd2colLast {
   padding-top: 12px;
   padding-bottom: 12px;
   vertical-align: middle;
@@ -509,7 +509,7 @@ table {
   white-space: nowrap;
 }
 
-.freebieGapTd2col {
+#newsletter .freebieGapTd2col {
   padding-left: 10px;
   padding-right: 10px;
 }
@@ -765,28 +765,28 @@ table {
   #newsletter .newsletterSubtitleTimer {
     font-size: 20px !important;
   }
-  .freebiesContainer {
+  #newsletter .freebiesContainer {
     padding-left: 20px;
     padding-right: 20px;
     padding-top: 25px;
     padding-bottom: 13px;
   }
 
-  .freebieImageTd,
-  .freebieImageTdLast {
+  #newsletter .freebieImageTd,
+  #newsletter .freebieImageTdLast {
     width: 80px;
     padding-right: 10px;
   }
 
-  .freebieImage {
+  #newsletter .freebieImage {
     width: 80px;
     height: 80px;
     max-width: 80px;
     max-height: 80px;
   }
 
-  .freebieTitleTd,
-  .freebieTitleTdLast {
+  #newsletter .freebieTitleTd,
+  #newsletter .freebieTitleTdLast {
     padding-right: 10px;
   }
 
@@ -795,8 +795,8 @@ table {
     line-height: 1.25 !important;
   }
 
-  .freebiePriceDesktopTd,
-  .freebiePriceDesktopTdLast {
+  #newsletter .freebiePriceDesktopTd,
+  #newsletter .freebiePriceDesktopTdLast {
     display: none !important;
     width: 0 !important;
     max-height: 0 !important;
@@ -806,7 +806,7 @@ table {
     line-height: 0 !important;
   }
 
-  .freebiePriceMobile {
+  #newsletter .freebiePriceMobile {
     display: block !important;
     max-height: none !important;
     font-size: inherit !important;
@@ -814,18 +814,18 @@ table {
     overflow: visible !important;
   }
 
-  .freebieImgTd2col,
-  .freebieImgTd2colLast {
+  #newsletter .freebieImgTd2col,
+  #newsletter .freebieImgTd2colLast {
     width: 50% !important;
     padding: 10px 5px !important;
     vertical-align: top !important;
     text-align: center !important;
   }
 
-  .freebieTitleTd2col,
-  .freebieTitleTd2colLast,
-  .frebiePriceTd2col,
-  .frebiePriceTd2colLast {
+  #newsletter .freebieTitleTd2col,
+  #newsletter .freebieTitleTd2colLast,
+  #newsletter .frebiePriceTd2col,
+  #newsletter .frebiePriceTd2colLast {
     display: none !important;
     width: 0 !important;
     max-height: 0 !important;
@@ -835,12 +835,12 @@ table {
     line-height: 0 !important;
   }
 
-  .freebieGapTd2col {
+  #newsletter .freebieGapTd2col {
     padding-left: 5px !important;
     padding-right: 5px !important;
   }
 
-  .freebieTileMobile {
+  #newsletter .freebieTileMobile {
     display: block !important;
     max-height: none !important;
     font-size: inherit !important;
@@ -850,21 +850,21 @@ table {
     padding-top: 6px;
   }
 
-  .freebieTileMobileTitle {
+  #newsletter .freebieTileMobileTitle {
     font-size: 12px !important;
     line-height: 1.3 !important;
     display: block;
   }
 
-  .freebieTileMobilePrice {
+  #newsletter .freebieTileMobilePrice {
     padding-top: 3px;
   }
 
-  .freebieTileMobilePrice .freebieOldPriceMobile {
+  #newsletter .freebieTileMobilePrice .freebieOldPriceMobile {
     font-size: 11px !important;
   }
 
-  .freebieTileMobilePrice .freebieLowPriceMobile {
+  #newsletter .freebieTileMobilePrice .freebieLowPriceMobile {
     font-size: 12px !important;
     font-weight: 600;
   }
