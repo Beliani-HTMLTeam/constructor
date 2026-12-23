@@ -183,7 +183,7 @@ export const render = ({
       </tr>
     `;
 
-		if (!isLastRow) {
+		if (!isLastRow && spaceBetweenRows) {
 			html += Space({ insideTr: true, className: spaceBetweenRows });
 		}
 	}
