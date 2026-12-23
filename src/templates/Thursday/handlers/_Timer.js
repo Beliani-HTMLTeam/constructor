@@ -270,6 +270,8 @@ export const TimerHandler = async ({
 			type: type,
 			script: buildProloTimerScript({ deadline, timezone, timerLabels }),
 		})}
+
+    ${Inside.spaceAfter ? Space({ insideTr: true, className: Inside.spaceAfter, background: Inside.spaceAfterBackground ?? backgroundColor }) : ''}
       `
 		: '';
 };
