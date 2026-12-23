@@ -1,5 +1,16 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { toast } from 'sonner';
+
+const FAVORITE_CAMPAIGNS_EVENT = 'favorite-campaigns-changed';
+
+function readFavoriteCampaigns() {
+	try {
+		const stored = localStorage.getItem('constructor_favorite_campaigns');
+		return stored ? JSON.parse(stored) : [];
+	} catch {
+		return [];
+	}
+}
 
 export function useFavorites() {
 	const [favoriteScope, setFavoriteScope] = useState(() => {
@@ -10,14 +21,14 @@ export function useFavorites() {
 		}
 	});
 
-	const [favoriteCampaigns, setFavoriteCampaigns] = useState(() => {
-		try {
-			const stored = localStorage.getItem('constructor_favorite_campaigns');
-			return stored ? JSON.parse(stored) : [];
-		} catch {
-			return [];
-		}
-	});
+	const [favoriteCampaigns, setFavoriteCampaigns] = useState(readFavoriteCampaigns);
+
+	// the toolbar select and the products dashboard show the same favorites
+	useEffect(() => {
+		const refresh = () => setFavoriteCampaigns(readFavoriteCampaigns());
+		window.addEventListener(FAVORITE_CAMPAIGNS_EVENT, refresh);
+		return () => window.removeEventListener(FAVORITE_CAMPAIGNS_EVENT, refresh);
+	}, []);
 
 	const handleToggleFavoriteScope = useCallback(
 		(option) => {
@@ -46,6 +57,7 @@ export function useFavorites() {
 			setFavoriteCampaigns(updated);
 			try {
 				localStorage.setItem('constructor_favorite_campaigns', JSON.stringify(updated));
+				window.dispatchEvent(new Event(FAVORITE_CAMPAIGNS_EVENT));
 			} catch (err) {
 				console.error('Failed to save favorite campaigns:', err);
 			}

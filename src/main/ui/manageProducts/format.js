@@ -12,9 +12,3 @@ export function parseCampaignDate(dateStr) {
   
   return dt;
 }
-
-export function formatMb(value) {
-  if (Number.isNaN(value) || !Number.isFinite(value)) return '0.00';
-  
-  return value.toFixed(3);
-}
