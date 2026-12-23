@@ -24,6 +24,14 @@ const BASE_FONT_HEAD = [
 
 const MODE_TITLES = { [PREVIEW_MODE.TABLET]: 'Tablet preview', [PREVIEW_MODE.MOBILE]: 'Mobile preview' };
 
+let previewClickHandler = null;
+
+export function setPreviewClickHandler(handler) {
+  previewClickHandler = handler;
+}
+
+const handlePreviewClick = (event) => previewClickHandler?.(event);
+
 export function getFrameSize(mode, orient) {
   const size = PREVIEW_SIZES[mode];
   if (!size) return null;
@@ -116,6 +124,7 @@ function renderInFrame(root, html, mode, size) {
   frame.style.width = `${size.width}px`;
   frame.style.height = `${size.height}px`;
   frame.addEventListener('load', () => {
+    frame.contentDocument.addEventListener('click', handlePreviewClick, true);
     applyFontScale(frame);
     fitFrameToContent(frame, size.height);
   });
@@ -126,6 +135,8 @@ function renderInFrame(root, html, mode, size) {
 
 function renderInline(root, html) {
   root.innerHTML = html;
+  // added again on every render, the browser keeps one
+  root.addEventListener('click', handlePreviewClick, true);
   executeScripts(root);
 }
 
