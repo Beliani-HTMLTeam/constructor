@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { getState, subscribeState } from '@/main/state/appState.js';
-import { PRODUCTS_CHANGED_EVENT, getEntryCount, readProductsIndex } from '@/main/ui/manageProducts/storage.js';
+import { countFetchedProducts } from '@/main/products/campaignProducts.js';
+import { PRODUCTS_CHANGED_EVENT, getEntryCount, readProductsIndex, resolveSavedEntry } from '@/main/ui/manageProducts/storage.js';
 
 function getSelectedCampaignProductCount() {
-  const startId = getState('selectedCampaign')?.startId;
+  const campaign = getState('selectedCampaign');
+  const startId = campaign?.startId;
   if (!startId) return 0;
-  const entry = readProductsIndex().find((item) => String(item?.campaign_id) === String(startId));
+
+  const fetchedCount = countFetchedProducts(campaign);
+  if (fetchedCount > 0) return fetchedCount;
+
+  const entry = resolveSavedEntry(readProductsIndex(), startId);
   return entry ? getEntryCount(entry) : 0;
 }
 

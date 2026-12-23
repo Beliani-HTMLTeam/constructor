@@ -1,5 +1,9 @@
 const allCampaigns = import.meta.glob('/campaigns/*/*.js', { eager: false });
 
+const campaignPaths = new WeakMap();
+
+export const getCampaignPath = (campaign) => campaignPaths.get(campaign);
+
 export function getAvailableScopes() {
   const scopes = new Set();
   for (const path of Object.keys(allCampaigns)) {
@@ -21,8 +25,13 @@ export async function getUserCampaigns(targetScope) {
     path.startsWith(`/campaigns/${resolvedScope}/`)
   );
 
-  const modules = await Promise.all(entries.map(([, mod]) => mod()));
-
-  return modules.map((m) => (m.default?.toJSON ? m.default.toJSON() : m.default));
+  return Promise.all(
+    entries.map(async ([path, load]) => {
+      const { default: exported } = await load();
+      const campaign = exported?.toJSON ? exported.toJSON() : exported;
+      if (campaign) campaignPaths.set(campaign, path);
+      return campaign;
+    })
+  );
 }
 

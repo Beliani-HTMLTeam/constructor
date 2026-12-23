@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import vanilla from 'vite-plugin-vanilla';
 import AutoImport from 'unplugin-auto-import/vite';
 import { saveCampaignPlugin } from './plugins/save-campaign-plugin.js';
+import { replaceProductIdsPlugin } from './plugins/replace-product-ids-plugin.js';
 
 export default defineConfig(({ mode }) => {
   const aliasEntries = {
@@ -26,6 +27,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       saveCampaignPlugin(), // Add our custom plugin first
+      replaceProductIdsPlugin(),
       AutoImport({
         imports: [
           {

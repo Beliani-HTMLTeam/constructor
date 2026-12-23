@@ -8,7 +8,7 @@ import {
 } from '@/main/events.jsx';
 import { generateLpLinks } from '@/helpers/incrementIds.js';
 import { openCreateCampaignModal } from '@/main/ui/createCampaign.js';
-import { openManageProductsModal } from '@/main/ui/manageProducts/index.js';
+import { openProductsDashboard } from '@/main/ui/productsDashboard/index.jsx';
 import { openOutlookPreview } from '@/main/ui/outlookPreview/index.js';
 import { renderTemplateHtmlForCountry } from '@/main/rendering/templateRenderer.js';
 
@@ -16,12 +16,8 @@ import { toast } from 'sonner';
 import { optimizeHtmlImages } from '@/helpers/optimizeHtmlImages.js';
 import { getState } from '../state/appState';
 
-export function setupProductsHandler(elements, setState, getState) {
-  const { newProducts } = elements;
-
-  newProducts?.addEventListener('click', () => {
-    openManageProductsModal({ campaigns: getState('campaigns') ?? [] });
-  });
+export function setupProductsHandler({ newProducts }) {
+  newProducts?.addEventListener('click', openProductsDashboard);
 }
 
 const countryToLang = {

@@ -2,10 +2,13 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import JSConfetti from 'js-confetti';
 import { getDOMElements } from '@/utils/domUtils.js';
-import { setState, getState } from '@/main/state/appState.js';
+import { setState, getState, subscribeState } from '@/main/state/appState.js';
+import { loadCampaignProducts } from '@/main/products/campaignProducts.js';
 import { UpperSelects } from '@/main/ui/UpperSelects';
 import { PurgeSelect } from '@/main/ui/PurgeSelect';
 import { ProductsBadge } from '@/main/ui/ProductsBadge';
+import { ProductEditor } from '@/main/ui/productEditor/index.jsx';
+import { ProductsDashboard } from '@/main/ui/productsDashboard/index.jsx';
 import { setupDeviceBar } from '@/main/ui/deviceBar.js';
 
 import {
@@ -42,16 +45,23 @@ export function initApp({ scopes, initialScope, campaigns, shops, config, onScop
   setState('campaigns', campaigns || []);
   setState('shops', shops || []);
 
+  subscribeState((key, value) => {
+    if (key === 'selectedCampaign') loadCampaignProducts(value);
+  });
+
   mountReact('upper-selects-root', <UpperSelects onScopeChange={onScopeChange} />);
   mountReact('purge-select-root', <PurgeSelect />);
   mountReact('products-badge-root', <ProductsBadge />);
+  mountReact('products-dashboard-root', <ProductsDashboard />);
+  // it writes to campaign files, which only the dev server can do
+  if (import.meta.env.DEV) mountReact('product-editor-root', <ProductEditor />);
 
   // Setup button handlers
   setupButtonListeners(domElements, { campaigns, jsConfetti });
 }
 
 function setupButtonListeners(elements, { campaigns, jsConfetti }) {
-  setupProductsHandler(elements, setState, getState);
+  setupProductsHandler(elements);
   setupDeviceBar(elements, setState);
   // setupNewCampaignHandler(elements, campaigns);
   setupCopyTemplateHandler(elements, getState, jsConfetti);

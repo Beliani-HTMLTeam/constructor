@@ -1,6 +1,6 @@
 import { Product } from '@/entities/Product.js';
 
-const allowedSellers = [
+export const allowedSellers = [
   'Beliani UK',
   'Beliani DE',
   'Beliani FR',

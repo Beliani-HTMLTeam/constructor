@@ -16,6 +16,7 @@ import prodJson from './products.example.json';
 
 export class TemplateHandlers {
   isCalled = false;
+  missingIds = new Set();
   constructor({
     products,
     // , categoriesLinks, categoriesTitles, footer, header, templates
@@ -70,6 +71,8 @@ export class TemplateHandlers {
     const product = country_products?.find((product) => Number(product.main_id) === Number(productId));
 
     if (!product) {
+      if (/^\d{4,}$/.test(String(productId))) this.missingIds.add(String(productId));
+
       return {
         name: `Product not found [id: ${productId}]`,
         lowPrice: '00.00',
