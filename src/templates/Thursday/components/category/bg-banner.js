@@ -1,3 +1,4 @@
+import { swapImage } from '@/helpers/swapImage.js';
 import { CTA } from '../CTA.js';
 import { Space } from '../Space.js';
 
@@ -11,11 +12,16 @@ const textRow = ({ text, className, color, container }) => `
 const backgroundStyle = (image, color) =>
 	`background-color: ${color}; background-image: url(${image}); background-position: center top; background-size: cover; background-repeat: no-repeat;`;
 
-export const render = ({ category, queries, getCategoryLink, renderType }) => {
-	const { image, color, width = 650, height, container = 'newsletterContainer', query, title, subtitle, cta, paddingTop, paddingBottom } =
+export const render = ({ category, queries, getCategoryLink, add_utm, renderType }) => {
+	const { image: src, color, width = 650, container = 'newsletterContainer', query, title, subtitle, cta, paddingTop, paddingBottom } =
 		category.banner;
-	const [titleText, subtitleText, ctaText] = queries[query] ?? [];
-	const href = String(getCategoryLink(category.banner.href));
+	const image = renderType === 'landing' ? swapImage({ format: '.webp', src }) : src;
+	const texts = queries[query] ?? [];
+	const titleText = texts[0];
+	const subtitleText = texts.slice(1, -1).join('<br>');
+	const ctaText = texts.at(-1);
+	const bannerHref = category.banner.href;
+	const href = String(typeof bannerHref === 'string' ? getCategoryLink(bannerHref) : add_utm(bannerHref.href));
 
 	const content = `
 		<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rspace: 0pt;">
@@ -43,10 +49,10 @@ export const render = ({ category, queries, getCategoryLink, renderType }) => {
 	<tr>
 		<td background="${image}" bgcolor="${color}" valign="top" style="${backgroundStyle(image, color)}">
 			<!--[if gte mso 9]>
-			<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:${width}px;height:${height}px;">
+			<v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:${width}px;">
 			<v:fill type="tile" src="${image}" color="${color}" />
-			<v:textbox inset="0,0,0,0">
-			<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="${width}" height="${height}"><tr><td valign="middle">
+			<v:textbox inset="0,0,0,0" style="mso-fit-shape-to-text:true">
+			<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="${width}"><tr><td valign="top">
 			<![endif]-->
 			<div>${content}</div>
 			<!--[if gte mso 9]></td></tr></table></v:textbox></v:rect><![endif]-->
