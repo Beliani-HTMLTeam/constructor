@@ -194,7 +194,8 @@ const categories = [
 					{
 						name: "Bathtubs",
 						overrides: {
-							PT: "Banheiras"
+							PT: "Banheiras",
+							HR: "Kade"
 						},
 						href: 'https://www.beliani.ch/bathtubs-hot-tubs/',
 						src: getImageUrl('20261227_Cat09.png', true),

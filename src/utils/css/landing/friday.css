@@ -932,19 +932,19 @@ table {
 }
 
 @media screen and (max-width: 570px) {
-  .newsletterProductTitleFreebie {
+  #newsletter .newsletterProductTitleFreebie {
     font-size: 16px;
   }
 }
 
 @media screen and (max-width: 460px) {
-  .newsletterProductTitleFreebie {
+  #newsletter .newsletterProductTitleFreebie {
     font-size: 14px;
   }
 }
 
 @media screen and (max-width: 370px) {
-  .newsletterProductTitleFreebie {
+  #newsletter  .newsletterProductTitleFreebie {
     font-size: 12px;
   }
 }
