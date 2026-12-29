@@ -90,7 +90,7 @@ export const renderFreebieGrid = ({
             description: descriptionParts.join('<br>'),
             useDescription: descriptionParts.length > 0,
             lowPrice: freeText,
-            highPrice: disableHighPrice ? '' : (product.highPrice || product.lowPrice || ''),
+            highPrice: disableHighPrice ? '' : (product.lowPrice || product.highPrice || ''),
             settings: {
               ...settings,
               color: settings.color ?? textColor,

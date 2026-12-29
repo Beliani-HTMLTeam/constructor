@@ -13,7 +13,7 @@ const renderSingleFreebie = ({ product, isLast, freebiesTextColor, freebiesFreeC
 		/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm\s+\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm)/gi,
 		'<span style="display:inline-block;">$1</span>'
 	);
-	const oldPrice = product.highPrice || product.lowPrice || '';
+	const oldPrice = product.lowPrice || product.highPrice || '';
 
 	return `
         <td width="96" valign="middle" align="center" class="${isLast ? 'freebieImageTdLast' : 'freebieImageTd'}"${lineStyle}>
@@ -51,7 +51,7 @@ const renderSingleFreebie2col = ({ product, isLast, freebiesTextColor, freebiesF
 		/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm\s+\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm)/gi,
 		'<span style="display:inline-block;">$1</span>'
 	);
-	const oldPrice = product.highPrice || product.lowPrice || '';
+	const oldPrice = product.lowPrice || product.highPrice || '';
 
 	const imgClass   = isLast ? 'freebieImgTd2colLast'   : 'freebieImgTd2col';
 	const titleClass = isLast ? 'freebieTitleTd2colLast' : 'freebieTitleTd2col';
