@@ -183,6 +183,7 @@ const templateSettings = {
     containerClass: 'newsletterContainer',
     options: {
       titleClass: 'introTitleNormal',
+      titleFontWeight: 'semibold',
       paragraphClass: 'introParagraphNormal',
     },
   },

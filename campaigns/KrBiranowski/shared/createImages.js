@@ -6,6 +6,8 @@ const defaultRegions = [
 ];
 
 export const createImages = (getImageUrl, date, translateImage = null) => {
+  const year = date.slice(0, 4);
+  const withCampaignYear = (url) => url.replace(/\/static\/\d{4}\//, `/static/${year}/`);
   return (
     pattern,
     {
@@ -21,10 +23,15 @@ export const createImages = (getImageUrl, date, translateImage = null) => {
 
     const getSrc = (filename) => {
       if (translate && translateImage) {
-        return translateImage({ value: filename });
+        const image = translateImage({ value: filename });
+
+        return {
+          ...image,
+          src: { ...image.src, value: withCampaignYear(image.src.value) },
+        };
       }
 
-      return getImageUrl(filename, true);
+      return withCampaignYear(getImageUrl(filename, true));
     };
 
     if (!regional) return getSrc(filename);

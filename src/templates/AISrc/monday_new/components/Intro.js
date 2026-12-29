@@ -1,6 +1,6 @@
 import { Space } from './Space.js';
 import { Paragraph } from './Paragraph.js';
-import { CTA } from './CTA.js';
+import { CTA, resolveFontWeight } from './CTA.js';
 
 const Intro = ({
   text = 'Translation not found',
@@ -51,6 +51,7 @@ const Intro = ({
   const wrapperCellStyle = `padding: 0; margin: 0; background-color: ${resolvedBg};`;
 
   const titleColor = options?.titleColor ?? textColor;
+  const titleFontWeight = resolveFontWeight(options?.titleFontWeight);
   const paragraphColor = options?.paragraphColor ?? textColor;
 
   const titleClass = 'introTitleNormal';
@@ -60,7 +61,7 @@ const Intro = ({
     ? `
     <tr>
       <td align="${paragraphAlign}"${containerClass ? ` class=${containerClass}` : ''}>
-        <span class="${options?.titleClass ?? titleClass}" style="color: ${titleColor};">
+        <span class="${options?.titleClass ?? titleClass}" style="color: ${titleColor};${titleFontWeight ? ` font-weight: ${titleFontWeight};` : ''}">
           ${introTitle}
         </span>
       </td>

@@ -13,7 +13,7 @@ const FONT_WEIGHTS = {
   bold: 700,
 };
 
-const resolveFontWeight = (value) => {
+export const resolveFontWeight = (value) => {
   if (value == null || value === '') return '';
   return FONT_WEIGHTS[String(value).toLowerCase()] ?? value;
 };
