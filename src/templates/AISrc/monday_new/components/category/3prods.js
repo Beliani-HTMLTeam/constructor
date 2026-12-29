@@ -18,6 +18,7 @@ export const render = ({
   id,
   imageSide,
   categoryHref,
+  country,
 }) => {
   let productsInnerHtml = '';
 
@@ -26,6 +27,10 @@ export const render = ({
   const columns = 3;
 
   const productBackground = prodSettings.background ?? '';
+  const countrySlug = String(country ?? '').toLowerCase();
+  const breakPrice =
+    Array.isArray(prodSettings.breakPrice) &&
+    prodSettings.breakPrice.some((slug) => String(slug).toLowerCase() === countrySlug);
 
   // ${insideContainer ? 'class="newsletterContainer"' : ''}
 
@@ -61,7 +66,7 @@ export const render = ({
       productsInnerHtml += `<td style="color: ${color}; width:33.333333333333336%;vertical-align:top;" width="33.333333333333336%" ${horizontalGapClass ? `class="${horizontalGapClass}"` : ''}>`;
 
       if (product) {
-        product.settings = prodSettings ?? {};
+        product.settings = { ...prodSettings, breakPrice };
 
         const productWithCategoryHref =
           product?.useCategoryLink && categoryHref ? { ...product, categoryLink: categoryHref } : product;
