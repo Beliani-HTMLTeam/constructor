@@ -90,6 +90,7 @@ let categories = catData.map((cat, index) => ({
       : 'newsletterBottom35px',
     spaceAfter: 'newsletterBottom35px',
     className: 'categoryTitle',
+    style: `font-weight: 600;`,
   },
   paragraph: { show: false },
   product: {
@@ -189,6 +190,7 @@ const templateSettings = {
     options: {
       titleColor: theme.black,
       paragraphColor: theme.black,
+      titleFontWeight: 'semibold',
       titleClass: 'introTitleNormal',
       paragraphClass: 'introParagraphNormal',
     },
