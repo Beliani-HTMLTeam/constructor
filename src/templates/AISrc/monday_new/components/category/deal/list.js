@@ -15,7 +15,7 @@ const renderSingleFreebie = ({ product, index, isLast, queries, settings, joinNa
   const { title, size } = resolveFreebieTitle({ product, index, queries, settings, joinNameTeaser });
   const sizeHtml = size ? `<br><span class="${classes.size}" style="color:${textColor};">${size}</span>` : '';
 
-  const oldPrice = disableHighPrice ? '' : (product.lowPrice ?? product.highPrice ?? '');
+  const oldPrice = disableHighPrice ? '' : (product.highPrice || product.lowPrice || '');
   const lowColor = settings.lowPriceColor ?? theme.primary ?? textColor;
   const highColor = settings.highPriceColor ?? textColor;
 
