@@ -48,7 +48,17 @@ const additionalCss = `
   font-weight: 600;
 }
 
+.newsletterTileTitleNl {
+  font-size: 20px;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
 @media screen and (max-width: 768px) {
+  .newsletterTileTitleNl {
+    font-size: 15px !important;
+  }
 .introParagraph {
   font-size: 16px !important;
 }
@@ -74,7 +84,16 @@ const additionalCssLp = `
   font-weight: 600;
 }
 
+#newsletter .newsletterTileTitleNl {
+  font-size: 20px;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
 @media screen and (max-width: 768px) {
+  #newsletter .newsletterTileTitleNl {
+    font-size: 15px !important;
+  }
   #newsletter .introParagraph {
     font-size: 16px !important;
   }
@@ -88,6 +107,11 @@ const additionalCssLp = `
 }
 `;
 
+// long Dutch words widen the 2-col tiles past the screen on mobile, so NL/BENL get a smaller tile title
+const tileTitleClassOverrides = {
+  nl: 'newsletterTileTitleNl',
+  benl: 'newsletterTileTitleNl',
+};
 
 const catData = [
   {
@@ -400,7 +424,7 @@ const categories = [
         href: 'https://www.beliani.ch/office-furniture/accessories-decor/artificial-plants-and-flowers/',
       },
       
-    ],
+    ].map((tile) => ({ ...tile, titleClassOverrides: tileTitleClassOverrides })),
   },
 ];
 
