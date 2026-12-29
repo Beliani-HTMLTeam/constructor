@@ -349,6 +349,20 @@ const findMatchingBrace = (str, openIndex) => {
   return -1;
 };
 
+const MISSING_PRODUCTS_TOAST_ID = 'missing-products';
+
+const showMissingProducts = (ids, country) => {
+  if (ids.length === 0) {
+    toast.dismiss(MISSING_PRODUCTS_TOAST_ID);
+    return;
+  }
+
+  toast.error(`${country}: ${ids.length} ${ids.length === 1 ? 'product' : 'products'} not found`, {
+    id: MISSING_PRODUCTS_TOAST_ID,
+    description: `ID: ${ids.join(', ')}`,
+  });
+};
+
 export async function renderTemplate(getState, setState) {
   if (!getState('country')) return;
   const renderId = ++latestRenderId;
@@ -518,6 +532,8 @@ export async function renderTemplate(getState, setState) {
       return renderTemplate(getState, setState);
     }
     if (isStale()) return;
+
+    showMissingProducts([...handlers.notFoundIds], country);
 
     let generatedCtaCss = '';
     if (typeof globalThis !== 'undefined' && globalThis.collectedCtaStyles) {
