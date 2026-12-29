@@ -125,7 +125,9 @@ export const render = ({
           const href = item.resolvedHref ?? (getCategoryLink ? getCategoryLink(item.href) : item.href);
           const name = getCategoryTitle ? getCategoryTitle(item.name) : item.name;
           const nameOverride = item?.nameOverrides?.[country.toLowerCase()] !== undefined ? item.nameOverrides[country.toLowerCase()] : name;
-          return { item, href, nameOverride };
+          // titleClassOverrides: { nl: 'className' } - own title class for a country (styled in the campaign additionalCss)
+          const titleClass = item?.titleClassOverrides?.[country.toLowerCase()] ?? 'newsletterAdditionalCategoryTitle';
+          return { item, href, nameOverride, titleClass };
         });
 
         const cells = (renderCell, valign = 'top') =>
@@ -142,8 +144,8 @@ export const render = ({
         productsInnerHtml += gapRow('newsletterBottom10px');
 
         // titles (may wrap to several lines)
-        productsInnerHtml += cells(({ href, nameOverride }) => `
-          <a class="newsletterAdditionalCategoryTitle" href="${href}" style="color: ${tileTextColor ?? color}; font-weight: 700;">
+        productsInnerHtml += cells(({ href, nameOverride, titleClass }) => `
+          <a class="${titleClass}" href="${href}" style="color: ${tileTextColor ?? color}; font-weight: 700;">
             ${nameOverride}
           </a>`);
         productsInnerHtml += gapRow('newsletterBottom5px');

@@ -2,6 +2,7 @@ import { Space } from './Space.js';
 import { ImageWithLink } from './ImageWithLink.js';
 import { Paragraph } from './Paragraph.js';
 import { CTA } from './CTA.js';
+import { getFreebiePrice } from '@/helpers/getFreebiePrice.js';
 
 const renderSingleFreebie = ({ product, isLast, freebiesTextColor, freebiesFreeColor, freeText, lineColor }) => {
 	if (!product) return '';
@@ -13,7 +14,7 @@ const renderSingleFreebie = ({ product, isLast, freebiesTextColor, freebiesFreeC
 		/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm\s+\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm)/gi,
 		'<span style="display:inline-block;">$1</span>'
 	);
-	const oldPrice = product.highPrice || product.lowPrice || '';
+	const oldPrice = getFreebiePrice(product);
 
 	return `
         <td width="96" valign="middle" align="center" class="${isLast ? 'freebieImageTdLast' : 'freebieImageTd'}"${lineStyle}>
@@ -51,7 +52,7 @@ const renderSingleFreebie2col = ({ product, isLast, freebiesTextColor, freebiesF
 		/(\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm\s+\d+(?:[.,]\d+)?(?:\/\d+(?:[.,]\d+)?)?\s*cm)/gi,
 		'<span style="display:inline-block;">$1</span>'
 	);
-	const oldPrice = product.highPrice || product.lowPrice || '';
+	const oldPrice = getFreebiePrice(product);
 
 	const imgClass   = isLast ? 'freebieImgTd2colLast'   : 'freebieImgTd2col';
 	const titleClass = isLast ? 'freebieTitleTd2colLast' : 'freebieTitleTd2col';

@@ -6,7 +6,7 @@ export function parsePrice(product, options) {
 
   return {
     ...product,
-    lowPrice: priceFormats[shop.slug](product.lowPrice, options),
+    lowPrice: product.lowPrice != null ? priceFormats[shop.slug](product.lowPrice, options) : '',
     highPrice:
       product.highPrice !== null
         ? priceFormats[shop.slug](
