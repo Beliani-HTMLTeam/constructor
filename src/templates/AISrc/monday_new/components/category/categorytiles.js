@@ -2,6 +2,19 @@ import { Product } from '../Product.js';
 import { ImageWithLink } from '../ImageWithLink.js';
 import { Paragraph } from '../Paragraph.js';
 import { Space } from '../Space.js';
+import { toast } from 'sonner';
+
+const getTileHref = (item, getCategoryLink) => {
+  if (item.resolvedHref) return item.resolvedHref;
+
+  if (!item.href) {
+    const message = `Tile "${item.name}" has no link (href is empty).`;
+    toast.error(message, { id: message });
+    return '';
+  }
+
+  return getCategoryLink ? getCategoryLink(item.href) : item.href;
+};
 
 export const render = ({
   products,
@@ -43,7 +56,7 @@ export const render = ({
       productsInnerHtml += `<tr>`;
       for (let c = 0; c < items.length; c++) {
         const item = items[c];
-        const href = item.resolvedHref ?? (getCategoryLink ? getCategoryLink(item.href) : item.href);
+        const href = getTileHref(item, getCategoryLink);
         const name = getCategoryTitle ? getCategoryTitle(item.name) : item.name;
         const nameOverride = item?.nameOverrides?.[country.toLowerCase()] !== undefined ? item.nameOverrides[country.toLowerCase()] : name;
 
@@ -84,7 +97,7 @@ export const render = ({
           productsInnerHtml += `<td width="50%" class="${gapPaddingClass}" ${background ? `bgcolor="${background}"` : ''} style="${background ? `background-color:${background};` : ''}width:50%;vertical-align:top;font-size:0;line-height:0;">`;
 
           if (item) {
-            const href = item.resolvedHref ?? (getCategoryLink ? getCategoryLink(item.href) : item.href);
+            const href = getTileHref(item, getCategoryLink);
             const name = getCategoryTitle ? getCategoryTitle(item.name) : item.name;
             const nameOverride = item?.nameOverrides?.[country?.toLowerCase()] ?? name;
 
@@ -121,7 +134,7 @@ export const render = ({
 
           if (item) {
             if (tiles) {
-              const href = item.resolvedHref ?? (getCategoryLink ? getCategoryLink(item.href) : item.href);
+              const href = getTileHref(item, getCategoryLink);
               const name = getCategoryTitle ? getCategoryTitle(item.name) : item.name;
               const countryCode = queries?.country?.toLowerCase() ?? '';
               let nameOverride = item?.nameOverrides?.[country.toLowerCase()] !== undefined ? item.nameOverrides[country.toLowerCase()] : name;

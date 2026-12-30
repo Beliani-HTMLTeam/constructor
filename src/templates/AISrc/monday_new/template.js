@@ -50,6 +50,7 @@ const MondayNew = async ({
   disableFooterCategories = false,
   disableKlarna,
   categoryImageTdClass,
+  disableTopImage = false,
   disableTopImageTitle = false,
   disableHighPrice = false,
   footerOverride = {},
@@ -89,12 +90,14 @@ const MondayNew = async ({
   const TopImageTitleElement = !disableTopImageTitle
     ? TopImageTitleHandler({ links, queries, TopImageTitle_data, type, countrySlug })
     : '';
-  const TopImageElement = TopImageHandler({
-    links,
-    topImage,
-    tdClass: topImageTdClass,
-    background: theme?.secondary,
-  });
+  const TopImageElement = !disableTopImage
+    ? TopImageHandler({
+        links,
+        topImage,
+        tdClass: topImageTdClass,
+        background: theme?.secondary,
+      })
+    : '';
 
   const TimerElement = await TimerHandler({
     Inside,

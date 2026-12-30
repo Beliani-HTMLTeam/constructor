@@ -11,6 +11,6 @@ export const getCampaignInfo = (date) => {
     date: dateObj.toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' }),
     isoDate: `${date.slice(0, 4)}-${date.slice(4, 6)}-${date.slice(6, 8)}`,
     dateString: date,
-    sheet: (name) => `${year}::${name}`,
+    sheet: (name) => `${year}::${name.replace(/[:\\/?*[\]]/g, '').trim()}`,
   };
 };

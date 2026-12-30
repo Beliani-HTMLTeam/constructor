@@ -8,8 +8,8 @@ import { createTableQueries } from './shared/createTableQueries.js';
 import { theme } from './shared/theme.js';
 
 // Main
-const campaignTranslationsSheet = '28.12.26 - Free Candle';
 const campaignInfo = getCampaignInfo('20261228');
+const campaignTranslationsSheet = campaignInfo.sheet('28.12.26 - Free Candle');
 const image = createImages(getImageUrl, campaignInfo.dateString, translateImage);
 
 const tableQueries = createTableQueries({

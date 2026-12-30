@@ -8,8 +8,8 @@ import { createTableQueries } from './shared/createTableQueries.js';
 import { theme } from './shared/theme.js';
 
 // Main
-const campaignTranslationsSheet = '30.12.26 - EOL';
 const campaignInfo = getCampaignInfo('20261230');
+const campaignTranslationsSheet = campaignInfo.sheet('30.12.26 - EOL');
 const image = createImages(getImageUrl, campaignInfo.dateString, translateImage);
 
 const tableQueries = createTableQueries({

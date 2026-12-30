@@ -1,6 +1,7 @@
 import { translateLink } from '@/helpers/translateLink.js';
 import { translateImage } from '@/helpers/translateImage.js';
 import { getImageUrl } from '@/utils/ImageManager.js';
+import { createImages } from './createImages.js';
 
 export const generateLinks = ({
   date,
@@ -17,15 +18,13 @@ export const generateLinks = ({
     value: landingPage ?? `content/lp${year}-${month}-${day}`,
   });
 
-  const filename = (pattern) => pattern.replaceAll('{date}', date);
+  const image = createImages(getImageUrl, date, translateImage);
 
   const links = {
     TopImageTitle_href: href,
-    TopImageTitle_src: translateImage({
-      value: filename(topImageTitle),
-    }),
+    TopImageTitle_src: image(topImageTitle, { translate: true }),
     TopImage_href: href,
-    TopImage_src: getImageUrl(filename(topImage), true),
+    TopImage_src: image(topImage),
     Timer_href: href,
     ...custom,
   };
