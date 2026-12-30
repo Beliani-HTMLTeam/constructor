@@ -111,14 +111,13 @@ const categories = [
 		banner: {
 			image: getImageUrl('20261224_InsideBanner_background.png', true),
 			color: palette.banner,
-			height: 275,
 			href: translateLink({ value: 'content/lp26-12-27' }),
 			container: 'newsletterContainer10px',
 			query: 'banner',
 			paddingTop: 'newsletterBottom20px',
 			paddingBottom: 'newsletterBottom30px',
-			title: { className: 'winterBannerTitle', color: palette.buttonText },
-			subtitle: { className: 'winterBannerSubtitle', color: palette.buttonText, spaceBefore: 'newsletterBottom10px' },
+			title: { className: 'winterBannerTitle', fontSize: 30, color: palette.buttonText },
+			subtitle: { className: 'winterBannerSubtitle', fontSize: 44, color: palette.buttonText, spaceBefore: 'newsletterBottom10px' },
 			cta: {
 				...button,
 				background: palette.buttonText,
