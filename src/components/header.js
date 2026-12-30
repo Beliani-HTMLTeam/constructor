@@ -1,4 +1,5 @@
 import { types } from '@utils/types.js';
+import { getState } from '@/main/state/appState';
 
 // bim bim patapim header container width
 const HEADER_CATEGORIES_WIDTH = 312;
@@ -7,10 +8,12 @@ const HEADER_IMAGES_URL = 'https://pictureserver.net/static/header/';
 function headerCategoryCell(category, campaignId) {
   const width = Number(category.width);
   const percent = ((width / HEADER_CATEGORIES_WIDTH) * 100).toFixed(2);
+  // HR category images are taller than in other countries
+  const height = getState('country') === 'HR' ? 33 : 30;
 
   return `<td width="${width}" style="width:${percent}%; font-size:0; line-height:0;">
             <a href="${category.href}?utm_source=newsletter&utm_medium=email&utm_campaign=${campaignId}">
-              <img src="${HEADER_IMAGES_URL}${category.src}?ver=100" alt="${category.alt}" width="${width}" height="30" style="display:block; border:0; width:100%; max-width:${width}px; height:auto;" />
+              <img src="${HEADER_IMAGES_URL}${category.src}?ver=120" alt="${category.alt}" width="${width}" height="${height}" style="display:block; border:0; width:100%; max-width:${width}px; height:auto;" />
             </a>
           </td>`;
 }
