@@ -120,6 +120,7 @@ let categories = catData.map((cat, index) => ({
     lowPriceColor: theme.cozyBrown[100],
     highPriceColor: theme.cozyBrown[100],
     name: true,
+    breakPrice: index === catData.length - 1 || index % 2 !== 0 ? undefined : ['CZ'],
   },
   products: prodData[index],
   insideBanner: index === 0 ? insideBanner : undefined,

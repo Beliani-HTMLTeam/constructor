@@ -17,6 +17,7 @@ import prodJson from './products.example.json';
 export class TemplateHandlers {
   isCalled = false;
   missingIds = new Set();
+  notFoundIds = new Set();
   constructor({
     products,
     // , categoriesLinks, categoriesTitles, footer, header, templates
@@ -71,6 +72,7 @@ export class TemplateHandlers {
     const product = country_products?.find((product) => Number(product.main_id) === Number(productId));
 
     if (!product) {
+      this.notFoundIds.add(String(productId));
       if (/^\d{4,}$/.test(String(productId))) this.missingIds.add(String(productId));
 
       return {
@@ -82,6 +84,7 @@ export class TemplateHandlers {
     }
 
     if (!languageHREF) {
+      this.notFoundIds.add(String(productId));
       console.error(`getProductById: no language found for country "${country}" in shop "${shop.slug}"`);
       return {
         name: `Product not found [id: ${productId}]`,
@@ -94,6 +97,7 @@ export class TemplateHandlers {
     const hrefEntry = product.href?.hrefs?.[languageHREF.language.title];
 
     if (!hrefEntry) {
+      this.notFoundIds.add(String(productId));
       console.error(`getProductById: no href entry for language "${languageHREF.language.title}" in product ${productId}`);
       return {
         name: `Product not found [id: ${productId}]`,
