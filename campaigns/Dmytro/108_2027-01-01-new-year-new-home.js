@@ -71,7 +71,7 @@ const intro_cta_overrides = {
 const intro = {
   container: 'newsletterContainer',
   color: '#000000', // unused
-  backgroundColor: '#FFF5F1', // unused
+  backgroundColor: '#F6E7E6', // unused
   alignment: 'center',
   type: 'paragraph',
   cta: {

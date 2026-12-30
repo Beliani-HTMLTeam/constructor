@@ -10,7 +10,7 @@ function headerCategoryCell(category, campaignId) {
 
   return `<td width="${width}" style="width:${percent}%; font-size:0; line-height:0;">
             <a href="${category.href}?utm_source=newsletter&utm_medium=email&utm_campaign=${campaignId}">
-              <img src="${HEADER_IMAGES_URL}${category.src}" alt="${category.alt}" width="${width}" height="30" style="display:block; border:0; width:100%; max-width:${width}px; height:auto;" />
+              <img src="${HEADER_IMAGES_URL}${category.src}?ver=100" alt="${category.alt}" width="${width}" height="30" style="display:block; border:0; width:100%; max-width:${width}px; height:auto;" />
             </a>
           </td>`;
 }
